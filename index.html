@@ -36,6 +36,8 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border
 .bar{display:flex;align-items:center;gap:10px;min-height:44px}
 .bar h1{font-size:22px;margin:0;font-weight:600;flex:1;line-height:1.2}
 .bar button{background:transparent;color:var(--onpri);border-color:color-mix(in srgb,var(--onpri) 35%,transparent);padding:6px 12px}
+[dir=rtl] .ayb span{direction:ltr;text-align:right}[dir=rtl] .player .tx{text-align:right}
+#langb{padding:6px 12px;font-weight:600;min-width:44px}
 .view{display:none}.view.on{display:block}
 main{padding:16px 0 24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -159,55 +161,57 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
 <!-- START -->
 <section class="view" id="v-start">
   <header class="top"><div class="wrap hero">
-    <div class="bar"><h1>As-salamu alaykum</h1></div>
+    <div class="bar"><h1 data-i="hello">As-salamu alaykum</h1><button id="langb" aria-label="Sprache / اللغة">ع</button></div>
     <div class="hij" id="hijAr" lang="ar" dir="rtl"></div>
     <div class="hijd" id="hijDe"></div>
-    <div class="nx"><div><div class="l">Nächstes Gebet</div><div class="n" id="nn1">–</div></div><div class="c" id="cd1">–</div></div>
+    <div class="nx"><div><div class="l" data-i="next">Nächstes Gebet</div><div class="n" id="nn1">–</div></div><div class="c" id="cd1">–</div></div>
     <div class="strip" id="strip"></div>
     <div class="where" id="where1"></div>
   </div></header>
   <main><div class="wrap">
     <a class="card cont" id="contq" href="#quran">
       <div class="num">۝</div>
-      <div class="t"><div style="font-weight:600">Weiterlesen</div><div class="sm mute" id="contTx">Beginne mit Al-Fatiha</div></div>
-      <span class="mute">›</span>
+      <div class="t"><div style="font-weight:600" data-i="cont">Weiterlesen</div><div class="sm mute" id="contTx">Beginne mit Al-Fatiha</div></div>
+      <span class="mute" data-i="fwd">›</span>
     </a>
-    <div class="sec">Übersicht</div>
+    <div class="sec" data-i="over">Übersicht</div>
     <div class="tiles">
-      <a class="tile" href="#quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/></svg>Quran</a>
-      <a class="tile" href="#gebet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Gebetszeiten</a>
-      <a class="tile" href="#gebet" data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 5l3 8h-6z" fill="currentColor"/></svg>Qibla</a>
-      <a class="tile" href="#tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="17.5" cy="15.5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="6.5" cy="8.5" r="2"/></svg>Tasbih</a>
-      <a class="tile" href="#duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 21v-6l-2-4 2-1 3 4V5a1 1 0 012 0v6M17 21v-6l2-4-2-1-3 4V5a1 1 0 00-2 0"/></svg>Duas</a>
-      <a class="tile" href="#quran" data-go="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Lesezeichen</a>
+      <a class="tile" href="#quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/></svg><span data-i="t_quran">Quran</span></a>
+      <a class="tile" href="#gebet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span data-i="t_times">Gebetszeiten</span></a>
+      <a class="tile" href="#gebet" data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 5l3 8h-6z" fill="currentColor"/></svg><span data-i="t_qibla">Qibla</span></a>
+      <a class="tile" href="#tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="17.5" cy="15.5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="6.5" cy="8.5" r="2"/></svg><span data-i="t_tasbih">Tasbih</span></a>
+      <a class="tile" href="#duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 21v-6l-2-4 2-1 3 4V5a1 1 0 012 0v6M17 21v-6l2-4-2-1-3 4V5a1 1 0 00-2 0"/></svg><span data-i="t_duas">Duas</span></a>
+      <a class="tile" href="#quran" data-go="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i="t_bms">Lesezeichen</span></a>
     </div>
-    <div class="sec">Vers des Tages</div>
-    <div class="card vod" id="vod"><div class="mute sm">Wird geladen …</div></div>
-    <div class="sec">Design</div>
+    <div class="sec" data-i="vod">Vers des Tages</div>
+    <div class="card vod" id="vod"><div class="mute sm" data-i="loading">Wird geladen …</div></div>
+    <div class="sec" data-i="design">Design</div>
     <div class="skins" id="skins"></div>
+    <div class="sec" data-i="lang">Sprache</div>
+    <div class="skins" id="langs"></div>
   </div></main>
 </section>
 
 <!-- QURAN LIST -->
 <section class="view" id="v-quran">
-  <header class="top"><div class="wrap"><div class="bar"><h1>Al-Quran al-Karim</h1></div></div></header>
+  <header class="top"><div class="wrap"><div class="bar"><h1 data-i="quranT">Al-Quran al-Karim</h1></div></div></header>
   <main><div class="wrap">
-    <div class="pills"><button id="pSur" aria-pressed="true">Suren</button><button id="pBm" aria-pressed="false">Lesezeichen</button></div>
-    <input class="srch" id="qs" type="search" placeholder="Sure suchen: Name oder Nummer" aria-label="Sure suchen">
-    <div class="sl" id="sl"><div class="load">Suren werden geladen …</div></div>
+    <div class="pills"><button id="pSur" aria-pressed="true" data-i="surahs">Suren</button><button id="pBm" aria-pressed="false" data-i="t_bms">Lesezeichen</button></div>
+    <input class="srch" id="qs" type="search" data-ip="search" placeholder="Sure suchen: Name oder Nummer" aria-label="Sure suchen">
+    <div class="sl" id="sl"><div class="load" data-i="loadingS">Suren werden geladen …</div></div>
   </div></main>
 </section>
 
 <!-- READER -->
 <section class="view" id="v-read">
   <header class="top"><div class="wrap">
-    <div class="bar"><button id="back" aria-label="Zurück zur Liste">‹ Suren</button><h1></h1></div>
+    <div class="bar"><button id="back" aria-label="Zurück zur Liste" data-i="backS">‹ Suren</button><h1></h1></div>
     <div class="rh"><div class="an" id="rAn" lang="ar"></div><div class="sm" id="rEn"></div></div>
     <div class="tools">
-      <button id="rPlay">▶ Anhören</button>
+      <button id="rPlay" data-i="listen">▶ Anhören</button>
       <select id="rec" aria-label="Rezitator"></select>
       <button id="fsm" aria-label="Schrift kleiner">A−</button><button id="fsp" aria-label="Schrift größer">A+</button>
-      <button id="rTr" aria-pressed="true">Übersetzung</button>
+      <button id="rTr" aria-pressed="true" data-i="qtrans">Übersetzung</button>
     </div>
   </div></header>
   <main><div class="wrap"><div id="rd"></div></div></main>
@@ -216,24 +220,24 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
 <!-- PRAYER -->
 <section class="view" id="v-gebet">
   <header class="top"><div class="wrap">
-    <div class="bar"><h1>Gebetszeiten</h1></div>
+    <div class="bar"><h1 data-i="t_times">Gebetszeiten</h1></div>
     <form class="loc" id="f" style="margin-top:10px">
-      <input id="q" list="cities" placeholder="Stadt oder „52.04, 8.90“" autocomplete="off" aria-label="Ort">
+      <input id="q" list="cities" data-ip="city" placeholder="Stadt oder „52.04, 8.90“" autocomplete="off" aria-label="Ort">
       <datalist id="cities"></datalist>
-      <button type="submit" class="pri">OK</button>
-      <button type="button" id="gps" style="background:transparent;color:var(--onpri);border-color:color-mix(in srgb,var(--onpri) 40%,transparent)">📍 Standort</button>
+      <button type="submit" class="pri" data-i="ok">OK</button>
+      <button type="button" id="gps" style="background:transparent;color:var(--onpri);border-color:color-mix(in srgb,var(--onpri) 40%,transparent)" data-i="gpsB">📍 Standort</button>
     </form>
     <div class="where" id="where2"></div><div class="where" id="msg"></div>
   </div></header>
   <main><div class="wrap">
     <div class="pgrid">
       <section class="card">
-        <div class="nx" style="margin:0 0 12px"><div><div class="mute sm">Nächstes Gebet</div><div style="font-size:24px;font-weight:600" id="nn2">–</div></div><div style="font-size:36px;font-weight:300;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap" id="cd2">–</div></div>
-        <div class="day"><button id="prev" aria-label="Vorheriger Tag">‹</button><b id="date">–</b><button id="nextd" aria-label="Nächster Tag">›</button></div>
+        <div class="nx" style="margin:0 0 12px"><div><div class="mute sm" data-i="next">Nächstes Gebet</div><div style="font-size:24px;font-weight:600" id="nn2">–</div></div><div style="font-size:36px;font-weight:300;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap" id="cd2">–</div></div>
+        <div class="day"><button id="prev" aria-label="Vorheriger Tag" data-i="back1">‹</button><b id="date">–</b><button id="nextd" aria-label="Nächster Tag" data-i="fwd">›</button></div>
         <div id="list"></div>
       </section>
       <section class="card" id="qibla">
-        <div style="font-weight:600;font-size:19px">Qibla-Richtung</div>
+        <div style="font-weight:600;font-size:19px" data-i="qdir">Qibla-Richtung</div>
         <div class="qnum" id="qdeg">–</div>
         <div class="sm mute" style="text-align:center" id="qsub">–</div>
         <div class="fig"><svg viewBox="0 0 300 300" aria-hidden="true">
@@ -241,7 +245,7 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
             <circle cx="150" cy="150" r="140" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
             <g id="ticks"></g>
             <g font-size="18" font-weight="600" text-anchor="middle" fill="var(--ink)" font-family="Readex Pro,sans-serif">
-              <text x="150" y="46" fill="#c8402d">N</text><text x="262" y="156">O</text><text x="150" y="270">S</text><text x="38" y="156">W</text>
+              <text x="150" y="46" fill="#c8402d" data-i="dN">N</text><text x="262" y="156" data-i="dE">O</text><text x="150" y="270" data-i="dS">S</text><text x="38" y="156" data-i="dW">W</text>
             </g>
             <g id="needle">
               <line x1="150" y1="150" x2="150" y2="54" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/>
@@ -251,25 +255,25 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
           </g>
           <path d="M150 2 l-9 16 h18z" fill="#c8402d" id="mark" style="display:none"/>
         </svg></div>
-        <div style="display:flex;justify-content:center"><button class="pri" id="cmpb">Live-Kompass starten</button></div>
-        <p class="sm mute" id="cnote">Handy flach halten. Ohne Kompass „N“ nach Norden ausrichten, das Kaaba-Symbol zeigt zur Qibla.</p>
+        <div style="display:flex;justify-content:center"><button class="pri" id="cmpb" data-i="cmp">Live-Kompass starten</button></div>
+        <p class="sm mute" id="cnote" data-i="cnote">Handy flach halten. Ohne Kompass „N“ nach Norden ausrichten, das Kaaba-Symbol zeigt zur Qibla.</p>
       </section>
     </div>
     <details class="card" style="margin-top:16px">
-      <summary style="cursor:pointer;font-weight:600;min-height:32px">Berechnungsmethode &amp; Korrekturen</summary>
+      <summary style="cursor:pointer;font-weight:600;min-height:32px" data-i="calc">Berechnungsmethode &amp; Korrekturen</summary>
       <div class="set" style="margin-top:12px">
-        <label>Methode<select id="method"></select></label>
-        <label>Asr<select id="asr"><option value="1">Standard (Schafiʿi, Maliki, Hanbali)</option><option value="2">Hanafi</option></select></label>
+        <label><span data-i="method">Methode</span><select id="method"></select></label>
+        <label><span data-i="asrL">Asr</span><select id="asr"><option value="1" data-i="asr1">Standard (Schafiʿi, Maliki, Hanbali)</option><option value="2" data-i="asr2">Hanafi</option></select></label>
       </div>
       <div class="adj" id="adj"></div>
-      <p class="sm mute">Minuten-Korrekturen passen die Zeiten an deine Moschee an. Im Sommer gelten in Deutschland Näherungsregeln für Fajr und Isha.</p>
+      <p class="sm mute" data-i="adjNote">Minuten-Korrekturen passen die Zeiten an deine Moschee an. Im Sommer gelten in Deutschland Näherungsregeln für Fajr und Isha.</p>
     </details>
   </div></main>
 </section>
 
 <!-- TASBIH -->
 <section class="view" id="v-tasbih">
-  <header class="top"><div class="wrap"><div class="bar"><h1>Tasbih</h1></div></div></header>
+  <header class="top"><div class="wrap"><div class="bar"><h1 data-i="t_tasbih">Tasbih</h1></div></div></header>
   <main><div class="wrap tb">
     <div class="tbar" id="tbAr" lang="ar" dir="rtl"></div>
     <div class="sm mute" id="tbDe" style="margin-top:-10px"></div>
@@ -280,20 +284,20 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
     <div class="sm mute" id="tbRounds"></div>
     <div class="tbrow">
       <select id="tbSel" aria-label="Dhikr"></select>
-      <select id="tbTgt" aria-label="Ziel"><option value="33">33</option><option value="34">34</option><option value="99">99</option><option value="100">100</option><option value="0">ohne Ziel</option></select>
+      <select id="tbTgt" aria-label="Ziel"><option value="33">33</option><option value="34">34</option><option value="99">99</option><option value="100">100</option><option value="0" data-i="noT">ohne Ziel</option></select>
     </div>
-    <div class="tbrow"><button id="tbMinus">− 1</button><button id="tbReset">Zurücksetzen</button></div>
+    <div class="tbrow"><button id="tbMinus">− 1</button><button id="tbReset" data-i="reset">Zurücksetzen</button></div>
     <div class="sm mute" id="tbTotal"></div>
   </div></main>
 </section>
 
 <!-- DUAS -->
 <section class="view" id="v-duas">
-  <header class="top"><div class="wrap"><div class="bar"><h1>Adhkar &amp; Duas</h1><button id="tr" aria-pressed="true">Übersetzung</button></div></div></header>
+  <header class="top"><div class="wrap"><div class="bar"><h1 data-i="duasT">Adhkar &amp; Duas</h1><button id="tr" aria-pressed="true" data-i="trans">Übersetzung</button></div></div></header>
   <main><div class="wrap">
-    <p class="sm mute" style="margin-top:0">Tippe auf eine Karte, um zu zählen. Deutsche Zeilen sind sinngemäß.</p>
+    <p class="sm mute" style="margin-top:0" data-i="duaNote">Tippe auf eine Karte, um zu zählen. Deutsche Zeilen sind sinngemäß.</p>
     <div class="dl" id="dl"></div>
-    <div style="display:flex;justify-content:center;margin-top:14px"><button id="rs">Alle Zähler zurücksetzen</button></div>
+    <div style="display:flex;justify-content:center;margin-top:14px"><button id="rs" data-i="resetAll">Alle Zähler zurücksetzen</button></div>
   </div></main>
 </section>
 
@@ -303,11 +307,11 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
 </div></div></div>
 
 <nav class="tabs"><div class="wrap">
-  <a href="#start" data-t="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Start</a>
-  <a href="#quran" data-t="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/></svg>Quran</a>
-  <a href="#gebet" data-t="gebet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Gebet</a>
-  <a href="#tasbih" data-t="tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="17.5" cy="15.5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="6.5" cy="8.5" r="2"/></svg>Tasbih</a>
-  <a href="#duas" data-t="duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 21v-6l-2-4 2-1 3 4V5a1 1 0 012 0v6M17 21v-6l2-4-2-1-3 4V5a1 1 0 00-2 0"/></svg>Duas</a>
+  <a href="#start" data-t="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-i="tab_start">Start</span></a>
+  <a href="#quran" data-t="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/></svg><span data-i="t_quran">Quran</span></a>
+  <a href="#gebet" data-t="gebet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span data-i="tab_gebet">Gebet</span></a>
+  <a href="#tasbih" data-t="tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="17.5" cy="15.5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="6.5" cy="8.5" r="2"/></svg><span data-i="t_tasbih">Tasbih</span></a>
+  <a href="#duas" data-t="duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 21v-6l-2-4 2-1 3 4V5a1 1 0 012 0v6M17 21v-6l2-4-2-1-3 4V5a1 1 0 00-2 0"/></svg><span data-i="t_duas">Duas</span></a>
 </div></nav>
 
 <script>
@@ -317,20 +321,39 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const store={get(k,d){try{const v=localStorage.getItem("gz_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("gz_"+k,JSON.stringify(v))}catch(e){}}};
 const arNum=n=>Number(n).toLocaleString("ar-EG",{useGrouping:false});
 
+
+/* ================= LANGUAGE ================= */
+const L={
+de:{hello:"As-salamu alaykum",next:"Nächstes Gebet",cont:"Weiterlesen",fwd:"›",back1:"‹",over:"Übersicht",t_quran:"Quran",t_times:"Gebetszeiten",t_qibla:"Qibla",t_tasbih:"Tasbih",t_duas:"Duas",t_bms:"Lesezeichen",vod:"Vers des Tages",loading:"Wird geladen …",design:"Design",lang:"Sprache",quranT:"Al-Quran al-Karim",surahs:"Suren",search:"Sure suchen: Name oder Nummer",loadingS:"Suren werden geladen …",backS:"‹ Suren",listen:"▶ Anhören",qtrans:"Übersetzung",city:"Stadt oder „52.04, 8.90“",ok:"OK",gpsB:"📍 Standort",qdir:"Qibla-Richtung",cmp:"Live-Kompass starten",cnote:"Handy flach halten. Ohne Kompass „N“ nach Norden ausrichten, das Kaaba-Symbol zeigt zur Qibla.",dN:"N",dE:"O",dS:"S",dW:"W",calc:"Berechnungsmethode & Korrekturen",method:"Methode",asrL:"Asr",asr1:"Standard (Schafiʿi, Maliki, Hanbali)",asr2:"Hanafi",adjNote:"Minuten-Korrekturen passen die Zeiten an deine Moschee an. Im Sommer gelten in Deutschland Näherungsregeln für Fajr und Isha.",noT:"ohne Ziel",reset:"Zurücksetzen",duasT:"Adhkar & Duas",trans:"Übersetzung",duaNote:"Tippe auf eine Karte, um zu zählen. Deutsche Zeilen sind sinngemäß.",resetAll:"Alle Zähler zurücksetzen",tab_start:"Start",tab_quran:"Quran",tab_gebet:"Gebet",tab_tasbih:"Tasbih",tab_duas:"Duas",
+ tomorrowFajr:"Fajr (morgen)",today:"Heute, ",localTime:"Ortszeit",qsub:(d,km)=>`von Norden im Uhrzeigersinn (${d}) · ${km} km bis Mekka`,badCoord:"Koordinaten ungültig.",noCity:"Stadt nicht in der Liste – nutze 📍 Standort oder Koordinaten wie „51.94, 8.88“.",locating:"Standort wird ermittelt …",noGeo:"Standort nicht verfügbar.",denied:"Standortzugriff verweigert – in den Browser-Einstellungen erlauben.",geoFail:"Standort konnte nicht ermittelt werden.",near:c=>"Nahe "+c,myLoc:"Mein Standort",myLocNear:c=>`Mein Standort (bei ${c})`,ownCoord:"Eigene Koordinaten",facing:"✓ Du schaust Richtung Qibla.",turn:(n,r)=>`Drehe dich ${n}° nach ${r?"rechts":"links"}.`,cmpDenied:"Kompass nicht freigegeben. „N“ nach Norden ausrichten – das Kaaba-Symbol zeigt zur Qibla.",flat:"Handy flach halten …",noCmp:"Keine Kompassdaten – „N“ nach Norden ausrichten.",
+ contTx:(s,a)=>`${s} · Vers ${a}`,startF:"Beginne mit Al-Fatiha",loadErr:"Suren konnten nicht geladen werden. Bitte Internetverbindung prüfen.",retry:"Erneut versuchen",verse:a=>"Vers "+a,noBm:"Noch keine Lesezeichen. Tippe beim Lesen auf ☆ neben einem Vers.",meta:(m,n)=>`${m?"Mekka":"Medina"} · ${n} Verse`,noSurah:"Keine Sure gefunden.",loadingSu:"Sure wird geladen …",surahErr:"Sure konnte nicht geladen werden. Bitte Internetverbindung prüfen.",rEn:s=>`${s.number}. ${s.englishName} · ${s.englishNameTranslation} · ${s.numberOfAyahs} Verse`,
+ plLoad:"Wird geladen …",plTx:(s,a,n)=>`${s} · Vers ${a} / ${n}`,audioNA:"Audio nicht verfügbar – Internet prüfen.",audioErr:"Audio konnte nicht geladen werden.",vodErr:"Vers des Tages braucht eine Internetverbindung.",of:n=>"von "+n,rounds:n=>`${n} Runde${n>1?"n":""} abgeschlossen`,total:n=>"Heute insgesamt: "+n,count:(c,n)=>`Zählen: ${c} von ${n}`,minLbl:n=>n+" (Min.)",
+ dirs:["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"],loc:"de-DE",tr:"de.bubenheim"},
+ar:{hello:"السلام عليكم",next:"الصلاة القادمة",cont:"متابعة القراءة",fwd:"›",back1:"‹",over:"الأقسام",t_quran:"القرآن",t_times:"مواقيت الصلاة",t_qibla:"القبلة",t_tasbih:"التسبيح",t_duas:"الأذكار",t_bms:"العلامات",vod:"آية اليوم",loading:"جارٍ التحميل …",design:"المظهر",lang:"اللغة",quranT:"القرآن الكريم",surahs:"السور",search:"ابحث عن سورة بالاسم أو الرقم",loadingS:"جارٍ تحميل السور …",backS:"‹ السور",listen:"▶ استماع",qtrans:"التفسير",city:"المدينة أو 52.04, 8.90",ok:"موافق",gpsB:"📍 موقعي",qdir:"اتجاه القبلة",cmp:"تشغيل البوصلة",cnote:"ضع الهاتف بشكل مستوٍ. بدون بوصلة: وجّه حرف «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",dN:"ش",dE:"ق",dS:"ج",dW:"غ",calc:"طريقة الحساب والتعديلات",method:"الطريقة",asrL:"العصر",asr1:"الجمهور (شافعي، مالكي، حنبلي)",asr2:"حنفي",adjNote:"تعديل الدقائق يساعد على مطابقة مواقيت مسجدك. في الصيف تُستخدم في ألمانيا قواعد تقريبية للفجر والعشاء.",noT:"بلا حد",reset:"إعادة",duasT:"الأذكار والأدعية",trans:"الترجمة",duaNote:"اضغط على البطاقة للعدّ.",resetAll:"إعادة كل العدادات",tab_start:"الرئيسية",tab_quran:"القرآن",tab_gebet:"الصلاة",tab_tasbih:"التسبيح",tab_duas:"الأذكار",
+ tomorrowFajr:"الفجر (غدًا)",today:"اليوم، ",localTime:"التوقيت المحلي",qsub:(d,km)=>`من الشمال باتجاه عقارب الساعة · ${km} كم إلى مكة`,badCoord:"الإحداثيات غير صحيحة.",noCity:"المدينة غير موجودة في القائمة – استخدم 📍 موقعي أو أدخل إحداثيات مثل 51.94, 8.88",locating:"جارٍ تحديد الموقع …",noGeo:"تحديد الموقع غير متاح.",denied:"تم رفض الوصول إلى الموقع – اسمح به في إعدادات المتصفح.",geoFail:"تعذّر تحديد الموقع.",near:c=>"بالقرب من "+c,myLoc:"موقعي",myLocNear:c=>`موقعي (قرب ${c})`,ownCoord:"إحداثيات مخصصة",facing:"✓ أنت متجه نحو القبلة.",turn:(n,r)=>`استدر ${n}° إلى ${r?"اليمين":"اليسار"}.`,cmpDenied:"البوصلة غير مسموح بها. وجّه «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",flat:"ضع الهاتف بشكل مستوٍ …",noCmp:"لا توجد بيانات بوصلة – وجّه «ش» نحو الشمال.",
+ contTx:(s,a)=>`${s} · الآية ${a}`,startF:"ابدأ بسورة الفاتحة",loadErr:"تعذّر تحميل السور. تحقق من الاتصال بالإنترنت.",retry:"إعادة المحاولة",verse:a=>"الآية "+a,noBm:"لا توجد علامات بعد. اضغط ☆ بجانب الآية أثناء القراءة.",meta:(m,n)=>`${m?"مكية":"مدنية"} · ${n} آية`,noSurah:"لم يتم العثور على سورة.",loadingSu:"جارٍ تحميل السورة …",surahErr:"تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت.",rEn:s=>`السورة ${s.number} · ${s.revelationType==="Meccan"?"مكية":"مدنية"} · ${s.numberOfAyahs} آية`,
+ plLoad:"جارٍ التحميل …",plTx:(s,a,n)=>`${s} · الآية ${a} / ${n}`,audioNA:"الصوت غير متاح – تحقق من الإنترنت.",audioErr:"تعذّر تحميل الصوت.",vodErr:"آية اليوم تحتاج إلى اتصال بالإنترنت.",of:n=>"من "+n,rounds:n=>`جولات مكتملة: ${n}`,total:n=>"مجموع اليوم: "+n,count:(c,n)=>`العدّ: ${c} من ${n}`,minLbl:n=>n+" (دقائق)",
+ dirs:null,loc:"ar-u-nu-latn",tr:"ar.muyassar"}};
+let lang=store.get("lang",(navigator.language||"de").startsWith("ar")?"ar":"de");
+const t=(k,...a)=>{const v=(L[lang]||L.de)[k];return typeof v==="function"?v(...a):v};
+const isAr=()=>lang==="ar";
+
 /* ================= SKINS ================= */
-const SKINS=[["green","Grün","#0e5a45"],["blue","Blau","#1d4e89"],["brown","Klassisch","#6b4226"],["night","Nacht","#112420"],["light","Hell","#e6ece7"]];
+const SKINS=[["green","Grün","#0e5a45","أخضر"],["blue","Blau","#1d4e89","أزرق"],["brown","Klassisch","#6b4226","كلاسيكي"],["night","Nacht","#112420","ليلي"],["light","Hell","#e6ece7","فاتح"]];
 let skin=store.get("skin",matchMedia("(prefers-color-scheme: dark)").matches?"night":"green");
 function applySkin(){document.body.dataset.skin=skin;const c=SKINS.find(s=>s[0]===skin);document.querySelector('meta[name=theme-color]').content=c?c[2]:"#0e5a45";
- $("skins").innerHTML=SKINS.map(([k,n,c])=>`<button data-k="${k}" aria-pressed="${k===skin}"><i style="background:${c}"></i>${n}</button>`).join("")}
+ $("skins").innerHTML=SKINS.map(([k,n,c,a])=>`<button data-k="${k}" aria-pressed="${k===skin}"><i style="background:${c}"></i>${isAr()?a:n}</button>`).join("")}
 $("skins").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;skin=b.dataset.k;store.set("skin",skin);applySkin()});
 applySkin();
 
 /* ================= PRAYER TIMES ================= */
 const R=Math.PI/180,sin=d=>Math.sin(d*R),cos=d=>Math.cos(d*R),tan=d=>Math.tan(d*R),asin=x=>Math.asin(x)/R,acos=x=>Math.acos(x)/R,atan2=(y,x)=>Math.atan2(y,x)/R,fixA=a=>((a%360)+360)%360,fixH=h=>((h%24)+24)%24;
 const KAABA=[21.4225,39.8262];
-const METHODS={mwl:{n:"Muslim World League",f:18,i:17},diyanet:{n:"Diyanet (Türkei)",f:18,i:17},isna:{n:"ISNA (Nordamerika)",f:15,i:15},egypt:{n:"Ägyptische Behörde",f:19.5,i:17.5},makkah:{n:"Umm al-Qura (Mekka)",f:18.5,im:90},karachi:{n:"Universität Karachi",f:18,i:18},tehran:{n:"Teheran (Geophysik)",f:17.7,i:14}};
+const METHODS={mwl:{n:"Muslim World League",a:"رابطة العالم الإسلامي",f:18,i:17},diyanet:{n:"Diyanet (Türkei)",a:"رئاسة الشؤون الدينية التركية",f:18,i:17},isna:{n:"ISNA (Nordamerika)",a:"الجمعية الإسلامية لأمريكا الشمالية",f:15,i:15},egypt:{n:"Ägyptische Behörde",a:"الهيئة المصرية العامة للمساحة",f:19.5,i:17.5},makkah:{n:"Umm al-Qura (Mekka)",a:"أم القرى (مكة)",f:18.5,im:90},karachi:{n:"Universität Karachi",a:"جامعة العلوم الإسلامية بكراتشي",f:18,i:18},tehran:{n:"Teheran (Geophysik)",a:"معهد الجيوفيزياء بطهران",f:17.7,i:14}};
 const P=[["fajr","Fajr","الفجر"],["sunrise","Sonnenaufgang","الشروق"],["dhuhr","Dhuhr","الظهر"],["asr","Asr","العصر"],["maghrib","Maghrib","المغرب"],["isha","Isha","العشاء"]];
 const CITIES=[["Detmold",51.9387,8.8791,"Europe/Berlin"],["Bielefeld",52.0302,8.5325,"Europe/Berlin"],["Paderborn",51.7189,8.7575,"Europe/Berlin"],["Lemgo",52.0277,8.9016,"Europe/Berlin"],["Bad Salzuflen",52.0868,8.7506,"Europe/Berlin"],["Herford",52.1146,8.6734,"Europe/Berlin"],["Gütersloh",51.9069,8.3785,"Europe/Berlin"],["Hannover",52.3759,9.732,"Europe/Berlin"],["Berlin",52.52,13.405,"Europe/Berlin"],["Hamburg",53.5511,9.9937,"Europe/Berlin"],["München",48.1351,11.582,"Europe/Berlin"],["Köln",50.9375,6.9603,"Europe/Berlin"],["Frankfurt am Main",50.1109,8.6821,"Europe/Berlin"],["Stuttgart",48.7758,9.1829,"Europe/Berlin"],["Düsseldorf",51.2277,6.7735,"Europe/Berlin"],["Dortmund",51.5136,7.4653,"Europe/Berlin"],["Essen",51.4556,7.0116,"Europe/Berlin"],["Duisburg",51.4344,6.7623,"Europe/Berlin"],["Münster",51.9607,7.6261,"Europe/Berlin"],["Osnabrück",52.2799,8.0472,"Europe/Berlin"],["Kassel",51.3127,9.4797,"Europe/Berlin"],["Bremen",53.0793,8.8017,"Europe/Berlin"],["Leipzig",51.3397,12.3731,"Europe/Berlin"],["Dresden",51.0504,13.7373,"Europe/Berlin"],["Nürnberg",49.4521,11.0767,"Europe/Berlin"],["Mannheim",49.4875,8.466,"Europe/Berlin"],["Wien",48.2082,16.3738,"Europe/Vienna"],["Zürich",47.3769,8.5417,"Europe/Zurich"],["Amsterdam",52.3676,4.9041,"Europe/Amsterdam"],["Brüssel",50.8503,4.3517,"Europe/Brussels"],["Paris",48.8566,2.3522,"Europe/Paris"],["London",51.5074,-0.1278,"Europe/London"],["Istanbul",41.0082,28.9784,"Europe/Istanbul"],["Ankara",39.9334,32.8597,"Europe/Istanbul"],["Sarajevo",43.8563,18.4131,"Europe/Sarajevo"],["Mekka",21.4225,39.8262,"Asia/Riyadh"],["Medina",24.4686,39.6142,"Asia/Riyadh"],["Riad",24.7136,46.6753,"Asia/Riyadh"],["Dubai",25.2048,55.2708,"Asia/Dubai"],["Doha",25.2854,51.531,"Asia/Qatar"],["Kairo",30.0444,31.2357,"Africa/Cairo"],["Amman",31.9454,35.9284,"Asia/Amman"],["Beirut",33.8938,35.5018,"Asia/Beirut"],["Damaskus",33.5138,36.2765,"Asia/Damascus"],["Jerusalem",31.7683,35.2137,"Asia/Jerusalem"],["Bagdad",33.3152,44.3661,"Asia/Baghdad"],["Erbil",36.1911,44.0092,"Asia/Baghdad"],["Teheran",35.6892,51.389,"Asia/Tehran"],["Kabul",34.5553,69.2075,"Asia/Kabul"],["Islamabad",33.6844,73.0479,"Asia/Karachi"],["Karatschi",24.8607,67.0011,"Asia/Karachi"],["Casablanca",33.5731,-7.5898,"Africa/Casablanca"],["Tunis",36.8065,10.1815,"Africa/Tunis"],["Algier",36.7538,3.0588,"Africa/Algiers"],["Jakarta",-6.2088,106.8456,"Asia/Jakarta"],["Kuala Lumpur",3.139,101.6869,"Asia/Kuala_Lumpur"],["New York",40.7128,-74.006,"America/New_York"],["Toronto",43.6532,-79.3832,"America/Toronto"]];
+const CAR={"Detmold": "ديتمولد", "Bielefeld": "بيليفيلد", "Paderborn": "بادربورن", "Lemgo": "ليمغو", "Bad Salzuflen": "باد زالتسوفلن", "Herford": "هيرفورد", "Gütersloh": "غوترسلوه", "Hannover": "هانوفر", "Berlin": "برلين", "Hamburg": "هامبورغ", "München": "ميونخ", "Köln": "كولونيا", "Frankfurt am Main": "فرانكفورت", "Stuttgart": "شتوتغارت", "Düsseldorf": "دوسلدورف", "Dortmund": "دورتموند", "Essen": "إيسن", "Duisburg": "دويسبورغ", "Münster": "مونستر", "Osnabrück": "أوسنابروك", "Kassel": "كاسل", "Bremen": "بريمن", "Leipzig": "لايبزيغ", "Dresden": "دريسدن", "Nürnberg": "نورنبرغ", "Mannheim": "مانهايم", "Wien": "فيينا", "Zürich": "زيورخ", "Amsterdam": "أمستردام", "Brüssel": "بروكسل", "Paris": "باريس", "London": "لندن", "Istanbul": "إسطنبول", "Ankara": "أنقرة", "Sarajevo": "سراييفو", "Mekka": "مكة المكرمة", "Medina": "المدينة المنورة", "Riad": "الرياض", "Dubai": "دبي", "Doha": "الدوحة", "Kairo": "القاهرة", "Amman": "عمّان", "Beirut": "بيروت", "Damaskus": "دمشق", "Jerusalem": "القدس", "Bagdad": "بغداد", "Erbil": "أربيل", "Teheran": "طهران", "Kabul": "كابل", "Islamabad": "إسلام آباد", "Karatschi": "كراتشي", "Casablanca": "الدار البيضاء", "Tunis": "تونس", "Algier": "الجزائر", "Jakarta": "جاكرتا", "Kuala Lumpur": "كوالالمبور", "New York": "نيويورك", "Toronto": "تورونتو"};
+const cName=c=>isAr()&&CAR[c]?CAR[c]:c;
 const devTZ=Intl.DateTimeFormat().resolvedOptions().timeZone;
 let loc=store.get("loc",{name:"Detmold",lat:51.9387,lng:8.8791,tz:"Europe/Berlin"});
 let cfg=store.get("cfg",{method:"mwl",asr:1,adj:{}});cfg.adj=cfg.adj||{};
@@ -359,36 +382,36 @@ const abs=(D,h)=>Date.UTC(D.y,D.m-1,D.d)+(h-D.off)*3600e3;
 
 function renderTimes(){
  const D=forDay(dayOff),T=forDay(0),TM=forDay(1),now=Date.now();
- const dn=new Date(Date.UTC(D.y,D.m-1,D.d,12)).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
- $("date").textContent=dayOff===0?"Heute, "+dn:dn;
- let nx=null;for(const [k,n] of P){if(k==="sunrise")continue;const t=abs(T,T.h[k]);if(t>now){nx={k,n,t};break}}
- if(!nx)nx={k:"fajr",n:"Fajr (morgen)",t:abs(TM,TM.h.fajr)};
+ const dn=new Date(Date.UTC(D.y,D.m-1,D.d,12)).toLocaleDateString(t("loc"),{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+ $("date").textContent=dayOff===0?t("today")+dn:dn;
+ let nx=null;for(const [k,n,a] of P){if(k==="sunrise")continue;const tt=abs(T,T.h[k]);if(tt>now){nx={k,n:isAr()?a:n,t:tt};break}}
+ if(!nx)nx={k:"fajr",n:t("tomorrowFajr"),t:abs(TM,TM.h.fajr)};
  let cur=null;for(const [k] of P){if(k!=="sunrise"&&abs(T,T.h[k])<=now)cur=k}
- $("list").innerHTML=P.map(([k,n,a])=>`<div class="row${k==="sunrise"?" sun":""}${dayOff===0&&k===cur?" now":""}"><div><span class="n">${n}</span><span class="ar" lang="ar">${a}</span></div><div class="t">${fmt(D.h[k])}</div></div>`).join("");
+ $("list").innerHTML=P.map(([k,n,a])=>`<div class="row${k==="sunrise"?" sun":""}${dayOff===0&&k===cur?" now":""}"><div><span class="n">${isAr()?a:n}</span>${isAr()?"":`<span class="ar" lang="ar">${a}</span>`}</div><div class="t">${fmt(D.h[k])}</div></div>`).join("");
  const s=Math.max(0,Math.floor((nx.t-now)/1000)),cd=`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
  $("nn1").textContent=$("nn2").textContent=nx.n;$("cd1").textContent=$("cd2").textContent=cd;
- $("strip").innerHTML=P.filter(p=>p[0]!=="sunrise").map(([k,n])=>`<div class="${k===nx.k?"on":""}">${n}<b>${fmt(T.h[k])}</b></div>`).join("");
+ $("strip").innerHTML=P.filter(p=>p[0]!=="sunrise").map(([k,n,a])=>`<div class="${k===nx.k?"on":""}">${isAr()?a:n}<b>${fmt(T.h[k])}</b></div>`).join("");
 }
 function renderHijri(){
  const d=new Date();
  try{$("hijAr").textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}
  let hd="";try{hd=new Intl.DateTimeFormat("de-DE-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}
- $("hijDe").textContent=(hd?hd+" · ":"")+d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const gd=d.toLocaleDateString(t("loc"),{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("hijDe").textContent=isAr()?gd:(hd?hd+" · ":"")+gd;
 }
 function renderPlace(){
- const tzN=loc.tz!==devTZ?` · Ortszeit ${loc.tz.split("/").pop().replace("_"," ")}`:"";
- $("where1").textContent=$("where2").textContent=`📍 ${loc.name}${tzN}`;
+ const tzN=loc.tz!==devTZ?` · ${t("localTime")} ${loc.tz.split("/").pop().replace("_"," ")}`:"";
+ $("where1").textContent=$("where2").textContent=`📍 ${locName()}${tzN}`;
  const [a,b]=KAABA,dl=b-loc.lng,q=fixA(atan2(sin(dl),cos(loc.lat)*tan(a)-sin(loc.lat)*cos(dl)));
  const hv=sin((a-loc.lat)/2)**2+cos(loc.lat)*cos(a)*sin(dl/2)**2,km=Math.round(6371*2*Math.asin(Math.sqrt(hv)));
- const dirs=["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"];
- $("qdeg").textContent=q.toFixed(1)+"°";$("qsub").textContent=`von Norden im Uhrzeigersinn (${dirs[Math.round(q/22.5)%16]}) · ${km.toLocaleString("de-DE")} km bis Mekka`;
+ const dirs=t("dirs");
+ $("qdeg").textContent=q.toFixed(1)+"°";$("qsub").textContent=t("qsub",dirs?dirs[Math.round(q/22.5)%16]:"",km.toLocaleString(t("loc")));
  $("needle").setAttribute("transform",`rotate(${q} 150 150)`);loc.q=q;renderTimes()}
 function setLoc(l){loc=l;store.set("loc",l);renderPlace()}
+function locName(){if(loc.kind==="gps")return loc.near?t("myLocNear",cName(loc.near)):t("myLoc");if(loc.kind==="coord")return loc.near?t("near",cName(loc.near)):t("ownCoord");return cName(loc.city||loc.name)}
 $("ticks").innerHTML=Array.from({length:72},(_,i)=>{const b=i%6===0;return`<line x1="150" y1="${b?14:18}" x2="150" y2="26" stroke="var(--mute)" stroke-width="${b?2:1}" transform="rotate(${i*5} 150 150)"/>`}).join("");
-$("cities").innerHTML=CITIES.map(c=>`<option value="${c[0]}">`).join("");
-$("method").innerHTML=Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
-$("method").value=cfg.method;$("asr").value=String(cfg.asr);
-$("adj").innerHTML=P.map(([k,n])=>`<label>${n} (Min.)<input type="number" step="1" min="-60" max="60" id="adj_${k}" value="${cfg.adj[k]||0}"></label>`).join("");
+
+$("adj").innerHTML=P.map(([k])=>`<label><span id="adjl_${k}"></span><input type="number" step="1" min="-60" max="60" id="adj_${k}" value="${cfg.adj[k]||0}"></label>`).join("");
+function langPrayerUI(){$("cities").innerHTML=CITIES.map(c=>`<option value="${esc(cName(c[0]))}">`).join("");$("method").innerHTML=Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${isAr()?v.a:v.n}</option>`).join("");$("method").value=cfg.method;$("asr").value=String(cfg.asr);for(const [k,n,a] of P)$("adjl_"+k).textContent=t("minLbl",isAr()?a:n)}
 const saveCfg=()=>{store.set("cfg",cfg);renderTimes()};
 $("method").onchange=e=>{cfg.method=e.target.value;saveCfg()};$("asr").onchange=e=>{cfg.asr=+e.target.value;saveCfg()};
 for(const [k] of P)$("adj_"+k).oninput=e=>{cfg.adj[k]=Math.max(-60,Math.min(60,+e.target.value||0));saveCfg()};
@@ -396,22 +419,23 @@ $("prev").onclick=()=>{dayOff--;renderTimes()};$("nextd").onclick=()=>{dayOff++;
 function nearest(lat,lng){let best=null,bd=1e9;for(const c of CITIES){const d=Math.hypot(c[1]-lat,(c[2]-lng)*cos(lat));if(d<bd){bd=d;best=c}}return bd<.25?best[0]:null}
 $("f").onsubmit=e=>{e.preventDefault();const v=$("q").value.trim();$("msg").textContent="";
  const m=v.match(/^(-?\d+(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d+(?:[.,]\d+)?)$/);
- if(m){const lat=+m[1].replace(",","."),lng=+m[2].replace(",",".");if(Math.abs(lat)>90||Math.abs(lng)>180){$("msg").textContent="Koordinaten ungültig.";return}const nc=nearest(lat,lng);setLoc({name:nc?"Nahe "+nc:"Eigene Koordinaten",lat,lng,tz:devTZ});$("q").value="";return}
- const c=v&&(CITIES.find(c=>c[0].toLowerCase()===v.toLowerCase())||CITIES.find(c=>c[0].toLowerCase().startsWith(v.toLowerCase())));
- if(!c){$("msg").textContent="Stadt nicht in der Liste – nutze 📍 Standort oder Koordinaten wie „51.94, 8.88“.";return}
- setLoc({name:c[0],lat:c[1],lng:c[2],tz:c[3]});$("q").value=""};
-$("gps").onclick=()=>{$("msg").textContent="Standort wird ermittelt …";
- if(!navigator.geolocation){$("msg").textContent="Standort nicht verfügbar.";return}
- navigator.geolocation.getCurrentPosition(p=>{const {latitude:lat,longitude:lng}=p.coords,nc=nearest(lat,lng);setLoc({name:nc?"Mein Standort (bei "+nc+")":"Mein Standort",lat,lng,tz:devTZ});$("msg").textContent=""},
-  err=>{$("msg").textContent=err.code===1?"Standortzugriff verweigert – in den Browser-Einstellungen erlauben.":"Standort konnte nicht ermittelt werden."},{timeout:15000,maximumAge:600000})};
+ if(m){const lat=+m[1].replace(",","."),lng=+m[2].replace(",",".");if(Math.abs(lat)>90||Math.abs(lng)>180){$("msg").textContent=t("badCoord");return}const nc=nearest(lat,lng);setLoc({kind:"coord",near:nc,lat,lng,tz:devTZ});$("q").value="";return}
+ const lv=v.toLowerCase(),nm=c=>[c[0].toLowerCase(),(CAR[c[0]]||"").toLowerCase()];
+ const c=v&&(CITIES.find(c=>nm(c).includes(lv))||CITIES.find(c=>nm(c).some(x=>x&&x.startsWith(lv))));
+ if(!c){$("msg").textContent=t("noCity");return}
+ setLoc({kind:"city",city:c[0],lat:c[1],lng:c[2],tz:c[3]});$("q").value=""};
+$("gps").onclick=()=>{$("msg").textContent=t("locating");
+ if(!navigator.geolocation){$("msg").textContent=t("noGeo");return}
+ navigator.geolocation.getCurrentPosition(p=>{const {latitude:lat,longitude:lng}=p.coords,nc=nearest(lat,lng);setLoc({kind:"gps",near:nc,lat,lng,tz:devTZ});$("msg").textContent=""},
+  err=>{$("msg").textContent=err.code===1?t("denied"):t("geoFail")},{timeout:15000,maximumAge:600000})};
 function onOri(e){let h=null;if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
  heading=h;$("dial").style.transform=`rotate(${-h}deg)`;$("mark").style.display="";const diff=((loc.q-h+540)%360)-180;
- $("cnote").textContent=Math.abs(diff)<5?"✓ Du schaust Richtung Qibla.":`Drehe dich ${Math.round(Math.abs(diff))}° nach ${diff>0?"rechts":"links"}.`}
+ $("cnote").textContent=Math.abs(diff)<5?t("facing"):t("turn",Math.round(Math.abs(diff)),diff>0)}
 $("cmpb").onclick=async()=>{let ok=false;
  try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function")ok=(await DeviceOrientationEvent.requestPermission())==="granted";else ok=typeof DeviceOrientationEvent!=="undefined"}catch(e){ok=false}
- if(!ok){$("cnote").textContent="Kompass nicht freigegeben. „N“ nach Norden ausrichten – das Kaaba-Symbol zeigt zur Qibla.";return}
- addEventListener("deviceorientationabsolute",onOri);addEventListener("deviceorientation",onOri);$("cnote").textContent="Handy flach halten …";
- setTimeout(()=>{if(heading==null)$("cnote").textContent="Keine Kompassdaten – „N“ nach Norden ausrichten."},3000)};
+ if(!ok){$("cnote").textContent=t("cmpDenied");return}
+ addEventListener("deviceorientationabsolute",onOri);addEventListener("deviceorientation",onOri);$("cnote").textContent=t("flat");
+ setTimeout(()=>{if(heading==null)$("cnote").textContent=t("noCmp")},3000)};
 
 /* ================= QURAN ================= */
 const API="https://api.alquran.cloud/v1";
@@ -424,30 +448,32 @@ async function getData(url,key){
 let surahs=[],bms=store.get("bm",[]),last=store.get("last",null),qs=store.get("qs",28),showQTr=store.get("qtr",true),rec=store.get("rec","ar.alafasy"),listMode="sur";
 document.documentElement.style.setProperty("--qs",qs+"px");
 $("rec").innerHTML=RECS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");$("rec").value=rec;
-const sName=n=>{const s=surahs[n-1];return s?s.englishName:"Sure "+n};
+const arName=s=>s.name.replace(/^سُورَةُ\s*/,"");
+const sName=n=>{const s=surahs[n-1];return s?(isAr()?arName(s):s.englishName):String(n)};
+const norm=x=>x.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ة/g,"ه");
 function renderCont(){
- if(last){$("contTx").textContent=`${sName(last.s)} · Vers ${last.a}`;$("contq").href=`#s${last.s}-${last.a}`}
- else{$("contTx").textContent="Beginne mit Al-Fatiha";$("contq").href="#s1"}}
+ if(last){$("contTx").textContent=t("contTx",sName(last.s),last.a);$("contq").href=`#s${last.s}-${last.a}`}
+ else{$("contTx").textContent=t("startF");$("contq").href="#s1"}}
 async function loadSurahs(){
  try{surahs=await getData(API+"/surah","sl");renderList();renderCont()}
- catch(e){$("sl").innerHTML=`<div class="load">Suren konnten nicht geladen werden. Bitte Internetverbindung prüfen.<br><br><button id="retry">Erneut versuchen</button></div>`;$("retry").onclick=loadSurahs}}
+ catch(e){$("sl").innerHTML=`<div class="load">${t("loadErr")}<br><br><button id="retry">${t("retry")}</button></div>`;$("retry").onclick=loadSurahs}}
 function renderList(){
  if(listMode==="bm"){
-  $("sl").innerHTML=bms.length?bms.map(b=>`<a class="sr" href="#s${b.s}-${b.a}"><div class="num">${b.s}</div><div><div class="en">${esc(sName(b.s))}</div><div class="meta">Vers ${b.a}</div></div><div class="an" lang="ar">${esc(surahs[b.s-1]?.name||"")}</div></a>`).join(""):`<div class="load">Noch keine Lesezeichen. Tippe beim Lesen auf ☆ neben einem Vers.</div>`;return}
- const q=$("qs").value.trim().toLowerCase().replace(/[-' ]/g,"");
- const f=surahs.filter(s=>!q||String(s.number)===q||s.englishName.toLowerCase().replace(/[-' ]/g,"").includes(q)||s.englishNameTranslation.toLowerCase().includes(q)||s.name.includes($("qs").value.trim()));
- $("sl").innerHTML=f.map(s=>`<a class="sr" href="#s${s.number}"><div class="num">${s.number}</div><div><div class="en">${esc(s.englishName)}</div><div class="meta">${s.revelationType==="Meccan"?"Mekka":"Medina"} · ${s.numberOfAyahs} Verse</div></div><div class="an" lang="ar">${esc(s.name.replace(/^سُورَةُ\s*/,""))}</div></a>`).join("")||`<div class="load">Keine Sure gefunden.</div>`}
+  $("sl").innerHTML=bms.length?bms.map(b=>`<a class="sr" href="#s${b.s}-${b.a}"><div class="num">${b.s}</div><div><div class="en">${esc(sName(b.s))}</div><div class="meta">${t("verse",b.a)}</div></div><div class="an" lang="ar">${isAr()?"":esc(surahs[b.s-1]?arName(surahs[b.s-1]):"")}</div></a>`).join(""):`<div class="load">${t("noBm")}</div>`;return}
+ const raw=$("qs").value.trim(),q=raw.toLowerCase().replace(/[-' ]/g,""),qa=norm(raw);
+ const f=surahs.filter(s=>!q||String(s.number)===q||s.englishName.toLowerCase().replace(/[-' ]/g,"").includes(q)||s.englishNameTranslation.toLowerCase().includes(q)||(qa&&norm(s.name).includes(qa)));
+ $("sl").innerHTML=f.map(s=>`<a class="sr" href="#s${s.number}"><div class="num">${s.number}</div><div><div class="en">${esc(isAr()?arName(s):s.englishName)}</div><div class="meta">${t("meta",s.revelationType==="Meccan",s.numberOfAyahs)}</div></div><div class="an"${isAr()?' style="font-family:inherit;font-size:14px;color:var(--mute)"':' lang="ar"'}>${esc(isAr()?s.englishName:arName(s))}</div></a>`).join("")||`<div class="load">${t("noSurah")}</div>`}
 $("qs").oninput=renderList;
 $("pSur").onclick=()=>{listMode="sur";$("pSur").setAttribute("aria-pressed","true");$("pBm").setAttribute("aria-pressed","false");$("qs").style.display="";renderList()};
 $("pBm").onclick=()=>{listMode="bm";$("pBm").setAttribute("aria-pressed","true");$("pSur").setAttribute("aria-pressed","false");$("qs").style.display="none";renderList()};
 
 let cur=null; // {n, ar:[], de:[]}
 async function openSurah(n,ayah){
- $("rd").innerHTML=`<div class="load">Sure wird geladen …</div>`;
- const s=surahs[n-1];$("rAn").textContent=s?s.name:"";$("rEn").textContent=s?`${n}. ${s.englishName} · ${s.englishNameTranslation} · ${s.numberOfAyahs} Verse`:"Sure "+n;
+ $("rd").innerHTML=`<div class="load">${t("loadingSu")}</div>`;
+ const s=surahs[n-1];$("rAn").textContent=s?s.name:"";$("rEn").textContent=s?t("rEn",s):String(n);
  document.querySelector("#v-read h1").textContent="";
  try{
-  const d=await getData(`${API}/surah/${n}/editions/quran-uthmani,de.bubenheim`,"s"+n);
+  const ed=t("tr"),d=await getData(`${API}/surah/${n}/editions/quran-uthmani,${ed}`,"s"+n+ed);
   const ar=d[0].ayahs.map(a=>a.text.replace(/^﻿/,"")),de=d[1].ayahs.map(a=>a.text);
   if(n!==1&&n!==9&&ar[0].startsWith("بِسْمِ")){ar[0]=ar[0].split(" ").slice(4).join(" ")}
   cur={n,ar,de,num:d[0].ayahs.map(a=>a.number)};
@@ -458,7 +484,7 @@ async function openSurah(n,ayah){
   if(ayah>1){const el=$("ay"+ayah);if(el)el.scrollIntoView({block:"start"})}else scrollTo(0,0);
   if(pl.n===n)markPlaying();
   watchRead();
- }catch(e){$("rd").innerHTML=`<div class="load">Sure konnte nicht geladen werden. Bitte Internetverbindung prüfen.</div>`}}
+ }catch(e){$("rd").innerHTML=`<div class="load">${t("surahErr")}</div>`}}
 let io=null;
 function watchRead(){if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&cur){last={s:cur.n,a:+e.target.dataset.a};store.set("last",last)}},{rootMargin:"-30% 0px -60% 0px"});
  document.querySelectorAll(".ay").forEach(el=>io.observe(el))}
@@ -477,16 +503,16 @@ $("rec").onchange=e=>{rec=e.target.value;store.set("rec",rec);if(pl.n){const n=p
 const au=new Audio();au.preload="auto";
 const pl={n:0,a:0,urls:[]};
 async function playFrom(n,a){
- try{$("plTx").textContent="Wird geladen …";$("player").classList.add("on");document.body.classList.add("hasp");
+ try{$("plTx").textContent=t("plLoad");$("player").classList.add("on");document.body.classList.add("hasp");
   const d=await getData(`${API}/surah/${n}/${rec}`,"a_"+rec+"_"+n);pl.n=n;pl.urls=d.ayahs.map(x=>x.audio);playAyah(a)}
- catch(e){$("plTx").textContent="Audio nicht verfügbar – Internet prüfen."}}
+ catch(e){$("plTx").textContent=t("audioNA")}}
 function playAyah(a){if(a<1||a>pl.urls.length){stopAudio();return}pl.a=a;au.src=pl.urls[a-1];au.play().catch(()=>{$("plTog").textContent="▶"});$("plTog").textContent="⏸";
- $("plTx").textContent=`${sName(pl.n)} · Vers ${a} / ${pl.urls.length}`;markPlaying();
+ $("plTx").textContent=t("plTx",sName(pl.n),a,pl.urls.length);markPlaying();
  if(a<pl.urls.length){const pre=new Audio();pre.preload="auto";pre.src=pl.urls[a]}}
 function markPlaying(){document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"));if(cur&&cur.n===pl.n){const el=$("ay"+pl.a);if(el){el.classList.add("play");if(location.hash.startsWith("#s"))el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}}
 function stopAudio(){au.pause();pl.n=0;$("player").classList.remove("on");document.body.classList.remove("hasp");document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"))}
 au.onended=()=>playAyah(pl.a+1);
-au.onerror=()=>{if(pl.n)$("plTx").textContent="Audio konnte nicht geladen werden."};
+au.onerror=()=>{if(pl.n)$("plTx").textContent=t("audioErr")};
 $("plTog").onclick=()=>{if(au.paused){au.play().catch(()=>{});$("plTog").textContent="⏸"}else{au.pause();$("plTog").textContent="▶"}};
 $("plNext").onclick=()=>playAyah(pl.a+1);$("plPrev").onclick=()=>playAyah(Math.max(1,pl.a-1));$("plStop").onclick=stopAudio;
 $("plTx").onclick=()=>{if(pl.n)location.hash=`#s${pl.n}-${pl.a}`};
@@ -494,21 +520,21 @@ $("plTx").onclick=()=>{if(pl.n)location.hash=`#s${pl.n}-${pl.a}`};
 /* verse of the day */
 async function loadVod(){
  const d=new Date(),idx=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),k=(idx*389)%6236+1;
- try{const r=await getData(`${API}/ayah/${k}/editions/quran-uthmani,de.bubenheim`,"vod_"+k);
-  const a=r[0],t=a.text.replace(/^﻿/,"");
-  $("vod").innerHTML=`<p class="ar" lang="ar">${esc(t)} <span class="am">﴿${arNum(a.numberInSurah)}﴾</span></p><p class="mute" style="margin:0 0 10px">${esc(r[1].text)}</p><a href="#s${a.surah.number}-${a.numberInSurah}" style="color:var(--acc);font-weight:600;text-decoration:none">${esc(a.surah.englishName)} ${a.surah.number}:${a.numberInSurah} ›</a>`}
- catch(e){$("vod").innerHTML=`<div class="mute sm">Vers des Tages braucht eine Internetverbindung.</div>`}}
+ try{const ed=t("tr"),r=await getData(`${API}/ayah/${k}/editions/quran-uthmani,${ed}`,"vod_"+k+ed);
+  const a=r[0],tx=a.text.replace(/^﻿/,"");
+  $("vod").innerHTML=`<p class="ar" lang="ar">${esc(tx)} <span class="am">﴿${arNum(a.numberInSurah)}﴾</span></p><p class="mute" style="margin:0 0 10px">${esc(r[1].text)}</p><a href="#s${a.surah.number}-${a.numberInSurah}" style="color:var(--acc);font-weight:600;text-decoration:none">${esc(isAr()?a.surah.name:a.surah.englishName)} ${a.surah.number}:${a.numberInSurah} ${t("fwd")}</a>`}
+ catch(e){$("vod").innerHTML=`<div class="mute sm">${t("vodErr")}</div>`}}
 
 /* ================= TASBIH ================= */
 const DHIKR=[["سُبْحَانَ اللّٰهِ","Subhanallah · Gepriesen sei Allah"],["الْحَمْدُ لِلّٰهِ","Alhamdulillah · Alles Lob gebührt Allah"],["اللّٰهُ أَكْبَرُ","Allahu akbar · Allah ist größer"],["لَا إِلَٰهَ إِلَّا اللّٰهُ","La ilaha illallah · Kein Gott außer Allah"],["أَسْتَغْفِرُ اللّٰهَ","Astaghfirullah · Ich bitte Allah um Vergebung"],["سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ","Subhanallahi wa bihamdihi"],["لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ","La hawla wa la quwwata illa billah"],["اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ","Salawat auf den Propheten ﷺ"]];
 let tb=store.get("tb",{i:0,tgt:33,c:0,r:0,tot:0,day:""});
 const today=()=>new Date().toDateString();
 if(tb.day!==today()){tb.tot=0;tb.day=today()}
-$("tbSel").innerHTML=DHIKR.map((d,i)=>`<option value="${i}">${d[1].split(" · ")[0]}</option>`).join("");
-function drawTb(){const d=DHIKR[tb.i]||DHIKR[0];$("tbSel").value=tb.i;$("tbTgt").value=tb.tgt;$("tbAr").textContent=d[0];$("tbDe").textContent=d[1];
- $("tbV").textContent=tb.c;$("tbOf").textContent=tb.tgt?"von "+tb.tgt:"ohne Ziel";
+function tbOpts(){$("tbSel").innerHTML=DHIKR.map((d,i)=>`<option value="${i}">${isAr()?d[0]:d[1].split(" · ")[0]}</option>`).join("")}
+function drawTb(){const d=DHIKR[tb.i]||DHIKR[0];$("tbSel").value=tb.i;$("tbTgt").value=tb.tgt;$("tbAr").textContent=d[0];$("tbDe").textContent=isAr()?"":d[1];
+ $("tbV").textContent=tb.c;$("tbOf").textContent=tb.tgt?t("of",tb.tgt):t("noT");
  $("arc").setAttribute("stroke-dashoffset",tb.tgt?289*(1-tb.c/tb.tgt):289);
- $("tbRounds").textContent=tb.r?`${tb.r} Runde${tb.r>1?"n":""} abgeschlossen`:"";$("tbTotal").textContent=`Heute insgesamt: ${tb.tot}`;store.set("tb",tb)}
+ $("tbRounds").textContent=tb.r?t("rounds",tb.r):"";$("tbTotal").textContent=t("total",tb.tot);store.set("tb",tb)}
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 $("ring").onclick=()=>{if(tb.day!==today()){tb.tot=0;tb.day=today()}tb.c++;tb.tot++;if(tb.tgt&&tb.c>=tb.tgt){tb.c=0;tb.r++;vib([60,80,60])}else vib(12);drawTb()};
 $("tbMinus").onclick=()=>{if(tb.c>0){tb.c--;tb.tot=Math.max(0,tb.tot-1)}drawTb()};
@@ -533,9 +559,10 @@ const DH=[
 {a:"لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",n:10,w:"Nach Fajr und Maghrib",d:"Es gibt keinen Gott außer Allah, dem Einen ohne Partner. Ihm gehört die Herrschaft und das Lob. Er gibt Leben und lässt sterben, und Er hat Macht über alles.",s:"Tirmidhi"},
 {a:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",n:1,w:"Nach Fajr",d:"O Allah, ich bitte Dich um nützliches Wissen, gute Versorgung und angenommene Taten.",s:"Ibn Majah"},
 {a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",n:1,w:"Jederzeit",d:"Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes, und bewahre uns vor der Strafe des Feuers.",s:"Al-Baqara 2:201"}];
+const DW={"Nach jedem Gebet": "بعد كل صلاة", "Nach jedem Gebet · 3× nach Fajr und Maghrib": "بعد كل صلاة · ثلاثًا بعد الفجر والمغرب", "Nach Fajr und Maghrib": "بعد الفجر والمغرب", "Nach Fajr": "بعد الفجر", "Jederzeit": "في كل وقت"},DS={"Muslim": "رواه مسلم", "Bukhari, Muslim": "متفق عليه", "Abu Dawud, Nasa'i": "رواه أبو داود والنسائي", "Al-Baqara 2:255": "البقرة ٢٥٥", "Sure 112": "سورة الإخلاص", "Sure 113": "سورة الفلق", "Sure 114": "سورة الناس", "Tirmidhi": "رواه الترمذي", "Ibn Majah": "رواه ابن ماجه", "Al-Baqara 2:201": "البقرة ٢٠١"};
 let cnt=store.get("dc",DH.map(()=>0));if(cnt.length!==DH.length)cnt=DH.map(()=>0);
-function drawD(){$("dl").innerHTML=DH.map((x,i)=>{const c=Math.min(cnt[i],x.n),dn=c>=x.n;return`<article class="card du${dn?" done":""}" data-i="${i}" role="button" tabindex="0" aria-label="Zählen: ${c} von ${x.n}"><div class="meta"><span class="when">${x.w}</span><span class="cnt">${dn?"✓ ":""}${c} / ${x.n}</span></div><p class="ar" lang="ar">${x.a}</p><p class="de">${x.d} <span style="opacity:.75">· ${x.s}</span></p><div class="pb" style="width:${c/x.n*100}%"></div></article>`}).join("")}
-const tapD=el=>{const i=+el.dataset.i;if(cnt[i]>=DH[i].n)return;cnt[i]++;store.set("dc",cnt);vib(cnt[i]>=DH[i].n?[40,60,40]:15);drawD()};
+function drawD(){$("dl").innerHTML=DH.map((x,i)=>{const c=Math.min(cnt[i],x.n),dn=c>=x.n;return`<article class="card du${dn?" done":""}" data-n="${i}" role="button" tabindex="0" aria-label="${t("count",c,x.n)}"><div class="meta"><span class="when">${isAr()?DW[x.w]||x.w:x.w}</span><span class="cnt">${dn?"✓ ":""}${c} / ${x.n}</span></div><p class="ar" lang="ar">${x.a}</p>${isAr()?`<p class="sm mute" style="margin:0">${DS[x.s]||x.s}</p>`:`<p class="de">${x.d} <span style="opacity:.75">· ${x.s}</span></p>`}<div class="pb" style="width:${c/x.n*100}%"></div></article>`}).join("")}
+const tapD=el=>{const i=+el.dataset.n;if(cnt[i]>=DH[i].n)return;cnt[i]++;store.set("dc",cnt);vib(cnt[i]>=DH[i].n?[40,60,40]:15);drawD()};
 $("dl").addEventListener("click",e=>{const el=e.target.closest(".du");if(el)tapD(el)});
 $("dl").addEventListener("keydown",e=>{const el=e.target.closest(".du");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tapD(el)}});
 $("rs").onclick=()=>{cnt=DH.map(()=>0);store.set("dc",cnt);drawD()};
@@ -559,9 +586,24 @@ function route(){
  pending=null}
 addEventListener("hashchange",route);
 
-drawTb();drawD();applyTr();renderHijri();renderPlace();
+function applyLang(){
+ const ar=isAr();document.documentElement.lang=ar?"ar":"de";document.documentElement.dir=ar?"rtl":"ltr";
+ document.title=ar?"القرآن ومواقيت الصلاة":"Quran & Gebetszeiten";
+ document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i);if(typeof v==="string")el.textContent=v});
+ document.querySelectorAll("[data-ip]").forEach(el=>el.placeholder=t(el.dataset.ip));
+ $("langb").textContent=ar?"DE":"ع";$("tr").style.display=ar?"none":"";
+ $("langs").innerHTML=[["de","Deutsch"],["ar","العربية"]].map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
+ applySkin();langPrayerUI();tbOpts();drawTb();drawD();applyTr();renderHijri();renderPlace();renderCont();if(surahs.length)renderList();
+ if(cur&&location.hash.startsWith("#s"))openSurah(cur.n,last&&last.s===cur.n?last.a:1);
+ loadVod()}
+function setLang(l){if(l===lang)return;lang=l;store.set("lang",l);applyLang()}
+$("langb").onclick=()=>setLang(isAr()?"de":"ar");
+$("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b)setLang(b.dataset.l)});
+
+
+cur=null;applyLang();
 if(!location.hash.startsWith("#s"))loadSurahs();
-loadVod();route();
+route();
 setInterval(()=>{renderTimes();if(new Date().getSeconds()===0)renderHijri()},1000);
 }
 </script>
