@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d4e89">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gebetszeiten">
+<title>Gebetszeiten & Qibla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, devotional, precise — a timetable you trust five times a day
+   IDEA: the printed prayer-time board in a mosque entrance, set in Iznik tile colours
+   PICTURE: the day's times as a large board with hanging times + a Qibla compass dial
+   COLOUR and TYPE: Iznik cobalt ground band, turquoise support, coral-red accent; Readex Pro (Latin + Arabic)
+   LAYOUT: location bar, then board + compass side by side above 860px, stacked on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#0a1826);--ink:light-dark(#10233a,#e9eef4);--mute:light-dark(#5b6b7d,#93a4b6);
+--card:light-dark(#ffffff,#112538);--line:light-dark(#e2ddd1,#1f3a52);
+--cob:light-dark(#1d4e89,#0f3a6b);--tq:light-dark(#138a8a,#3cc4c0);--red:light-dark(#c8402d,#ff7a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--cob);color:#fff;padding:22px max(5vw,16px) 26px;
+background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.12) 0 120px,transparent 121px),radial-gradient(circle at 100% 0,rgba(255,255,255,.07) 0 200px,transparent 201px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0 0 4px;font-weight:700;text-wrap:balance}
+.sub{opacity:.85;margin:0 0 16px}
+.loc{display:flex;flex-wrap:wrap;gap:8px}
+.loc input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:0;min-height:46px;background:#fff;color:#10233a}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid transparent;cursor:pointer;background:var(--tq);color:#fff;font-weight:600}
+button.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.msg{font-size:14px;margin-top:8px;opacity:.9;min-height:1.2em}
+main{padding:24px max(5vw,16px) 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.next{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.next .lbl{color:var(--mute);font-size:14px}
+.next .nm{font-size:28px;font-weight:600;line-height:1.1}
+.cd{font-size:clamp(34px,8vw,52px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:var(--red);white-space:nowrap}
+.day{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 4px}
+.day b{font-weight:600}
+.day button{background:transparent;color:var(--ink);border-color:var(--line);min-width:44px;padding:8px 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 10px;border-radius:12px}
+.row+.row{border-top:1px solid var(--line)}
+.row .n{font-size:18px;font-weight:600}
+.row .ar{font-size:14px;color:var(--mute);margin-inline-start:8px;font-weight:400}
+.row .t{font-size:30px;font-weight:300;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.sun .n,.row.sun .t{color:var(--mute);font-size:16px}.row.sun .t{font-size:22px}
+.row.now{background:color-mix(in srgb,var(--tq) 14%,transparent);border-color:transparent}
+.row.now .t{color:var(--tq);font-weight:400}
+.row.now+.row{border-color:transparent}
+h2{font-size:22px;margin:0 0 4px}
+.fig{position:relative;aspect-ratio:1;max-width:360px;margin:8px auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+#dial{transition:transform .25s linear}
+@media(prefers-reduced-motion:reduce){#dial{transition:none}}
+.qnum{text-align:center;font-size:40px;font-weight:300;line-height:1;white-space:nowrap}
+.qsub{text-align:center;color:var(--mute);font-size:14px;margin:6px 0 12px}
+.cmp{display:flex;justify-content:center}
+.cmp button{background:var(--cob)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+details{margin-top:24px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+label{display:block;font-size:14px;color:var(--mute)}
+select,.set input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.adj{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Gebetszeiten &amp; Qibla</h1>
+  <p class="sub" id="where">…</p>
+  <form class="loc" id="f">
+    <input id="q" list="cities" placeholder="Stadt suchen oder „52.04, 8.90“" autocomplete="off" aria-label="Ort">
+    <datalist id="cities"></datalist>
+    <button type="submit">Übernehmen</button>
+    <button type="button" class="ghost" id="gps">Mein Standort</button>
+  </form>
+  <div class="msg" id="msg"></div>
+</div></header>
+
+<main><div class="wrap">
+  <div class="grid">
+    <section class="card" aria-label="Gebetszeiten">
+      <div class="next">
+        <div><div class="lbl">Nächstes Gebet</div><div class="nm" id="nn">–</div></div>
+        <div class="cd" id="cd">–</div>
+      </div>
+      <div class="day">
+        <button id="prev" aria-label="Vorheriger Tag">‹</button>
+        <b id="date">–</b>
+        <button id="nextd" aria-label="Nächster Tag">›</button>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section class="card" aria-label="Qibla">
+      <h2>Qibla-Richtung</h2>
+      <div class="qnum" id="qdeg">–</div>
+      <div class="qsub" id="qsub">–</div>
+      <div class="fig"><svg viewBox="0 0 300 300" aria-hidden="true">
+        <defs><radialGradient id="g" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="var(--card)"/><stop offset="1" stop-color="var(--bg)"/></radialGradient></defs>
+        <g id="dial">
+          <circle cx="150" cy="150" r="140" fill="url(#g)" stroke="var(--line)" stroke-width="2"/>
+          <g id="ticks"></g>
+          <g font-size="18" font-weight="600" text-anchor="middle" fill="var(--ink)" font-family="Readex Pro,sans-serif">
+            <text x="150" y="44" fill="var(--red)">N</text><text x="262" y="156">O</text><text x="150" y="270">S</text><text x="38" y="156">W</text>
+          </g>
+          <g id="needle">
+            <line x1="150" y1="150" x2="150" y2="52" stroke="var(--tq)" stroke-width="5" stroke-linecap="round"/>
+            <g transform="translate(150 44)"><rect x="-13" y="-26" width="26" height="26" rx="3" fill="#1b1b1b" stroke="#c9a24a" stroke-width="2"/><rect x="-13" y="-19" width="26" height="4" fill="#c9a24a"/></g>
+          </g>
+          <circle cx="150" cy="150" r="9" fill="var(--tq)"/>
+        </g>
+        <path d="M150 2 l-9 16 h18z" fill="var(--red)" id="mark" style="display:none"/>
+      </svg></div>
+      <div class="cmp"><button id="cmpb">Live-Kompass starten</button></div>
+      <p class="note" id="cnote">Ohne Kompass: Handy so halten, dass „N“ nach Norden zeigt – das Kaaba-Symbol zeigt dann zur Qibla.</p>
+    </section>
+  </div>
+
+  <details>
+    <summary>Berechnungsmethode &amp; Korrekturen</summary>
+    <div class="set">
+      <label>Methode<select id="method"></select></label>
+      <label>Asr<select id="asr"><option value="1">Standard (Schafiʿi, Maliki, Hanbali)</option><option value="2">Hanafi</option></select></label>
+    </div>
+    <div class="adj" id="adj"></div>
+    <p class="note">Minuten-Korrekturen helfen, die Zeiten an deine Moschee anzupassen. Im Sommer gelten für Fajr und Isha in Deutschland Näherungsregeln für hohe Breitengrade, daher können Moscheekalender abweichen.</p>
+  </details>
+</div></main>
+
+<script>
+{
+const R=Math.PI/180, sin=d=>Math.sin(d*R), cos=d=>Math.cos(d*R), tan=d=>Math.tan(d*R),
+ asin=x=>Math.asin(x)/R, acos=x=>Math.acos(x)/R, atan2=(y,x)=>Math.atan2(y,x)/R,
+ fixA=a=>((a%360)+360)%360, fixH=h=>((h%24)+24)%24;
+const KAABA=[21.4225,39.8262];
+const METHODS={
+ mwl:{n:"Muslim World League",f:18,i:17},
+ diyanet:{n:"Diyanet (Türkei)",f:18,i:17},
+ isna:{n:"ISNA (Nordamerika)",f:15,i:15},
+ egypt:{n:"Ägyptische Behörde",f:19.5,i:17.5},
+ makkah:{n:"Umm al-Qura (Mekka)",f:18.5,im:90},
+ karachi:{n:"Universität Karachi",f:18,i:18},
+ tehran:{n:"Teheran (Geophysik)",f:17.7,i:14}
+};
+const P=[["fajr","Fajr","الفجر"],["sunrise","Sonnenaufgang","الشروق"],["dhuhr","Dhuhr","الظهر"],["asr","Asr","العصر"],["maghrib","Maghrib","المغرب"],["isha","Isha","العشاء"]];
+const CITIES=[
+["Detmold",51.9387,8.8791,"Europe/Berlin"],["Bielefeld",52.0302,8.5325,"Europe/Berlin"],["Paderborn",51.7189,8.7575,"Europe/Berlin"],["Lemgo",52.0277,8.9016,"Europe/Berlin"],["Bad Salzuflen",52.0868,8.7506,"Europe/Berlin"],["Herford",52.1146,8.6734,"Europe/Berlin"],["Gütersloh",51.9069,8.3785,"Europe/Berlin"],["Hannover",52.3759,9.732,"Europe/Berlin"],["Berlin",52.52,13.405,"Europe/Berlin"],["Hamburg",53.5511,9.9937,"Europe/Berlin"],["München",48.1351,11.582,"Europe/Berlin"],["Köln",50.9375,6.9603,"Europe/Berlin"],["Frankfurt am Main",50.1109,8.6821,"Europe/Berlin"],["Stuttgart",48.7758,9.1829,"Europe/Berlin"],["Düsseldorf",51.2277,6.7735,"Europe/Berlin"],["Dortmund",51.5136,7.4653,"Europe/Berlin"],["Essen",51.4556,7.0116,"Europe/Berlin"],["Duisburg",51.4344,6.7623,"Europe/Berlin"],["Münster",51.9607,7.6261,"Europe/Berlin"],["Osnabrück",52.2799,8.0472,"Europe/Berlin"],["Kassel",51.3127,9.4797,"Europe/Berlin"],["Bremen",53.0793,8.8017,"Europe/Berlin"],["Leipzig",51.3397,12.3731,"Europe/Berlin"],["Dresden",51.0504,13.7373,"Europe/Berlin"],["Nürnberg",49.4521,11.0767,"Europe/Berlin"],["Mannheim",49.4875,8.466,"Europe/Berlin"],
+["Wien",48.2082,16.3738,"Europe/Vienna"],["Zürich",47.3769,8.5417,"Europe/Zurich"],["Amsterdam",52.3676,4.9041,"Europe/Amsterdam"],["Brüssel",50.8503,4.3517,"Europe/Brussels"],["Paris",48.8566,2.3522,"Europe/Paris"],["London",51.5074,-0.1278,"Europe/London"],["Istanbul",41.0082,28.9784,"Europe/Istanbul"],["Ankara",39.9334,32.8597,"Europe/Istanbul"],["Sarajevo",43.8563,18.4131,"Europe/Sarajevo"],
+["Mekka",21.4225,39.8262,"Asia/Riyadh"],["Medina",24.4686,39.6142,"Asia/Riyadh"],["Riad",24.7136,46.6753,"Asia/Riyadh"],["Dubai",25.2048,55.2708,"Asia/Dubai"],["Doha",25.2854,51.531,"Asia/Qatar"],["Kairo",30.0444,31.2357,"Africa/Cairo"],["Amman",31.9454,35.9284,"Asia/Amman"],["Beirut",33.8938,35.5018,"Asia/Beirut"],["Damaskus",33.5138,36.2765,"Asia/Damascus"],["Jerusalem",31.7683,35.2137,"Asia/Jerusalem"],["Bagdad",33.3152,44.3661,"Asia/Baghdad"],["Erbil",36.1911,44.0092,"Asia/Baghdad"],["Teheran",35.6892,51.389,"Asia/Tehran"],["Kabul",34.5553,69.2075,"Asia/Kabul"],["Islamabad",33.6844,73.0479,"Asia/Karachi"],["Karatschi",24.8607,67.0011,"Asia/Karachi"],["Casablanca",33.5731,-7.5898,"Africa/Casablanca"],["Tunis",36.8065,10.1815,"Africa/Tunis"],["Algier",36.7538,3.0588,"Africa/Algiers"],["Jakarta",-6.2088,106.8456,"Asia/Jakarta"],["Kuala Lumpur",3.139,101.6869,"Asia/Kuala_Lumpur"],["New York",40.7128,-74.006,"America/New_York"],["Toronto",43.6532,-79.3832,"America/Toronto"]
+];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("gz_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("gz_"+k,JSON.stringify(v))}catch(e){}}};
+const devTZ=Intl.DateTimeFormat().resolvedOptions().timeZone;
+let loc=store.get("loc",{name:"Detmold",lat:51.9387,lng:8.8791,tz:"Europe/Berlin"});
+let cfg=store.get("cfg",{method:"mwl",asr:1,adj:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0}});
+let dayOff=0, heading=null;
+
+/* --- astronomy (PrayTimes-style) --- */
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+.98560028*D),q=fixA(280.459+.98564736*D),L=fixA(q+1.915*sin(g)+.02*sin(2*g)),e=23.439-.00000036*D;
+ const RA=fixH(atan2(cos(e)*sin(L),cos(L))/15);return{decl:asin(sin(e)*sin(L)),eqt:q/15-RA}}
+function times(lat,lng,y,m,d,off,c){
+ const jd=julian(y,m,d)-lng/(15*24), M=METHODS[c.method]||METHODS.mwl;
+ const mid=t=>fixH(12-sunPos(jd+t).eqt);
+ const ang=(a,t,ccw)=>{const dc=sunPos(jd+t).decl,v=(-sin(a)-sin(dc)*sin(lat))/(cos(dc)*cos(lat));if(Math.abs(v)>1)return NaN;const T=acos(v)/15;return mid(t)+(ccw?-T:T)};
+ const asr=(f,t)=>{const dc=sunPos(jd+t).decl;return ang(-Math.atan(1/(f+tan(Math.abs(lat-dc))))/R,t)};
+ let h={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18,isha:18};
+ for(let k=0;k<2;k++){const t=x=>(isNaN(x)?12:x)/24;
+  h={fajr:ang(M.f,t(h.fajr),true),sunrise:ang(.833,t(h.sunrise),true),dhuhr:mid(t(h.dhuhr)),asr:asr(c.asr,t(h.asr)),sunset:ang(.833,t(h.sunset)),isha:M.im?NaN:ang(M.i,t(h.isha))}}
+ const sh=off-lng/15;for(const k in h)h[k]+=sh;
+ h.maghrib=h.sunset; if(M.im)h.isha=h.maghrib+M.im/60;
+ const night=24-(h.sunset-h.sunrise);
+ const pf=M.f/60*night; if(isNaN(h.fajr)||h.sunrise-h.fajr>pf)h.fajr=h.sunrise-pf;
+ if(!M.im){const pi=M.i/60*night;if(isNaN(h.isha)||h.isha-h.sunset>pi)h.isha=h.sunset+pi}
+ for(const [k] of P)h[k]+=(c.adj[k]||0)/60;
+ return h}
+
+/* --- time zone helpers --- */
+function partsIn(tz,date){const o={};for(const p of new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(date))o[p.type]=+p.value;return o}
+function tzOff(tz,y,m,d){const u=Date.UTC(y,m-1,d,12),p=partsIn(tz,new Date(u));return(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-u)/3600e3}
+function dayOf(tz,delta){const p=partsIn(tz,new Date()),dt=new Date(Date.UTC(p.year,p.month-1,p.day+delta));return[dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()]}
+function forDay(delta){const [y,m,d]=dayOf(loc.tz,delta),off=tzOff(loc.tz,y,m,d),h=times(loc.lat,loc.lng,y,m,d,off,cfg);return{y,m,d,off,h}}
+const fmt=h=>{if(isNaN(h))return"–";let mn=Math.round(fixH(h)*60)%1440;return String(Math.floor(mn/60)).padStart(2,"0")+":"+String(mn%60).padStart(2,"0")};
+const abs=(D,h)=>Date.UTC(D.y,D.m-1,D.d)+(h-D.off)*3600e3;
+
+/* --- render --- */
+function render(){
+ const D=forDay(dayOff), today=forDay(0), tm=forDay(1), now=Date.now();
+ const dn=new Date(Date.UTC(D.y,D.m-1,D.d,12)).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+ $("date").textContent=dayOff===0?"Heute, "+dn:dn;
+ let nx=null;for(const [k,n] of P){if(k==="sunrise")continue;const t=abs(today,today.h[k]);if(t>now){nx={n,t};break}}
+ if(!nx)nx={n:"Fajr (morgen)",t:abs(tm,tm.h.fajr)};
+ let cur=null;if(dayOff===0)for(const [k] of P){if(k!=="sunrise"&&abs(today,today.h[k])<=now)cur=k}
+ if(dayOff===0&&!cur)cur=null;
+ $("list").innerHTML=P.map(([k,n,a])=>`<div class="row${k==="sunrise"?" sun":""}${k===cur?" now":""}"><div><span class="n">${n}</span><span class="ar" lang="ar">${a}</span></div><div class="t">${fmt(D.h[k])}</div></div>`).join("");
+ $("nn").textContent=nx.n;
+ const s=Math.max(0,Math.floor((nx.t-now)/1000));
+ $("cd").textContent=`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+}
+function renderPlace(){
+ const tzNote=loc.tz!==devTZ?` · Ortszeit (${loc.tz.split("/").pop().replace("_"," ")})`:"";
+ $("where").textContent=`${loc.name} · ${loc.lat.toFixed(3)}°, ${loc.lng.toFixed(3)}°${tzNote}`;
+ const [a,b]=KAABA, dl=b-loc.lng;
+ const q=fixA(atan2(sin(dl),cos(loc.lat)*tan(a)-sin(loc.lat)*cos(dl)));
+ const hv=sin((a-loc.lat)/2)**2+cos(loc.lat)*cos(a)*sin(dl/2)**2, km=Math.round(6371*2*Math.asin(Math.sqrt(hv))*R/R);
+ const dirs=["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+ $("qdeg").textContent=q.toFixed(1)+"°";
+ $("qsub").textContent=`von Norden im Uhrzeigersinn (${dirs[Math.round(q/22.5)%16]}) · ${km.toLocaleString("de-DE")} km bis Mekka`;
+ $("needle").setAttribute("transform",`rotate(${q} 150 150)`);
+ loc.q=q; render();
+}
+function setLoc(l,save=true){loc=l;if(save)store.set("loc",l);renderPlace()}
+
+/* --- dial ticks --- */
+$("ticks").innerHTML=Array.from({length:72},(_,i)=>{const big=i%6===0;return`<line x1="150" y1="${big?14:18}" x2="150" y2="26" stroke="var(--mute)" stroke-width="${big?2:1}" transform="rotate(${i*5} 150 150)"/>`}).join("");
+
+/* --- controls --- */
+$("cities").innerHTML=CITIES.map(c=>`<option value="${c[0]}">`).join("");
+$("method").innerHTML=Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
+$("method").value=cfg.method;$("asr").value=String(cfg.asr);
+$("adj").innerHTML=P.map(([k,n])=>`<label>${n} (Min.)<input type="number" step="1" min="-60" max="60" id="adj_${k}" value="${cfg.adj[k]||0}"></label>`).join("");
+const saveCfg=()=>{store.set("cfg",cfg);render()};
+$("method").onchange=e=>{cfg.method=e.target.value;saveCfg()};
+$("asr").onchange=e=>{cfg.asr=+e.target.value;saveCfg()};
+for(const [k] of P)$("adj_"+k).oninput=e=>{cfg.adj[k]=Math.max(-60,Math.min(60,+e.target.value||0));saveCfg()};
+$("prev").onclick=()=>{dayOff--;render()};$("nextd").onclick=()=>{dayOff++;render()};
+
+function nearest(lat,lng){let best=null,bd=1e9;for(const c of CITIES){const d=Math.hypot(c[1]-lat,(c[2]-lng)*cos(lat));if(d<bd){bd=d;best=c}}return bd<.25?best[0]:null}
+$("f").onsubmit=e=>{e.preventDefault();const v=$("q").value.trim();$("msg").textContent="";
+ const m=v.match(/^(-?\d+(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d+(?:[.,]\d+)?)$/);
+ if(m){const lat=+m[1].replace(",","."),lng=+m[2].replace(",",".");if(Math.abs(lat)>90||Math.abs(lng)>180){$("msg").textContent="Koordinaten ungültig.";return}
+  const nc=nearest(lat,lng);setLoc({name:nc?"Nahe "+nc:"Eigene Koordinaten",lat,lng,tz:devTZ});$("q").value="";return}
+ const c=CITIES.find(c=>c[0].toLowerCase()===v.toLowerCase())||CITIES.find(c=>c[0].toLowerCase().startsWith(v.toLowerCase())&&v);
+ if(!c){$("msg").textContent="Stadt nicht in der Liste – gib stattdessen Koordinaten ein, z. B. „51.94, 8.88“.";return}
+ setLoc({name:c[0],lat:c[1],lng:c[2],tz:c[3]});$("q").value="";};
+$("gps").onclick=()=>{$("msg").textContent="Standort wird ermittelt …";
+ if(!navigator.geolocation){$("msg").textContent="Standort nicht verfügbar – bitte Stadt wählen.";return}
+ try{navigator.geolocation.getCurrentPosition(p=>{const {latitude:lat,longitude:lng}=p.coords,nc=nearest(lat,lng);
+  setLoc({name:nc?"Mein Standort (bei "+nc+")":"Mein Standort",lat,lng,tz:devTZ});$("msg").textContent="Standort übernommen."},
+  ()=>{$("msg").textContent="Standortzugriff wurde verweigert oder ist in dieser Ansicht gesperrt – Stadt wählen oder Koordinaten eingeben."},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})}
+ catch(err){$("msg").textContent="Standortzugriff ist in dieser Ansicht gesperrt – Stadt wählen oder Koordinaten eingeben."}};
+
+/* --- live compass --- */
+function onOri(e){let h=null;if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
+ if(h==null)return;heading=h;$("dial").style.transform=`rotate(${-h}deg)`;$("dial").style.transformOrigin="50% 50%";$("mark").style.display="";
+ const diff=((loc.q-h+540)%360)-180;$("cnote").textContent=Math.abs(diff)<5?"Du schaust Richtung Qibla.":`Drehe dich ${Math.round(Math.abs(diff))}° nach ${diff>0?"rechts":"links"}.`}
+$("cmpb").onclick=async()=>{let ok=false;
+ try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){ok=(await DeviceOrientationEvent.requestPermission())==="granted"}else ok=typeof DeviceOrientationEvent!=="undefined"}catch(e){ok=false}
+ if(!ok){$("cnote").textContent="Kompass ist in dieser Ansicht nicht freigegeben. Richte „N“ auf der Scheibe nach Norden aus – das Kaaba-Symbol zeigt zur Qibla.";return}
+ window.addEventListener("deviceorientationabsolute",onOri);window.addEventListener("deviceorientation",onOri);
+ $("cnote").textContent="Handy flach halten …";
+ setTimeout(()=>{if(heading==null)$("cnote").textContent="Keine Kompassdaten empfangen – richte „N“ auf der Scheibe nach Norden aus; das Kaaba-Symbol zeigt zur Qibla."},2500)};
+
+renderPlace();
+setInterval(render,1000);
+}
+</script>
+</body>
+</html>
