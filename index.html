@@ -38,6 +38,26 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border
 .bar button{background:transparent;color:var(--onpri);border-color:color-mix(in srgb,var(--onpri) 35%,transparent);padding:6px 12px}
 [dir=rtl] .ayb span{direction:ltr;text-align:right}[dir=rtl] .player .tx{text-align:right}
 #langb{padding:6px 12px;font-weight:600;min-width:44px}
+.rmc{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;margin-top:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--onpri);border:0}
+.rmc .moon{width:44px;height:44px;flex:none}
+.rmc .t{flex:1}.rmc b{display:block;font-size:17px}.rmc span.sm{opacity:.85}
+.rbig{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:14px}
+.rbig .c{font-size:clamp(34px,10vw,48px);font-weight:300;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
+.rbig .n{font-size:20px;font-weight:600}
+.rprog{height:6px;border-radius:9px;background:color-mix(in srgb,var(--onpri) 18%,transparent);margin-top:14px;overflow:hidden}.rprog i{display:block;height:100%;background:var(--gold)}
+.rtools{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.rtools label{flex:1 1 140px}
+table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+.rt th{font-size:12px;color:var(--mute);font-weight:600;text-align:end;padding:8px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rt td{padding:9px 4px;text-align:end;border-bottom:1px solid var(--line);white-space:nowrap}
+.rt th:nth-child(-n+2),.rt td:nth-child(-n+2){text-align:start}
+.rt td:first-child{font-weight:600;color:var(--acc)}
+.rt td.if{font-weight:600}
+.rt tr.td{background:var(--hl)}
+.rt tr.odd td:first-child::after{content:" ★";color:var(--gold);font-size:11px}
+.rt tr.ten td{border-bottom-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+@media(max-width:400px){.rt{font-size:13px}.rt .isha{display:none}}
+@media print{nav.tabs,.player,.rtools,#v-ramadan .bar button,.noprint{display:none!important}body{padding:0;background:#fff;color:#000}.top{background:#fff!important;color:#000!important}.top::before{display:none}.card{border:0}.rt .isha{display:table-cell!important}.rt tr.td{background:none}}
 .view{display:none}.view.on{display:block}
 main{padding:16px 0 24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -174,6 +194,7 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
       <div class="t"><div style="font-weight:600" data-i="cont">Weiterlesen</div><div class="sm mute" id="contTx">Beginne mit Al-Fatiha</div></div>
       <span class="mute" data-i="fwd">›</span>
     </a>
+    <a class="card rmc" href="#ramadan"><svg class="moon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z" fill="var(--gold)"/><path d="M37 13l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.4-2.2 3.2-.4z" fill="var(--gold)"/></svg><div class="t"><b id="rmT">Ramadan</b><span class="sm" id="rmS"></span></div><span data-i="fwd">›</span></a>
     <div class="sec" data-i="over">Übersicht</div>
     <div class="tiles">
       <a class="tile" href="#quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/></svg><span data-i="t_quran">Quran</span></a>
@@ -271,6 +292,29 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
   </div></main>
 </section>
 
+<!-- RAMADAN -->
+<section class="view" id="v-ramadan">
+  <header class="top"><div class="wrap">
+    <div class="bar"><button onclick="location.hash='#start'" data-i="backH">‹ Start</button><h1 id="rH">Ramadan</h1></div>
+    <div class="hijd" id="rRange"></div>
+    <div class="rbig"><div><div class="sm" style="opacity:.85" id="rLbl"></div><div class="n" id="rN"></div></div><div class="c" id="rC"></div></div>
+    <div class="rprog" id="rProg" style="display:none"><i id="rProgI"></i></div>
+    <div class="where" id="where3"></div>
+  </div></header>
+  <main><div class="wrap">
+    <div class="rtools">
+      <label><span data-i="imsakL">Imsak vor Fajr</span><select id="imsak"><option value="0">0</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></label>
+      <label><span data-i="shiftL">Beginn anpassen</span><select id="rshift"><option value="-1" data-i="sh-1">1 Tag früher</option><option value="0" data-i="sh0">Umm al-Qura</option><option value="1" data-i="sh1">1 Tag später</option></select></label>
+    </div>
+    <section class="card">
+      <table class="rt"><thead><tr><th data-i="thDay">Tag</th><th data-i="thDate">Datum</th><th data-i="thImsak">Imsak</th><th data-i="thFajr">Fajr</th><th data-i="thIftar">Iftar</th><th class="isha" data-i="thIsha">Isha</th></tr></thead><tbody id="rB"></tbody></table>
+      <p class="sm mute" data-i="rNote">★ ungerade Nächte der letzten zehn Tage (mögliche Laylat al-Qadr). Der Beginn richtet sich nach dem Umm-al-Qura-Kalender und kann je nach Mondsichtung um einen Tag abweichen.</p>
+    </section>
+    <div class="rtools noprint" style="margin-top:14px"><button class="pri" id="rPrint" data-i="print">Drucken / PDF</button><button id="rCopy" data-i="copy">Als Text kopieren</button></div>
+    <div class="sm mute" id="rMsg"></div>
+  </div></main>
+</section>
+
 <!-- TASBIH -->
 <section class="view" id="v-tasbih">
   <header class="top"><div class="wrap"><div class="bar"><h1 data-i="t_tasbih">Tasbih</h1></div></div></header>
@@ -296,6 +340,7 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
   <header class="top"><div class="wrap"><div class="bar"><h1 data-i="duasT">Adhkar &amp; Duas</h1><button id="tr" aria-pressed="true" data-i="trans">Übersetzung</button></div></div></header>
   <main><div class="wrap">
     <p class="sm mute" style="margin-top:0" data-i="duaNote">Tippe auf eine Karte, um zu zählen. Deutsche Zeilen sind sinngemäß.</p>
+    <div class="pills" id="dcat"></div>
     <div class="dl" id="dl"></div>
     <div style="display:flex;justify-content:center;margin-top:14px"><button id="rs" data-i="resetAll">Alle Zähler zurücksetzen</button></div>
   </div></main>
@@ -328,11 +373,13 @@ de:{hello:"As-salamu alaykum",next:"Nächstes Gebet",cont:"Weiterlesen",fwd:"›
  tomorrowFajr:"Fajr (morgen)",today:"Heute, ",localTime:"Ortszeit",qsub:(d,km)=>`von Norden im Uhrzeigersinn (${d}) · ${km} km bis Mekka`,badCoord:"Koordinaten ungültig.",noCity:"Stadt nicht in der Liste – nutze 📍 Standort oder Koordinaten wie „51.94, 8.88“.",locating:"Standort wird ermittelt …",noGeo:"Standort nicht verfügbar.",denied:"Standortzugriff verweigert – in den Browser-Einstellungen erlauben.",geoFail:"Standort konnte nicht ermittelt werden.",near:c=>"Nahe "+c,myLoc:"Mein Standort",myLocNear:c=>`Mein Standort (bei ${c})`,ownCoord:"Eigene Koordinaten",facing:"✓ Du schaust Richtung Qibla.",turn:(n,r)=>`Drehe dich ${n}° nach ${r?"rechts":"links"}.`,cmpDenied:"Kompass nicht freigegeben. „N“ nach Norden ausrichten – das Kaaba-Symbol zeigt zur Qibla.",flat:"Handy flach halten …",noCmp:"Keine Kompassdaten – „N“ nach Norden ausrichten.",
  contTx:(s,a)=>`${s} · Vers ${a}`,startF:"Beginne mit Al-Fatiha",loadErr:"Suren konnten nicht geladen werden. Bitte Internetverbindung prüfen.",retry:"Erneut versuchen",verse:a=>"Vers "+a,noBm:"Noch keine Lesezeichen. Tippe beim Lesen auf ☆ neben einem Vers.",meta:(m,n)=>`${m?"Mekka":"Medina"} · ${n} Verse`,noSurah:"Keine Sure gefunden.",loadingSu:"Sure wird geladen …",surahErr:"Sure konnte nicht geladen werden. Bitte Internetverbindung prüfen.",rEn:s=>`${s.number}. ${s.englishName} · ${s.englishNameTranslation} · ${s.numberOfAyahs} Verse`,
  plLoad:"Wird geladen …",plTx:(s,a,n)=>`${s} · Vers ${a} / ${n}`,audioNA:"Audio nicht verfügbar – Internet prüfen.",audioErr:"Audio konnte nicht geladen werden.",vodErr:"Vers des Tages braucht eine Internetverbindung.",of:n=>"von "+n,rounds:n=>`${n} Runde${n>1?"n":""} abgeschlossen`,total:n=>"Heute insgesamt: "+n,count:(c,n)=>`Zählen: ${c} von ${n}`,minLbl:n=>n+" (Min.)",
+ backH:"‹ Start",imsakL:"Imsak vor Fajr (Min.)",shiftL:"Beginn anpassen","sh-1":"1 Tag früher",sh0:"Umm al-Qura",sh1:"1 Tag später",thDay:"Tag",thDate:"Datum",thImsak:"Imsak",thFajr:"Fajr",thIftar:"Iftar",thIsha:"Isha",rNote:"★ ungerade Nächte der letzten zehn Tage (mögliche Laylat al-Qadr). Der Beginn richtet sich nach dem Umm-al-Qura-Kalender und kann je nach Mondsichtung um einen Tag abweichen.",print:"Drucken / PDF",copy:"Als Text kopieren",copied:"Kopiert.",copyFail:"Kopieren nicht möglich.",ramadan:y=>"Ramadan "+y,rIn:n=>n===1?"beginnt morgen":`beginnt in ${n} Tagen`,rFirst:d=>"Erster Fastentag: "+d,rDay:(d,n)=>`Tag ${d} von ${n}`,rIftarIn:"Iftar in",rSahurIn:"Sahur endet in",rUntil:"Bis zum Ramadan",rFirstL:"Erster Fastentag",rDaysW:n=>n===1?"1 Tag":n+" Tage",eid:"Eid Mubarak!",
  dirs:["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"],loc:"de-DE",tr:"de.bubenheim"},
 ar:{hello:"السلام عليكم",next:"الصلاة القادمة",cont:"متابعة القراءة",fwd:"›",back1:"‹",over:"الأقسام",t_quran:"القرآن",t_times:"مواقيت الصلاة",t_qibla:"القبلة",t_tasbih:"التسبيح",t_duas:"الأذكار",t_bms:"العلامات",vod:"آية اليوم",loading:"جارٍ التحميل …",design:"المظهر",lang:"اللغة",quranT:"القرآن الكريم",surahs:"السور",search:"ابحث عن سورة بالاسم أو الرقم",loadingS:"جارٍ تحميل السور …",backS:"‹ السور",listen:"▶ استماع",qtrans:"التفسير",city:"المدينة أو 52.04, 8.90",ok:"موافق",gpsB:"📍 موقعي",qdir:"اتجاه القبلة",cmp:"تشغيل البوصلة",cnote:"ضع الهاتف بشكل مستوٍ. بدون بوصلة: وجّه حرف «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",dN:"ش",dE:"ق",dS:"ج",dW:"غ",calc:"طريقة الحساب والتعديلات",method:"الطريقة",asrL:"العصر",asr1:"الجمهور (شافعي، مالكي، حنبلي)",asr2:"حنفي",adjNote:"تعديل الدقائق يساعد على مطابقة مواقيت مسجدك. في الصيف تُستخدم في ألمانيا قواعد تقريبية للفجر والعشاء.",noT:"بلا حد",reset:"إعادة",duasT:"الأذكار والأدعية",trans:"الترجمة",duaNote:"اضغط على البطاقة للعدّ.",resetAll:"إعادة كل العدادات",tab_start:"الرئيسية",tab_quran:"القرآن",tab_gebet:"الصلاة",tab_tasbih:"التسبيح",tab_duas:"الأذكار",
  tomorrowFajr:"الفجر (غدًا)",today:"اليوم، ",localTime:"التوقيت المحلي",qsub:(d,km)=>`من الشمال باتجاه عقارب الساعة · ${km} كم إلى مكة`,badCoord:"الإحداثيات غير صحيحة.",noCity:"المدينة غير موجودة في القائمة – استخدم 📍 موقعي أو أدخل إحداثيات مثل 51.94, 8.88",locating:"جارٍ تحديد الموقع …",noGeo:"تحديد الموقع غير متاح.",denied:"تم رفض الوصول إلى الموقع – اسمح به في إعدادات المتصفح.",geoFail:"تعذّر تحديد الموقع.",near:c=>"بالقرب من "+c,myLoc:"موقعي",myLocNear:c=>`موقعي (قرب ${c})`,ownCoord:"إحداثيات مخصصة",facing:"✓ أنت متجه نحو القبلة.",turn:(n,r)=>`استدر ${n}° إلى ${r?"اليمين":"اليسار"}.`,cmpDenied:"البوصلة غير مسموح بها. وجّه «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",flat:"ضع الهاتف بشكل مستوٍ …",noCmp:"لا توجد بيانات بوصلة – وجّه «ش» نحو الشمال.",
  contTx:(s,a)=>`${s} · الآية ${a}`,startF:"ابدأ بسورة الفاتحة",loadErr:"تعذّر تحميل السور. تحقق من الاتصال بالإنترنت.",retry:"إعادة المحاولة",verse:a=>"الآية "+a,noBm:"لا توجد علامات بعد. اضغط ☆ بجانب الآية أثناء القراءة.",meta:(m,n)=>`${m?"مكية":"مدنية"} · ${n} آية`,noSurah:"لم يتم العثور على سورة.",loadingSu:"جارٍ تحميل السورة …",surahErr:"تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت.",rEn:s=>`السورة ${s.number} · ${s.revelationType==="Meccan"?"مكية":"مدنية"} · ${s.numberOfAyahs} آية`,
  plLoad:"جارٍ التحميل …",plTx:(s,a,n)=>`${s} · الآية ${a} / ${n}`,audioNA:"الصوت غير متاح – تحقق من الإنترنت.",audioErr:"تعذّر تحميل الصوت.",vodErr:"آية اليوم تحتاج إلى اتصال بالإنترنت.",of:n=>"من "+n,rounds:n=>`جولات مكتملة: ${n}`,total:n=>"مجموع اليوم: "+n,count:(c,n)=>`العدّ: ${c} من ${n}`,minLbl:n=>n+" (دقائق)",
+ backH:"‹ الرئيسية",imsakL:"الإمساك قبل الفجر (دقائق)",shiftL:"تعديل البداية","sh-1":"قبل يوم",sh0:"أم القرى",sh1:"بعد يوم",thDay:"اليوم",thDate:"التاريخ",thImsak:"الإمساك",thFajr:"الفجر",thIftar:"الإفطار",thIsha:"العشاء",rNote:"★ الليالي الوترية من العشر الأواخر (ليلة القدر المحتملة). البداية حسب تقويم أم القرى وقد تختلف بيوم حسب رؤية الهلال.",print:"طباعة / PDF",copy:"نسخ كنص",copied:"تم النسخ.",copyFail:"تعذّر النسخ.",ramadan:y=>"رمضان "+y,rIn:n=>n===1?"يبدأ غدًا":`يبدأ بعد ${n} يومًا`,rFirst:d=>"أول أيام الصيام: "+d,rDay:(d,n)=>`اليوم ${d} من ${n}`,rIftarIn:"الإفطار بعد",rSahurIn:"ينتهي السحور بعد",rUntil:"حتى رمضان",rFirstL:"أول أيام الصيام",rDaysW:n=>n===1?"يوم واحد":n+" يومًا",eid:"عيد مبارك!",
  dirs:null,loc:"ar-u-nu-latn",tr:"ar.muyassar"}};
 let lang=store.get("lang",(navigator.language||"de").startsWith("ar")?"ar":"de");
 const t=(k,...a)=>{const v=(L[lang]||L.de)[k];return typeof v==="function"?v(...a):v};
@@ -406,13 +453,13 @@ function renderPlace(){
  const dirs=t("dirs");
  $("qdeg").textContent=q.toFixed(1)+"°";$("qsub").textContent=t("qsub",dirs?dirs[Math.round(q/22.5)%16]:"",km.toLocaleString(t("loc")));
  $("needle").setAttribute("transform",`rotate(${q} 150 150)`);loc.q=q;renderTimes()}
-function setLoc(l){loc=l;store.set("loc",l);renderPlace()}
+function setLoc(l){loc=l;store.set("loc",l);ramCache=null;renderPlace();renderRamadan()}
 function locName(){if(loc.kind==="gps")return loc.near?t("myLocNear",cName(loc.near)):t("myLoc");if(loc.kind==="coord")return loc.near?t("near",cName(loc.near)):t("ownCoord");return cName(loc.city||loc.name)}
 $("ticks").innerHTML=Array.from({length:72},(_,i)=>{const b=i%6===0;return`<line x1="150" y1="${b?14:18}" x2="150" y2="26" stroke="var(--mute)" stroke-width="${b?2:1}" transform="rotate(${i*5} 150 150)"/>`}).join("");
 
 $("adj").innerHTML=P.map(([k])=>`<label><span id="adjl_${k}"></span><input type="number" step="1" min="-60" max="60" id="adj_${k}" value="${cfg.adj[k]||0}"></label>`).join("");
 function langPrayerUI(){$("cities").innerHTML=CITIES.map(c=>`<option value="${esc(cName(c[0]))}">`).join("");$("method").innerHTML=Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${isAr()?v.a:v.n}</option>`).join("");$("method").value=cfg.method;$("asr").value=String(cfg.asr);for(const [k,n,a] of P)$("adjl_"+k).textContent=t("minLbl",isAr()?a:n)}
-const saveCfg=()=>{store.set("cfg",cfg);renderTimes()};
+const saveCfg=()=>{store.set("cfg",cfg);renderTimes();renderRamadan()};
 $("method").onchange=e=>{cfg.method=e.target.value;saveCfg()};$("asr").onchange=e=>{cfg.asr=+e.target.value;saveCfg()};
 for(const [k] of P)$("adj_"+k).oninput=e=>{cfg.adj[k]=Math.max(-60,Math.min(60,+e.target.value||0));saveCfg()};
 $("prev").onclick=()=>{dayOff--;renderTimes()};$("nextd").onclick=()=>{dayOff++;renderTimes()};
@@ -558,31 +605,112 @@ const DH=[
 {a:"بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",n:1,w:"Nach jedem Gebet · 3× nach Fajr und Maghrib",d:"An-Nas: Sag: Ich suche Zuflucht beim Herrn der Menschen, dem König der Menschen, dem Gott der Menschen …",s:"Sure 114"},
 {a:"لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",n:10,w:"Nach Fajr und Maghrib",d:"Es gibt keinen Gott außer Allah, dem Einen ohne Partner. Ihm gehört die Herrschaft und das Lob. Er gibt Leben und lässt sterben, und Er hat Macht über alles.",s:"Tirmidhi"},
 {a:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",n:1,w:"Nach Fajr",d:"O Allah, ich bitte Dich um nützliches Wissen, gute Versorgung und angenommene Taten.",s:"Ibn Majah"},
-{a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",n:1,w:"Jederzeit",d:"Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes, und bewahre uns vor der Strafe des Feuers.",s:"Al-Baqara 2:201"}];
+{a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",n:1,w:"Jederzeit",d:"Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes, und bewahre uns vor der Strafe des Feuers.",s:"Al-Baqara 2:201"},
+{c:"rizq",a:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",n:1,w:"",d:"O Allah, lass mir Dein Erlaubtes genügen statt Deines Verbotenen, und mache mich durch Deine Gunst unabhängig von allen außer Dir.",s:"Tirmidhi",sa:"رواه الترمذي"},
+{c:"rizq",a:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",n:1,w:"",d:"O Allah, ich bitte Dich um nützliches Wissen, gute Versorgung und angenommene Taten.",s:"Ibn Majah",sa:"رواه ابن ماجه"},
+{c:"rizq",a:"رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",n:1,w:"",d:"Mein Herr, ich bin bedürftig nach allem Guten, das Du mir herabsendest. (Dua von Musa)",s:"Al-Qasas 28:24",sa:"القصص ٢٤"},
+{c:"rizq",a:"وَارْزُقْنَا وَأَنْتَ خَيْرُ الرَّازِقِينَ",n:1,w:"",d:"Und versorge uns, denn Du bist der beste Versorger.",s:"Al-Ma'ida 5:114",sa:"المائدة ١١٤"},
+{c:"rizq",a:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",n:1,w:"",d:"O Allah, ich suche Zuflucht bei Dir vor Sorge und Kummer, Unfähigkeit und Faulheit, Geiz und Feigheit, der Last der Schulden und der Übermacht der Menschen.",s:"Bukhari",sa:"رواه البخاري"},
+{c:"rizq",a:"اللَّهُمَّ رَبَّ السَّمَاوَاتِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ، وَأَغْنِنَا مِنَ الْفَقْرِ",n:1,w:"",d:"O Allah, Herr der Himmel, der Erde und des gewaltigen Throns … Du bist der Erste und der Letzte, der Offenbare und der Verborgene: Begleiche unsere Schulden und befreie uns von Armut.",s:"Muslim",sa:"رواه مسلم"},
+{c:"rizq",a:"فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا ۝ يُرْسِلِ السَّمَاءَ عَلَيْكُمْ مِدْرَارًا ۝ وَيُمْدِدْكُمْ بِأَمْوَالٍ وَبَنِينَ وَيَجْعَلْ لَكُمْ جَنَّاتٍ وَيَجْعَلْ لَكُمْ أَنْهَارًا",n:1,w:"",d:"Bittet euren Herrn um Vergebung, Er ist allvergebend. Er sendet Regen reichlich, stärkt euch mit Besitz und Kindern … (Istighfar als Schlüssel zur Versorgung)",s:"Nuh 71:10–12",sa:"نوح ١٠–١٢"},
+{c:"thabat",a:"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ",n:3,w:"",d:"O Du, der die Herzen wendet, festige mein Herz auf Deiner Religion.",s:"Tirmidhi",sa:"رواه الترمذي"},
+{c:"thabat",a:"اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَىٰ طَاعَتِكَ",n:1,w:"",d:"O Allah, Lenker der Herzen, lenke unsere Herzen zum Gehorsam Dir gegenüber.",s:"Muslim",sa:"رواه مسلم"},
+{c:"thabat",a:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ",n:1,w:"",d:"Unser Herr, lass unsere Herzen nicht abschweifen, nachdem Du uns rechtgeleitet hast, und schenke uns Barmherzigkeit von Dir. Du bist der Schenkende.",s:"Al Imran 3:8",sa:"آل عمران ٨"},
+{c:"thabat",a:"رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي",n:1,w:"",d:"Mein Herr, weite mir die Brust, erleichtere mir meine Aufgabe und löse den Knoten meiner Zunge, damit sie meine Worte verstehen.",s:"Taha 20:25–28",sa:"طه ٢٥–٢٨"},
+{c:"thabat",a:"رَبِّ زِدْنِي عِلْمًا",n:1,w:"",d:"Mein Herr, mehre mein Wissen.",s:"Taha 20:114",sa:"طه ١١٤"},
+{c:"thabat",a:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ",n:3,w:"",d:"O Allah, gib mir Wohlergehen in meinem Körper, meinem Gehör und meinem Sehen. Es gibt keinen Gott außer Dir. (morgens und abends)",s:"Abu Dawud",sa:"رواه أبو داود"},
+{c:"thabat",a:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُونِ، وَالْجُذَامِ، وَمِنْ سَيِّئِ الْأَسْقَامِ",n:1,w:"",d:"O Allah, ich suche Zuflucht bei Dir vor Lepra, Wahnsinn, Aussatz und schlimmen Krankheiten.",s:"Abu Dawud",sa:"رواه أبو داود"},
+{c:"thabat",a:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلَىٰ أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ",n:1,w:"",d:"O Allah, ich suche Zuflucht bei Dir vor Feigheit, davor, in das hinfälligste Alter zurückgebracht zu werden, vor der Versuchung des Diesseits und vor der Strafe des Grabes.",s:"Bukhari",sa:"رواه البخاري"},
+{c:"other",a:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",n:1,w:"",d:"Sayyid al-Istighfar: O Allah, Du bist mein Herr … ich bekenne Deine Gnade und meine Sünde, so vergib mir, denn niemand vergibt Sünden außer Dir.",s:"Bukhari",sa:"رواه البخاري"},
+{c:"other",a:"لَا إِلَٰهَ إِلَّا اللّٰهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللّٰهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللّٰهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",n:1,w:"",d:"Dua bei Kummer: Kein Gott außer Allah, dem Gewaltigen, dem Nachsichtigen, dem Herrn des gewaltigen Throns, dem Herrn der Himmel, der Erde und des edlen Throns.",s:"Bukhari, Muslim",sa:"متفق عليه"},
+{c:"other",a:"لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",n:1,w:"",d:"Dua von Yunus: Es gibt keinen Gott außer Dir, gepriesen bist Du. Ich gehörte zu den Ungerechten.",s:"Al-Anbiya 21:87",sa:"الأنبياء ٨٧"},
+{c:"other",a:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",n:1,w:"",d:"O Lebendiger, o Beständiger, bei Deiner Barmherzigkeit suche ich Hilfe: Richte all meine Angelegenheiten und überlasse mich nicht einen Augenblick mir selbst.",s:"Nasa'i, Hakim",sa:"رواه النسائي والحاكم"},
+{c:"other",a:"حَسْبِيَ اللّٰهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",n:7,w:"",d:"Allah genügt mir. Es gibt keinen Gott außer Ihm. Auf Ihn vertraue ich, und Er ist der Herr des gewaltigen Throns.",s:"At-Tawba 9:129",sa:"التوبة ١٢٩"},
+{c:"other",a:"بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",n:3,w:"",d:"Im Namen Allahs, mit dessen Namen nichts auf der Erde und im Himmel schaden kann. Er ist der Allhörende, der Allwissende. (morgens und abends)",s:"Abu Dawud, Tirmidhi",sa:"رواه أبو داود والترمذي"},
+{c:"other",a:"بِسْمِ اللّٰهِ، تَوَكَّلْتُ عَلَى اللّٰهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",n:1,w:"",d:"Beim Verlassen des Hauses: Im Namen Allahs, ich vertraue auf Allah, und es gibt keine Macht und Kraft außer bei Allah.",s:"Abu Dawud, Tirmidhi",sa:"رواه أبو داود والترمذي"},
+{c:"other",a:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",n:1,w:"",d:"Für die Eltern: Mein Herr, erbarme Dich ihrer, so wie sie mich aufgezogen haben, als ich klein war.",s:"Al-Isra 17:24",sa:"الإسراء ٢٤"},
+{c:"other",a:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",n:1,w:"",d:"Für die Familie: Unser Herr, schenke uns an unseren Ehepartnern und Nachkommen Augentrost und mache uns zu Vorbildern für die Gottesfürchtigen.",s:"Al-Furqan 25:74",sa:"الفرقان ٧٤"}];
+DH.forEach(x=>{x.c=x.c||"salah"});
 const DW={"Nach jedem Gebet": "بعد كل صلاة", "Nach jedem Gebet · 3× nach Fajr und Maghrib": "بعد كل صلاة · ثلاثًا بعد الفجر والمغرب", "Nach Fajr und Maghrib": "بعد الفجر والمغرب", "Nach Fajr": "بعد الفجر", "Jederzeit": "في كل وقت"},DS={"Muslim": "رواه مسلم", "Bukhari, Muslim": "متفق عليه", "Abu Dawud, Nasa'i": "رواه أبو داود والنسائي", "Al-Baqara 2:255": "البقرة ٢٥٥", "Sure 112": "سورة الإخلاص", "Sure 113": "سورة الفلق", "Sure 114": "سورة الناس", "Tirmidhi": "رواه الترمذي", "Ibn Majah": "رواه ابن ماجه", "Al-Baqara 2:201": "البقرة ٢٠١"};
-let cnt=store.get("dc",DH.map(()=>0));if(cnt.length!==DH.length)cnt=DH.map(()=>0);
-function drawD(){$("dl").innerHTML=DH.map((x,i)=>{const c=Math.min(cnt[i],x.n),dn=c>=x.n;return`<article class="card du${dn?" done":""}" data-n="${i}" role="button" tabindex="0" aria-label="${t("count",c,x.n)}"><div class="meta"><span class="when">${isAr()?DW[x.w]||x.w:x.w}</span><span class="cnt">${dn?"✓ ":""}${c} / ${x.n}</span></div><p class="ar" lang="ar">${x.a}</p>${isAr()?`<p class="sm mute" style="margin:0">${DS[x.s]||x.s}</p>`:`<p class="de">${x.d} <span style="opacity:.75">· ${x.s}</span></p>`}<div class="pb" style="width:${c/x.n*100}%"></div></article>`}).join("")}
+const DCATS=[["salah","Nach dem Gebet","بعد الصلاة"],["rizq","Versorgung (Rizq)","الرزق"],["thabat","Standhaftigkeit & Verstand","الثبات والعقل"],["other","Weitere Duas","أدعية أخرى"]];
+let dcat=store.get("dcat","salah");
+let cnt=store.get("dc",DH.map(()=>0));if(cnt.length!==DH.length)cnt=DH.map((_,i)=>cnt[i]||0);
+function drawD(){$("dcat").innerHTML=DCATS.map(([k,d,a])=>`<button data-c="${k}" aria-pressed="${k===dcat}">${isAr()?a:d}</button>`).join("");
+ $("dl").innerHTML=DH.map((x,i)=>{if(x.c!==dcat)return"";const c=Math.min(cnt[i],x.n),dn=c>=x.n;return`<article class="card du${dn?" done":""}" data-n="${i}" role="button" tabindex="0" aria-label="${t("count",c,x.n)}"><div class="meta">${x.w?`<span class="when">${isAr()?DW[x.w]||x.w:x.w}</span>`:"<span></span>"}<span class="cnt">${dn?"✓ ":""}${c} / ${x.n}</span></div><p class="ar" lang="ar">${x.a}</p>${isAr()?`<p class="sm mute" style="margin:0">${x.sa||DS[x.s]||x.s}</p>`:`<p class="de">${x.d} <span style="opacity:.75">· ${x.s}</span></p>`}<div class="pb" style="width:${c/x.n*100}%"></div></article>`}).join("")}
 const tapD=el=>{const i=+el.dataset.n;if(cnt[i]>=DH[i].n)return;cnt[i]++;store.set("dc",cnt);vib(cnt[i]>=DH[i].n?[40,60,40]:15);drawD()};
 $("dl").addEventListener("click",e=>{const el=e.target.closest(".du");if(el)tapD(el)});
 $("dl").addEventListener("keydown",e=>{const el=e.target.closest(".du");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tapD(el)}});
+$("dcat").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;dcat=b.dataset.c;store.set("dcat",dcat);drawD();scrollTo(0,0)});
 $("rs").onclick=()=>{cnt=DH.map(()=>0);store.set("dc",cnt);drawD()};
 let showTr=store.get("tr",true);
 const applyTr=()=>{$("dl").classList.toggle("hidetr",!showTr);$("tr").setAttribute("aria-pressed",String(showTr))};
 $("tr").onclick=()=>{showTr=!showTr;store.set("tr",showTr);applyTr()};
+
+
+/* ================= RAMADAN ================= */
+let rcfg=store.get("rc",{im:10,sh:0});
+const islF=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric",timeZone:"UTC"});
+function isl(ms){const o={};for(const p of islF.formatToParts(new Date(ms)))if(p.type==="day"||p.type==="month"||p.type==="year")o[p.type]=parseInt(p.value,10);return o}
+let ramCache=null;
+function findRamadan(){
+ const [y,m,d]=dayOf(loc.tz,0),base=Date.UTC(y,m-1,d,12),key=base+"_"+rcfg.sh;
+ if(ramCache&&ramCache.key===key)return ramCache;
+ let block=[],hy=0,res=null;
+ for(let i=-31;i<420;i++){const ms=base+i*864e5,p=isl(ms);
+  if(p.month===9){if(!block.length)hy=p.year;block.push(ms)}
+  else if(block.length){if(block[block.length-1]>=base){res={days:block,hy};break}block=[]}}
+ if(res&&rcfg.sh)res.days=res.days.map(ms=>ms+rcfg.sh*864e5);
+ ramCache=res?{...res,key,base}:null;return ramCache}
+function ymd(ms){const d=new Date(ms);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]}
+function ramRows(r){return r.days.map((ms,i)=>{const [y,m,d]=ymd(ms),off=tzOff(loc.tz,y,m,d),h=times(loc.lat,loc.lng,y,m,d,off,cfg);return{i:i+1,ms,y,m,d,off,h,im:h.fajr-rcfg.im/60}})}
+let rRowsC=null;
+function renderRamadan(){
+ const r=findRamadan();if(!r)return;
+ const rows=ramRows(r);rRowsC=rows;
+ const f=(ms,o)=>new Date(ms).toLocaleDateString(t("loc"),{timeZone:"UTC",...o});
+ const yr=isAr()?arNum(r.hy):r.hy;
+ $("rH").textContent=$("rmT").textContent=t("ramadan",yr);
+ $("rRange").textContent=f(rows[0].ms,{day:"numeric",month:"long"})+" – "+f(rows[rows.length-1].ms,{day:"numeric",month:"long",year:"numeric"});
+ $("where3").textContent="📍 "+locName();
+ $("imsak").value=String(rcfg.im);$("rshift").value=String(rcfg.sh);
+ const tIdx=Math.round((r.base-rows[0].ms)/864e5);
+ $("rB").innerHTML=rows.map(x=>`<tr class="${x.i===tIdx+1?"td":""}${x.i>20&&x.i%2===1?" odd":""}${x.i>20?" ten":""}"><td>${x.i}</td><td>${f(x.ms,{weekday:"short",day:"numeric",month:"numeric"})}</td><td>${fmt(x.h.fajr-rcfg.im/60)}</td><td>${fmt(x.h.fajr)}</td><td class="if">${fmt(x.h.maghrib)}</td><td class="isha">${fmt(x.h.isha)}</td></tr>`).join("");
+ tickRamadan()}
+function tickRamadan(){
+ const r=findRamadan();if(!r||!rRowsC)return;const rows=rRowsC,now=Date.now();
+ const tIdx=Math.round((r.base-rows[0].ms)/864e5),fmtC=s=>`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+ const f=ms=>new Date(ms).toLocaleDateString(t("loc"),{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});
+ let lbl,n,c,sub;
+ if(tIdx<0){const dd=-tIdx;lbl=t("rFirstL");n=f(rows[0].ms);c=t("rDaysW",dd);sub=t("rIn",dd)+" · "+t("rFirst",f(rows[0].ms));$("rProg").style.display="none";
+  const st=abs(rows[0],rows[0].h.fajr-rcfg.im/60);if(dd<=1&&st>now){c=fmtC(Math.floor((st-now)/1000))}}
+ else if(tIdx<rows.length){const x=rows[tIdx],imT=abs(x,x.im),ifT=abs(x,x.h.maghrib);
+  n=t("rDay",tIdx+1,rows.length);
+  if(now<imT){lbl=t("rSahurIn");c=fmtC(Math.floor((imT-now)/1000))}
+  else if(now<ifT){lbl=t("rIftarIn");c=fmtC(Math.floor((ifT-now)/1000))}
+  else{const nx=rows[tIdx+1];if(nx){lbl=t("rSahurIn");c=fmtC(Math.floor((abs(nx,nx.im)-now)/1000))}else{lbl="";c=t("eid")}}
+  sub=n+(lbl?" · "+lbl+" "+c:"");$("rProg").style.display="";$("rProgI").style.width=((tIdx+1)/rows.length*100)+"%"}
+ else{lbl="";n=t("eid");c="";sub=t("eid")}
+ $("rLbl").textContent=lbl;$("rN").textContent=n;$("rC").textContent=c;$("rmS").textContent=sub}
+$("imsak").onchange=e=>{rcfg.im=+e.target.value;store.set("rc",rcfg);renderRamadan()};
+$("rshift").onchange=e=>{rcfg.sh=+e.target.value;store.set("rc",rcfg);ramCache=null;renderRamadan()};
+$("rPrint").onclick=()=>{try{window.print()}catch(e){}};
+$("rCopy").onclick=async()=>{if(!rRowsC)return;const hd=[t("thDay"),t("thDate"),t("thImsak"),t("thFajr"),t("thIftar"),t("thIsha")].join("\t");
+ const tx=$("rH").textContent+" · "+locName()+"\n"+hd+"\n"+rRowsC.map(x=>[x.i,new Date(x.ms).toLocaleDateString(t("loc"),{timeZone:"UTC",weekday:"short",day:"numeric",month:"numeric"}),fmt(x.h.fajr-rcfg.im/60),fmt(x.h.fajr),fmt(x.h.maghrib),fmt(x.h.isha)].join("\t")).join("\n");
+ try{await navigator.clipboard.writeText(tx);$("rMsg").textContent=t("copied")}catch(e){$("rMsg").textContent=t("copyFail")}};
 
 /* ================= ROUTER ================= */
 let pending=null;
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a)pending=a.dataset.go});
 function route(){
  const h=location.hash.slice(1)||"start";let v=h,m=h.match(/^s(\d+)(?:-(\d+))?$/);
- if(m)v="read";if(!["start","quran","read","gebet","tasbih","duas"].includes(v))v="start";
+ if(m)v="read";if(!["start","quran","read","gebet","tasbih","duas","ramadan"].includes(v))v="start";
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
- const tab=v==="read"?"quran":v;document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));
+ const tab=v==="read"?"quran":v==="ramadan"?"start":v;document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));
  if(m){const n=Math.min(114,Math.max(1,+m[1]));const go=()=>openSurah(n,+(m[2]||1));surahs.length?go():loadSurahs().then(go)}
  else scrollTo(0,0);
  if(v==="quran"&&pending==="bm")$("pBm").click();else if(v==="quran"&&listMode==="bm"&&pending===null){}
  if(v==="gebet"&&pending==="qibla")setTimeout(()=>$("qibla").scrollIntoView({block:"start"}),50);
- if(v==="start")renderCont();
+ if(v==="start")renderCont();if(v==="ramadan")renderRamadan();
  pending=null}
 addEventListener("hashchange",route);
 
@@ -595,6 +723,7 @@ function applyLang(){
  $("langs").innerHTML=[["de","Deutsch"],["ar","العربية"]].map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
  applySkin();langPrayerUI();tbOpts();drawTb();drawD();applyTr();renderHijri();renderPlace();renderCont();if(surahs.length)renderList();
  if(cur&&location.hash.startsWith("#s"))openSurah(cur.n,last&&last.s===cur.n?last.a:1);
+renderRamadan();
  loadVod()}
 function setLang(l){if(l===lang)return;lang=l;store.set("lang",l);applyLang()}
 $("langb").onclick=()=>setLang(isAr()?"de":"ar");
@@ -604,7 +733,7 @@ $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]
 cur=null;applyLang();
 if(!location.hash.startsWith("#s"))loadSurahs();
 route();
-setInterval(()=>{renderTimes();if(new Date().getSeconds()===0)renderHijri()},1000);
+setInterval(()=>{renderTimes();tickRamadan();if(new Date().getSeconds()===0)renderHijri()},1000);
 }
 </script>
 </body>
