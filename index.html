@@ -54,10 +54,17 @@ table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 .rt td:first-child{font-weight:600;color:var(--acc)}
 .rt td.if{font-weight:600}
 .rt tr.td{background:var(--hl)}
+.rscroll{overflow-x:auto;margin:0 -8px;padding:0 8px}
+.rt .dsh{display:none}.rt.full .dlg{display:none}.rt.full .dsh{display:inline}
+.rt.full{font-size:12.5px}.rt.full td,.rt.full th{padding-inline:3px}.rt.full th{font-size:11px}
+@media(min-width:560px){.rt.full{font-size:14px}.rt.full .dlg{display:inline}.rt.full .dsh{display:none}}
+.rt .x{display:none}.rt.full .x{display:table-cell}.rt.full .isha{display:table-cell!important}
+#rAll[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rcd{display:flex;gap:8px;margin-top:6px}.rcd div{text-align:center;min-width:58px;padding:8px 6px;border-radius:12px;background:color-mix(in srgb,var(--onpri) 10%,transparent)}.rcd b{display:block;font-size:26px;font-weight:300;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}.rcd span{font-size:11px;opacity:.85}
 .rt tr.odd td:first-child::after{content:" ★";color:var(--gold);font-size:11px}
 .rt tr.ten td{border-bottom-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
 @media(max-width:400px){.rt{font-size:13px}.rt .isha{display:none}}
-@media print{nav.tabs,.player,.rtools,#v-ramadan .bar button,.noprint{display:none!important}body{padding:0;background:#fff;color:#000}.top{background:#fff!important;color:#000!important}.top::before{display:none}.card{border:0}.rt .isha{display:table-cell!important}.rt tr.td{background:none}}
+@media print{.rt .x{display:table-cell!important}nav.tabs,.player,.rtools,#v-ramadan .bar button,.noprint{display:none!important}body{padding:0;background:#fff;color:#000}.top{background:#fff!important;color:#000!important}.top::before{display:none}.card{border:0}.rt .isha{display:table-cell!important}.rt tr.td{background:none}}
 .view{display:none}.view.on{display:block}
 main{padding:16px 0 24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -298,6 +305,7 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
     <div class="bar"><button onclick="location.hash='#start'" data-i="backH">‹ Start</button><h1 id="rH">Ramadan</h1></div>
     <div class="hijd" id="rRange"></div>
     <div class="rbig"><div><div class="sm" style="opacity:.85" id="rLbl"></div><div class="n" id="rN"></div></div><div class="c" id="rC"></div></div>
+    <div class="rcd" id="rCd" style="display:none"><div><b id="cdD">0</b><span data-i="uD">Tage</span></div><div><b id="cdH">0</b><span data-i="uH">Std.</span></div><div><b id="cdM">0</b><span data-i="uM">Min.</span></div><div><b id="cdS">0</b><span data-i="uS">Sek.</span></div></div>
     <div class="rprog" id="rProg" style="display:none"><i id="rProgI"></i></div>
     <div class="where" id="where3"></div>
   </div></header>
@@ -307,7 +315,8 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
       <label><span data-i="shiftL">Beginn anpassen</span><select id="rshift"><option value="-1" data-i="sh-1">1 Tag früher</option><option value="0" data-i="sh0">Umm al-Qura</option><option value="1" data-i="sh1">1 Tag später</option></select></label>
     </div>
     <section class="card">
-      <table class="rt"><thead><tr><th data-i="thDay">Tag</th><th data-i="thDate">Datum</th><th data-i="thImsak">Imsak</th><th data-i="thFajr">Fajr</th><th data-i="thIftar">Iftar</th><th class="isha" data-i="thIsha">Isha</th></tr></thead><tbody id="rB"></tbody></table>
+      <div style="display:flex;gap:8px;margin-bottom:8px" class="noprint"><button id="rAll" aria-pressed="false" data-i="allT">Alle Gebetszeiten</button></div>
+      <div class="rscroll"><table class="rt" id="rTbl"><thead><tr><th data-i="thDay">Tag</th><th data-i="thDate">Datum</th><th data-i="thImsak">Imsak</th><th data-i="thFajr">Fajr</th><th class="x" data-i="thSun">Shuruq</th><th class="x" data-i="thDhuhr">Dhuhr</th><th class="x" data-i="thAsr">Asr</th><th data-i="thIftar">Iftar</th><th class="isha" data-i="thIsha">Isha</th></tr></thead><tbody id="rB"></tbody></table></div>
       <p class="sm mute" data-i="rNote">★ ungerade Nächte der letzten zehn Tage (mögliche Laylat al-Qadr). Der Beginn richtet sich nach dem Umm-al-Qura-Kalender und kann je nach Mondsichtung um einen Tag abweichen.</p>
     </section>
     <div class="rtools noprint" style="margin-top:14px"><button class="pri" id="rPrint" data-i="print">Drucken / PDF</button><button id="rCopy" data-i="copy">Als Text kopieren</button></div>
@@ -373,13 +382,13 @@ de:{hello:"As-salamu alaykum",next:"Nächstes Gebet",cont:"Weiterlesen",fwd:"›
  tomorrowFajr:"Fajr (morgen)",today:"Heute, ",localTime:"Ortszeit",qsub:(d,km)=>`von Norden im Uhrzeigersinn (${d}) · ${km} km bis Mekka`,badCoord:"Koordinaten ungültig.",noCity:"Stadt nicht in der Liste – nutze 📍 Standort oder Koordinaten wie „51.94, 8.88“.",locating:"Standort wird ermittelt …",noGeo:"Standort nicht verfügbar.",denied:"Standortzugriff verweigert – in den Browser-Einstellungen erlauben.",geoFail:"Standort konnte nicht ermittelt werden.",near:c=>"Nahe "+c,myLoc:"Mein Standort",myLocNear:c=>`Mein Standort (bei ${c})`,ownCoord:"Eigene Koordinaten",facing:"✓ Du schaust Richtung Qibla.",turn:(n,r)=>`Drehe dich ${n}° nach ${r?"rechts":"links"}.`,cmpDenied:"Kompass nicht freigegeben. „N“ nach Norden ausrichten – das Kaaba-Symbol zeigt zur Qibla.",flat:"Handy flach halten …",noCmp:"Keine Kompassdaten – „N“ nach Norden ausrichten.",
  contTx:(s,a)=>`${s} · Vers ${a}`,startF:"Beginne mit Al-Fatiha",loadErr:"Suren konnten nicht geladen werden. Bitte Internetverbindung prüfen.",retry:"Erneut versuchen",verse:a=>"Vers "+a,noBm:"Noch keine Lesezeichen. Tippe beim Lesen auf ☆ neben einem Vers.",meta:(m,n)=>`${m?"Mekka":"Medina"} · ${n} Verse`,noSurah:"Keine Sure gefunden.",loadingSu:"Sure wird geladen …",surahErr:"Sure konnte nicht geladen werden. Bitte Internetverbindung prüfen.",rEn:s=>`${s.number}. ${s.englishName} · ${s.englishNameTranslation} · ${s.numberOfAyahs} Verse`,
  plLoad:"Wird geladen …",plTx:(s,a,n)=>`${s} · Vers ${a} / ${n}`,audioNA:"Audio nicht verfügbar – Internet prüfen.",audioErr:"Audio konnte nicht geladen werden.",vodErr:"Vers des Tages braucht eine Internetverbindung.",of:n=>"von "+n,rounds:n=>`${n} Runde${n>1?"n":""} abgeschlossen`,total:n=>"Heute insgesamt: "+n,count:(c,n)=>`Zählen: ${c} von ${n}`,minLbl:n=>n+" (Min.)",
- backH:"‹ Start",imsakL:"Imsak vor Fajr (Min.)",shiftL:"Beginn anpassen","sh-1":"1 Tag früher",sh0:"Umm al-Qura",sh1:"1 Tag später",thDay:"Tag",thDate:"Datum",thImsak:"Imsak",thFajr:"Fajr",thIftar:"Iftar",thIsha:"Isha",rNote:"★ ungerade Nächte der letzten zehn Tage (mögliche Laylat al-Qadr). Der Beginn richtet sich nach dem Umm-al-Qura-Kalender und kann je nach Mondsichtung um einen Tag abweichen.",print:"Drucken / PDF",copy:"Als Text kopieren",copied:"Kopiert.",copyFail:"Kopieren nicht möglich.",ramadan:y=>"Ramadan "+y,rIn:n=>n===1?"beginnt morgen":`beginnt in ${n} Tagen`,rFirst:d=>"Erster Fastentag: "+d,rDay:(d,n)=>`Tag ${d} von ${n}`,rIftarIn:"Iftar in",rSahurIn:"Sahur endet in",rUntil:"Bis zum Ramadan",rFirstL:"Erster Fastentag",rDaysW:n=>n===1?"1 Tag":n+" Tage",eid:"Eid Mubarak!",
+ backH:"‹ Start",imsakL:"Imsak vor Fajr (Min.)",shiftL:"Beginn anpassen","sh-1":"1 Tag früher",sh0:"Umm al-Qura",sh1:"1 Tag später",thDay:"Tag",thDate:"Datum",thImsak:"Imsak",thFajr:"Fajr",thIftar:"Iftar",thIsha:"Isha",rNote:"★ ungerade Nächte der letzten zehn Tage (mögliche Laylat al-Qadr). Der Beginn richtet sich nach dem Umm-al-Qura-Kalender und kann je nach Mondsichtung um einen Tag abweichen.",print:"Drucken / PDF",copy:"Als Text kopieren",copied:"Kopiert.",copyFail:"Kopieren nicht möglich.",ramadan:y=>"Ramadan "+y,rIn:n=>n===1?"beginnt morgen":`beginnt in ${n} Tagen`,rFirst:d=>"Erster Fastentag: "+d,rDay:(d,n)=>`Tag ${d} von ${n}`,rIftarIn:"Iftar in",rSahurIn:"Sahur endet in",rUntil:"Bis zum Ramadan",allT:"Alle Gebetszeiten",thSun:"Shuruq",thDhuhr:"Dhuhr",thAsr:"Asr",uD:"Tage",uH:"Std.",uM:"Min.",uS:"Sek.",cdTo:"Countdown bis zum ersten Fastentag (Imsak)",rFirstL:"Erster Fastentag",rDaysW:n=>n===1?"1 Tag":n+" Tage",eid:"Eid Mubarak!",
  dirs:["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"],loc:"de-DE",tr:"de.bubenheim"},
 ar:{hello:"السلام عليكم",next:"الصلاة القادمة",cont:"متابعة القراءة",fwd:"›",back1:"‹",over:"الأقسام",t_quran:"القرآن",t_times:"مواقيت الصلاة",t_qibla:"القبلة",t_tasbih:"التسبيح",t_duas:"الأذكار",t_bms:"العلامات",vod:"آية اليوم",loading:"جارٍ التحميل …",design:"المظهر",lang:"اللغة",quranT:"القرآن الكريم",surahs:"السور",search:"ابحث عن سورة بالاسم أو الرقم",loadingS:"جارٍ تحميل السور …",backS:"‹ السور",listen:"▶ استماع",qtrans:"التفسير",city:"المدينة أو 52.04, 8.90",ok:"موافق",gpsB:"📍 موقعي",qdir:"اتجاه القبلة",cmp:"تشغيل البوصلة",cnote:"ضع الهاتف بشكل مستوٍ. بدون بوصلة: وجّه حرف «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",dN:"ش",dE:"ق",dS:"ج",dW:"غ",calc:"طريقة الحساب والتعديلات",method:"الطريقة",asrL:"العصر",asr1:"الجمهور (شافعي، مالكي، حنبلي)",asr2:"حنفي",adjNote:"تعديل الدقائق يساعد على مطابقة مواقيت مسجدك. في الصيف تُستخدم في ألمانيا قواعد تقريبية للفجر والعشاء.",noT:"بلا حد",reset:"إعادة",duasT:"الأذكار والأدعية",trans:"الترجمة",duaNote:"اضغط على البطاقة للعدّ.",resetAll:"إعادة كل العدادات",tab_start:"الرئيسية",tab_quran:"القرآن",tab_gebet:"الصلاة",tab_tasbih:"التسبيح",tab_duas:"الأذكار",
  tomorrowFajr:"الفجر (غدًا)",today:"اليوم، ",localTime:"التوقيت المحلي",qsub:(d,km)=>`من الشمال باتجاه عقارب الساعة · ${km} كم إلى مكة`,badCoord:"الإحداثيات غير صحيحة.",noCity:"المدينة غير موجودة في القائمة – استخدم 📍 موقعي أو أدخل إحداثيات مثل 51.94, 8.88",locating:"جارٍ تحديد الموقع …",noGeo:"تحديد الموقع غير متاح.",denied:"تم رفض الوصول إلى الموقع – اسمح به في إعدادات المتصفح.",geoFail:"تعذّر تحديد الموقع.",near:c=>"بالقرب من "+c,myLoc:"موقعي",myLocNear:c=>`موقعي (قرب ${c})`,ownCoord:"إحداثيات مخصصة",facing:"✓ أنت متجه نحو القبلة.",turn:(n,r)=>`استدر ${n}° إلى ${r?"اليمين":"اليسار"}.`,cmpDenied:"البوصلة غير مسموح بها. وجّه «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",flat:"ضع الهاتف بشكل مستوٍ …",noCmp:"لا توجد بيانات بوصلة – وجّه «ش» نحو الشمال.",
  contTx:(s,a)=>`${s} · الآية ${a}`,startF:"ابدأ بسورة الفاتحة",loadErr:"تعذّر تحميل السور. تحقق من الاتصال بالإنترنت.",retry:"إعادة المحاولة",verse:a=>"الآية "+a,noBm:"لا توجد علامات بعد. اضغط ☆ بجانب الآية أثناء القراءة.",meta:(m,n)=>`${m?"مكية":"مدنية"} · ${n} آية`,noSurah:"لم يتم العثور على سورة.",loadingSu:"جارٍ تحميل السورة …",surahErr:"تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت.",rEn:s=>`السورة ${s.number} · ${s.revelationType==="Meccan"?"مكية":"مدنية"} · ${s.numberOfAyahs} آية`,
  plLoad:"جارٍ التحميل …",plTx:(s,a,n)=>`${s} · الآية ${a} / ${n}`,audioNA:"الصوت غير متاح – تحقق من الإنترنت.",audioErr:"تعذّر تحميل الصوت.",vodErr:"آية اليوم تحتاج إلى اتصال بالإنترنت.",of:n=>"من "+n,rounds:n=>`جولات مكتملة: ${n}`,total:n=>"مجموع اليوم: "+n,count:(c,n)=>`العدّ: ${c} من ${n}`,minLbl:n=>n+" (دقائق)",
- backH:"‹ الرئيسية",imsakL:"الإمساك قبل الفجر (دقائق)",shiftL:"تعديل البداية","sh-1":"قبل يوم",sh0:"أم القرى",sh1:"بعد يوم",thDay:"اليوم",thDate:"التاريخ",thImsak:"الإمساك",thFajr:"الفجر",thIftar:"الإفطار",thIsha:"العشاء",rNote:"★ الليالي الوترية من العشر الأواخر (ليلة القدر المحتملة). البداية حسب تقويم أم القرى وقد تختلف بيوم حسب رؤية الهلال.",print:"طباعة / PDF",copy:"نسخ كنص",copied:"تم النسخ.",copyFail:"تعذّر النسخ.",ramadan:y=>"رمضان "+y,rIn:n=>n===1?"يبدأ غدًا":`يبدأ بعد ${n} يومًا`,rFirst:d=>"أول أيام الصيام: "+d,rDay:(d,n)=>`اليوم ${d} من ${n}`,rIftarIn:"الإفطار بعد",rSahurIn:"ينتهي السحور بعد",rUntil:"حتى رمضان",rFirstL:"أول أيام الصيام",rDaysW:n=>n===1?"يوم واحد":n+" يومًا",eid:"عيد مبارك!",
+ backH:"‹ الرئيسية",imsakL:"الإمساك قبل الفجر (دقائق)",shiftL:"تعديل البداية","sh-1":"قبل يوم",sh0:"أم القرى",sh1:"بعد يوم",thDay:"اليوم",thDate:"التاريخ",thImsak:"الإمساك",thFajr:"الفجر",thIftar:"الإفطار",thIsha:"العشاء",rNote:"★ الليالي الوترية من العشر الأواخر (ليلة القدر المحتملة). البداية حسب تقويم أم القرى وقد تختلف بيوم حسب رؤية الهلال.",print:"طباعة / PDF",copy:"نسخ كنص",copied:"تم النسخ.",copyFail:"تعذّر النسخ.",ramadan:y=>"رمضان "+y,rIn:n=>n===1?"يبدأ غدًا":`يبدأ بعد ${n} يومًا`,rFirst:d=>"أول أيام الصيام: "+d,rDay:(d,n)=>`اليوم ${d} من ${n}`,rIftarIn:"الإفطار بعد",rSahurIn:"ينتهي السحور بعد",rUntil:"حتى رمضان",allT:"كل مواقيت الصلاة",thSun:"الشروق",thDhuhr:"الظهر",thAsr:"العصر",uD:"يوم",uH:"ساعة",uM:"دقيقة",uS:"ثانية",cdTo:"العد التنازلي حتى أول أيام الصيام (الإمساك)",rFirstL:"أول أيام الصيام",rDaysW:n=>n===1?"يوم واحد":n+" يومًا",eid:"عيد مبارك!",
  dirs:null,loc:"ar-u-nu-latn",tr:"ar.muyassar"}};
 let lang=store.get("lang",(navigator.language||"de").startsWith("ar")?"ar":"de");
 const t=(k,...a)=>{const v=(L[lang]||L.de)[k];return typeof v==="function"?v(...a):v};
@@ -546,23 +555,58 @@ $("back").onclick=()=>{location.hash="#quran"};
 $("rPlay").onclick=()=>{if(cur)playFrom(cur.n,1)};
 $("rec").onchange=e=>{rec=e.target.value;store.set("rec",rec);if(pl.n){const n=pl.n,a=pl.a;playFrom(n,a)}};
 
-/* audio */
+/* audio — single element, prefetched as blobs, continues into the next surah */
 const au=new Audio();au.preload="auto";
-const pl={n:0,a:0,urls:[]};
+const pl={n:0,a:0,urls:[],next:null};
+const blobs=new Map();
+async function prefetch(u){if(!u||blobs.has(u))return;blobs.set(u,null);
+ try{const r=await fetch(u,{mode:"cors"});if(!r.ok)throw 0;const b=await r.blob();if(blobs.has(u))blobs.set(u,URL.createObjectURL(b))}
+ catch(e){blobs.delete(u);const x=new Audio();x.preload="auto";x.src=u}}
+const srcFor=u=>blobs.get(u)||u;
+function trimBlobs(keep){for(const [u,o] of [...blobs]){if(!keep.includes(u)){if(o)URL.revokeObjectURL(o);blobs.delete(u)}}}
+const bismOf=urls=>urls&&urls[0]?urls[0].replace(/\/\d+\.mp3$/,"/1.mp3"):null;
+const hasBism=n=>n!==1&&n!==9;
+const urlAt=a=>a===0?bismOf(pl.urls):pl.urls[a-1];
+async function loadList(n){const d=await getData(`${API}/surah/${n}/${rec}`,"a_"+rec+"_"+n);return d.ayahs.map(x=>x.audio)}
 async function playFrom(n,a){
  try{$("plTx").textContent=t("plLoad");$("player").classList.add("on");document.body.classList.add("hasp");
-  const d=await getData(`${API}/surah/${n}/${rec}`,"a_"+rec+"_"+n);pl.n=n;pl.urls=d.ayahs.map(x=>x.audio);playAyah(a)}
+  pl.urls=await loadList(n);pl.n=n;pl.next=null;go(a===1&&hasBism(n)?0:a)}
  catch(e){$("plTx").textContent=t("audioNA")}}
-function playAyah(a){if(a<1||a>pl.urls.length){stopAudio();return}pl.a=a;au.src=pl.urls[a-1];au.play().catch(()=>{$("plTog").textContent="▶"});$("plTog").textContent="⏸";
- $("plTx").textContent=t("plTx",sName(pl.n),a,pl.urls.length);markPlaying();
- if(a<pl.urls.length){const pre=new Audio();pre.preload="auto";pre.src=pl.urls[a]}}
-function markPlaying(){document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"));if(cur&&cur.n===pl.n){const el=$("ay"+pl.a);if(el){el.classList.add("play");if(location.hash.startsWith("#s"))el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}}
-function stopAudio(){au.pause();pl.n=0;$("player").classList.remove("on");document.body.classList.remove("hasp");document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"))}
-au.onended=()=>playAyah(pl.a+1);
-au.onerror=()=>{if(pl.n)$("plTx").textContent=t("audioErr")};
-$("plTog").onclick=()=>{if(au.paused){au.play().catch(()=>{});$("plTog").textContent="⏸"}else{au.pause();$("plTog").textContent="▶"}};
-$("plNext").onclick=()=>playAyah(pl.a+1);$("plPrev").onclick=()=>playAyah(Math.max(1,pl.a-1));$("plStop").onclick=stopAudio;
-$("plTx").onclick=()=>{if(pl.n)location.hash=`#s${pl.n}-${pl.a}`};
+function go(a){
+ if(!pl.n)return;
+ if(a>pl.urls.length){nextSurah();return}
+ a=Math.max(hasBism(pl.n)?0:1,a);pl.a=a;
+ const u=urlAt(a);au.src=srcFor(u);
+ au.play().then(()=>{$("plTog").textContent="⏸"}).catch(()=>{$("plTog").textContent="▶"});
+ const shown=Math.max(1,a);$("plTx").textContent=t("plTx",sName(pl.n),shown,pl.urls.length);markPlaying();setMeta();
+ const ahead=[];for(let k=a+1;k<=Math.min(a+2,pl.urls.length);k++)ahead.push(pl.urls[k-1]);ahead.forEach(prefetch);
+ if(a>=pl.urls.length-2&&pl.n<114)prepareNext();
+ const nx=pl.next?[pl.next.urls[0],hasBism(pl.next.n)?bismOf(pl.next.urls):null]:[];
+ trimBlobs([u,...ahead,...nx,bismOf(pl.urls)])}
+async function prepareNext(){const n=pl.n+1;if(pl.next&&pl.next.n===n)return;
+ try{const urls=await loadList(n);if(pl.n!==n-1)return;pl.next={n,urls};if(hasBism(n))prefetch(bismOf(urls));prefetch(urls[0])}catch(e){}}
+async function nextSurah(){
+ if(pl.n>=114){stopAudio();return}
+ const n=pl.n+1;
+ if(!pl.next||pl.next.n!==n){try{pl.next={n,urls:await loadList(n)}}catch(e){$("plTx").textContent=t("audioErr");return}}
+ const follow=cur&&cur.n===pl.n&&location.hash.startsWith("#s");
+ pl.n=n;pl.urls=pl.next.urls;pl.next=null;
+ if(follow)location.hash="#s"+n;
+ go(hasBism(n)?0:1)}
+function markPlaying(){document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"));if(cur&&cur.n===pl.n){const el=$("ay"+Math.max(1,pl.a));if(el){el.classList.add("play");if(location.hash.startsWith("#s")&&pl.a>0)el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}}
+function stopAudio(){au.pause();pl.n=0;pl.next=null;trimBlobs([]);$("player").classList.remove("on");document.body.classList.remove("hasp");document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"))}
+function setMeta(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sName(pl.n)} · ${Math.max(1,pl.a)}`,artist:(RECS.find(r=>r[0]===rec)||["",""])[1],album:isAr()?"القرآن الكريم":"Quran"})}catch(e){}}
+if("mediaSession" in navigator){try{const m=navigator.mediaSession;
+ m.setActionHandler("play",()=>au.play().catch(()=>{}));m.setActionHandler("pause",()=>au.pause());
+ m.setActionHandler("nexttrack",()=>go(pl.a+1));m.setActionHandler("previoustrack",()=>go(pl.a-1))}catch(e){}}
+au.onended=()=>go(pl.a+1);
+au.onerror=()=>{if(!pl.n)return;const u=urlAt(pl.a);
+ if(u&&au.src!==u){const o=blobs.get(u);if(o)URL.revokeObjectURL(o);blobs.delete(u);au.src=u;au.play().catch(()=>{});return}
+ $("plTx").textContent=t("audioErr")};
+au.onplay=()=>{$("plTog").textContent="⏸"};au.onpause=()=>{$("plTog").textContent="▶"};
+$("plTog").onclick=()=>{if(au.paused)au.play().catch(()=>{});else au.pause()};
+$("plNext").onclick=()=>go(pl.a+1);$("plPrev").onclick=()=>go(pl.a-1);$("plStop").onclick=stopAudio;
+$("plTx").onclick=()=>{if(pl.n)location.hash=`#s${pl.n}-${Math.max(1,pl.a)}`};
 
 /* verse of the day */
 async function loadVod(){
@@ -674,28 +718,31 @@ function renderRamadan(){
  $("where3").textContent="📍 "+locName();
  $("imsak").value=String(rcfg.im);$("rshift").value=String(rcfg.sh);
  const tIdx=Math.round((r.base-rows[0].ms)/864e5);
- $("rB").innerHTML=rows.map(x=>`<tr class="${x.i===tIdx+1?"td":""}${x.i>20&&x.i%2===1?" odd":""}${x.i>20?" ten":""}"><td>${x.i}</td><td>${f(x.ms,{weekday:"short",day:"numeric",month:"numeric"})}</td><td>${fmt(x.h.fajr-rcfg.im/60)}</td><td>${fmt(x.h.fajr)}</td><td class="if">${fmt(x.h.maghrib)}</td><td class="isha">${fmt(x.h.isha)}</td></tr>`).join("");
+ $("rB").innerHTML=rows.map(x=>`<tr class="${x.i===tIdx+1?"td":""}${x.i>20&&x.i%2===1?" odd":""}${x.i>20?" ten":""}"><td>${x.i}</td><td><span class="dlg">${f(x.ms,{weekday:"short",day:"numeric",month:"numeric"})}</span><span class="dsh">${f(x.ms,{day:"numeric",month:"numeric"})}</span></td><td>${fmt(x.h.fajr-rcfg.im/60)}</td><td>${fmt(x.h.fajr)}</td><td class="x">${fmt(x.h.sunrise)}</td><td class="x">${fmt(x.h.dhuhr)}</td><td class="x">${fmt(x.h.asr)}</td><td class="if">${fmt(x.h.maghrib)}</td><td class="isha">${fmt(x.h.isha)}</td></tr>`).join("");
  tickRamadan()}
 function tickRamadan(){
  const r=findRamadan();if(!r||!rRowsC)return;const rows=rRowsC,now=Date.now();
  const tIdx=Math.round((r.base-rows[0].ms)/864e5),fmtC=s=>`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
  const f=ms=>new Date(ms).toLocaleDateString(t("loc"),{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});
  let lbl,n,c,sub;
- if(tIdx<0){const dd=-tIdx;lbl=t("rFirstL");n=f(rows[0].ms);c=t("rDaysW",dd);sub=t("rIn",dd)+" · "+t("rFirst",f(rows[0].ms));$("rProg").style.display="none";
-  const st=abs(rows[0],rows[0].h.fajr-rcfg.im/60);if(dd<=1&&st>now){c=fmtC(Math.floor((st-now)/1000))}}
- else if(tIdx<rows.length){const x=rows[tIdx],imT=abs(x,x.im),ifT=abs(x,x.h.maghrib);
+ if(tIdx<0){const dd=-tIdx;lbl=t("rFirstL");n=f(rows[0].ms);c="";sub=t("rIn",dd)+" · "+t("rFirst",f(rows[0].ms));$("rProg").style.display="none";
+  const st=abs(rows[0],rows[0].h.fajr-rcfg.im/60),sec=Math.max(0,Math.floor((st-now)/1000));
+  $("rCd").style.display="";$("cdD").textContent=Math.floor(sec/86400);$("cdH").textContent=String(Math.floor(sec/3600)%24).padStart(2,"0");$("cdM").textContent=String(Math.floor(sec/60)%60).padStart(2,"0");$("cdS").textContent=String(sec%60).padStart(2,"0")}
+ else if(tIdx<rows.length){$("rCd").style.display="none";const x=rows[tIdx],imT=abs(x,x.im),ifT=abs(x,x.h.maghrib);
   n=t("rDay",tIdx+1,rows.length);
   if(now<imT){lbl=t("rSahurIn");c=fmtC(Math.floor((imT-now)/1000))}
   else if(now<ifT){lbl=t("rIftarIn");c=fmtC(Math.floor((ifT-now)/1000))}
   else{const nx=rows[tIdx+1];if(nx){lbl=t("rSahurIn");c=fmtC(Math.floor((abs(nx,nx.im)-now)/1000))}else{lbl="";c=t("eid")}}
   sub=n+(lbl?" · "+lbl+" "+c:"");$("rProg").style.display="";$("rProgI").style.width=((tIdx+1)/rows.length*100)+"%"}
- else{lbl="";n=t("eid");c="";sub=t("eid")}
+ else{$("rCd").style.display="none";lbl="";n=t("eid");c="";sub=t("eid")}
  $("rLbl").textContent=lbl;$("rN").textContent=n;$("rC").textContent=c;$("rmS").textContent=sub}
+function applyAll(){$("rTbl").classList.toggle("full",!!rcfg.all);$("rAll").setAttribute("aria-pressed",String(!!rcfg.all))}
+$("rAll").onclick=()=>{rcfg.all=!rcfg.all;store.set("rc",rcfg);applyAll()};applyAll();
 $("imsak").onchange=e=>{rcfg.im=+e.target.value;store.set("rc",rcfg);renderRamadan()};
 $("rshift").onchange=e=>{rcfg.sh=+e.target.value;store.set("rc",rcfg);ramCache=null;renderRamadan()};
 $("rPrint").onclick=()=>{try{window.print()}catch(e){}};
-$("rCopy").onclick=async()=>{if(!rRowsC)return;const hd=[t("thDay"),t("thDate"),t("thImsak"),t("thFajr"),t("thIftar"),t("thIsha")].join("\t");
- const tx=$("rH").textContent+" · "+locName()+"\n"+hd+"\n"+rRowsC.map(x=>[x.i,new Date(x.ms).toLocaleDateString(t("loc"),{timeZone:"UTC",weekday:"short",day:"numeric",month:"numeric"}),fmt(x.h.fajr-rcfg.im/60),fmt(x.h.fajr),fmt(x.h.maghrib),fmt(x.h.isha)].join("\t")).join("\n");
+$("rCopy").onclick=async()=>{if(!rRowsC)return;const hd=[t("thDay"),t("thDate"),t("thImsak"),t("thFajr"),t("thSun"),t("thDhuhr"),t("thAsr"),t("thIftar"),t("thIsha")].join("\t");
+ const tx=$("rH").textContent+" · "+locName()+"\n"+hd+"\n"+rRowsC.map(x=>[x.i,new Date(x.ms).toLocaleDateString(t("loc"),{timeZone:"UTC",weekday:"short",day:"numeric",month:"numeric"}),fmt(x.h.fajr-rcfg.im/60),fmt(x.h.fajr),fmt(x.h.sunrise),fmt(x.h.dhuhr),fmt(x.h.asr),fmt(x.h.maghrib),fmt(x.h.isha)].join("\t")).join("\n");
  try{await navigator.clipboard.writeText(tx);$("rMsg").textContent=t("copied")}catch(e){$("rMsg").textContent=t("copyFail")}};
 
 /* ================= ROUTER ================= */
