@@ -47,6 +47,8 @@ jobs:
           mkdir -p www
           cp index.html manifest.json www/
           cp *.png www/ || true
+          sed -i 's/<meta name="app-build" content="0">/<meta name="app-build" content="${{ github.run_number }}">/' www/index.html
+          grep -o 'app-build" content="[0-9]*"' www/index.html
 
       - name: Android-Projekt erzeugen
         run: |
@@ -100,7 +102,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f Gebetszeiten.apk
+          echo '{"build": ${{ github.run_number }}, "version": "1.0.${{ github.run_number }}"}' > version.json
+          git add -f Gebetszeiten.apk version.json
           git commit -m "APK 1.0.${{ github.run_number }} auf der Webseite" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main
