@@ -3,7 +3,7 @@
    Schriften: aus dem Speicher, im Hintergrund aktualisiert.
    Quran-Texte (API): erst Netz, offline aus dem Speicher.
    Audio wird nicht gespeichert (zu groß). */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = "shell-" + VERSION;
 const RUNTIME = "runtime-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
@@ -52,6 +52,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
+  // APK-Download und Audio nie über den Service Worker
+  if (/\.apk$/i.test(url.pathname)) return;
   // Audio nie cachen
   if (url.hostname.includes("islamic.network") || /\.mp3$/i.test(url.pathname)) return;
 
