@@ -3,7 +3,7 @@
    Schriften: aus dem Speicher, im Hintergrund aktualisiert.
    Quran-Texte (API): erst Netz, offline aus dem Speicher.
    Audio wird nicht gespeichert (zu groß). */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = "shell-" + VERSION;
 const RUNTIME = "runtime-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
@@ -68,7 +68,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   // Quran-Texte
-  if (url.hostname === "api.alquran.cloud") {
+  if (url.hostname === "api.alquran.cloud" || url.hostname === "raw.githubusercontent.com") {
     e.respondWith(networkFirst(req, RUNTIME));
     return;
   }

@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-build" content="0">
 <meta name="theme-color" content="#0e5a45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Gebetszeiten">
+<meta name="apple-mobile-web-app-title" content="مواقيت الصلاة">
 <title>Quran & Gebetszeiten</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -85,6 +86,26 @@ table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 .qres{display:grid;gap:6px;margin-top:8px}
 .qres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;width:100%;background:var(--card);color:var(--ink)}
 .qres button small{color:var(--mute);font-size:13px}
+.ayt .w{cursor:pointer;border-radius:6px;transition:background .15s}.ayt .w:hover,.ayt .w.sel{background:var(--hl)}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39;display:none}.shade.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:78vh;max-width:760px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.sheet.on{transform:none}
+.sh-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sh-h b{flex:1;font-size:16px}.sh-h select{width:auto;flex:1 1 160px;font-family:Amiri,serif}
+.sh-b{overflow:auto;padding:14px 18px 24px;direction:rtl;text-align:right;font-family:Amiri,serif;font-size:20px;line-height:1.95}
+.sh-b .tx{white-space:pre-wrap}
+.sh-b .wd{font-family:"Amiri Quran",Amiri,serif;font-size:36px;color:var(--acc);text-align:center;line-height:1.6}
+.sh-b h4{font-family:"Readex Pro",sans-serif;font-size:13px;color:var(--mute);margin:16px 0 4px;font-weight:600}
+.sh-b .ent{padding:8px 0;border-bottom:1px solid var(--line)}.sh-b .ent:last-child{border:0}
+.sh-b .k{color:var(--acc);font-family:"Amiri Quran",Amiri,serif}
+.sh-b .src{font-family:"Readex Pro",sans-serif;font-size:12px;color:var(--mute);margin-top:14px}
+.sh-b .go{font-family:"Readex Pro",sans-serif;margin-top:14px;width:100%}
+.rhint{font-size:12px;opacity:.75;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.upd{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:50;max-width:740px;margin:0 auto;display:none;align-items:center;gap:10px;background:var(--gold);color:#1b1b1b;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:600}
+.upd.on{display:flex}.upd span{flex:1;line-height:1.3}.upd small{display:block;font-weight:400;font-size:13px}
+.upd button{min-height:40px;border:0}.upd .ub{background:#1b1b1b;color:#fff}.upd .ux{background:transparent;color:#1b1b1b;min-width:40px}
+.ver{font-size:12px;color:var(--mute);text-align:center;margin-top:24px}
 .view{display:none}.view.on{display:block}
 main{padding:16px 0 24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -237,6 +258,7 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
     <div class="skins" id="skins"></div>
     <div class="sec" data-i="lang">Sprache</div>
     <div class="skins" id="langs"></div>
+    <div class="ver" id="ver"></div>
   </div></main>
 </section>
 
@@ -254,7 +276,7 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
 <section class="view" id="v-read">
   <header class="top"><div class="wrap">
     <div class="bar"><button id="back" aria-label="Zurück zur Liste" data-i="backS">‹ Suren</button><h1></h1></div>
-    <div class="rh"><div class="an" id="rAn" lang="ar"></div><div class="sm" id="rEn"></div></div>
+    <div class="rh"><div class="an" id="rAn" lang="ar"></div><div class="sm" id="rEn"></div><div class="rhint" data-i="tapHint">Tippe auf ein Wort für seine Bedeutung</div></div>
     <div class="tools">
       <button id="rPlay" data-i="listen">▶ Anhören</button>
       <select id="rec" aria-label="Rezitator"></select>
@@ -396,6 +418,13 @@ label{display:block;font-size:14px;color:var(--mute)}label select,label input{ma
   <button id="plPrev" aria-label="Vorheriger Vers">⏮</button><button id="plTog" aria-label="Pause">⏸</button><button id="plNext" aria-label="Nächster Vers">⏭</button><button id="plStop" aria-label="Stopp">✕</button>
 </div></div></div>
 
+<div class="upd" id="upd" role="status"><span><b data-i="updT">Neue Version verfügbar</b><small id="updV"></small></span><button class="ub" id="updB" data-i="updB">Aktualisieren</button><button class="ux" id="updX" aria-label="Später">✕</button></div>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="sh-h"><b id="shT"></b><select id="tfSel" aria-label="Tafsir"></select><button id="shX" aria-label="Schließen">✕</button></div>
+  <div class="sh-b" id="shB"></div>
+</div>
+
 <nav class="tabs"><div class="wrap">
   <a href="#start" data-t="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-i="tab_start">Start</span></a>
   <a href="#quran" data-t="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/></svg><span data-i="t_quran">Quran</span></a>
@@ -418,13 +447,13 @@ de:{hello:"As-salamu alaykum",next:"Nächstes Gebet",cont:"Weiterlesen",fwd:"›
  tomorrowFajr:"Fajr (morgen)",today:"Heute, ",localTime:"Ortszeit",qsub:(d,km)=>`von Norden im Uhrzeigersinn (${d}) · ${km} km bis Mekka`,badCoord:"Koordinaten ungültig.",noCity:"Ort nicht gefunden – Schreibweise prüfen, 📍 Standort nutzen oder Koordinaten wie „51.94, 8.88“ eingeben.",locating:"Standort wird ermittelt …",noGeo:"Standort nicht verfügbar.",denied:"Standortzugriff verweigert – in den Browser-Einstellungen erlauben.",geoFail:"Standort konnte nicht ermittelt werden.",near:c=>"Nahe "+c,myLoc:"Mein Standort",myLocNear:c=>`Mein Standort (bei ${c})`,ownCoord:"Eigene Koordinaten",facing:"✓ Richtung Qibla",turn:(n,r)=>`Drehe dich ${n}° nach ${r?"rechts":"links"}.`,cmpDenied:"Kompass nicht freigegeben. „N“ nach Norden ausrichten – das Kaaba-Symbol zeigt zur Qibla.",flat:"Handy flach halten …",noCmp:"Keine Kompassdaten – „N“ nach Norden ausrichten.",
  contTx:(s,a)=>`${s} · Vers ${a}`,startF:"Beginne mit Al-Fatiha",loadErr:"Suren konnten nicht geladen werden. Bitte Internetverbindung prüfen.",retry:"Erneut versuchen",verse:a=>"Vers "+a,noBm:"Noch keine Lesezeichen. Tippe beim Lesen auf ☆ neben einem Vers.",meta:(m,n)=>`${m?"Mekka":"Medina"} · ${n} Verse`,noSurah:"Keine Sure gefunden.",loadingSu:"Sure wird geladen …",surahErr:"Sure konnte nicht geladen werden. Bitte Internetverbindung prüfen.",rEn:s=>`${s.number}. ${s.englishName} · ${s.englishNameTranslation} · ${s.numberOfAyahs} Verse`,
  plLoad:"Wird geladen …",plTx:(s,a,n)=>`${s} · Vers ${a} / ${n}`,audioNA:"Audio nicht verfügbar – Internet prüfen.",audioErr:"Audio konnte nicht geladen werden.",vodErr:"Vers des Tages braucht eine Internetverbindung.",of:n=>"von "+n,rounds:n=>`${n} Runde${n>1?"n":""} abgeschlossen`,total:n=>"Heute insgesamt: "+n,count:(c,n)=>`Zählen: ${c} von ${n}`,minLbl:n=>n+" (Min.)",
- backH:"‹ Start",imsakL:"Imsak vor Fajr (Min.)",shiftL:"Beginn anpassen","sh-1":"1 Tag früher",sh0:"Umm al-Qura",sh1:"1 Tag später",thDay:"Tag",thDate:"Datum",thImsak:"Imsak",thFajr:"Fajr",thIftar:"Iftar",thIsha:"Isha",rNote:"★ ungerade Nächte der letzten zehn Tage (mögliche Laylat al-Qadr). Der Beginn richtet sich nach dem Umm-al-Qura-Kalender und kann je nach Mondsichtung um einen Tag abweichen.",print:"Drucken / PDF",copy:"Als Text kopieren",copied:"Kopiert.",copyFail:"Kopieren nicht möglich.",ramadan:y=>"Ramadan "+y,rIn:n=>n===1?"beginnt morgen":`beginnt in ${n} Tagen`,rFirst:d=>"Erster Fastentag: "+d,rDay:(d,n)=>`Tag ${d} von ${n}`,rIftarIn:"Iftar in",rSahurIn:"Sahur endet in",rUntil:"Bis zum Ramadan",allT:"Alle Gebetszeiten",phoneH:"Dein Handy",srcIos:"Sensor: iPhone-Kompass",srcAbs:"Sensor: Android-Kompass",calib:"ungenau – Handy in Form einer 8 bewegen",relOnly:"Dein Browser liefert keine echte Nordrichtung. Bitte die Seite in Chrome (Android) oder Safari (iPhone) öffnen. Ohne Kompass: „N“ auf der Scheibe nach Norden ausrichten.",qIdle:"Kompass starten, dann Handy flach halten und drehen.",qCal:"Tipp: Wenn die Richtung springt, bewege das Handy einige Male in Form einer 8 und halte Abstand zu Metall, Magneten und Lautsprechern.",searching:"Suche …",noRes:"Kein Ort gefunden.",thSun:"Shuruq",thDhuhr:"Dhuhr",thAsr:"Asr",uD:"Tage",uH:"Std.",uM:"Min.",uS:"Sek.",cdTo:"Countdown bis zum ersten Fastentag (Imsak)",rFirstL:"Erster Fastentag",rDaysW:n=>n===1?"1 Tag":n+" Tage",eid:"Eid Mubarak!",
+ backH:"‹ Start",imsakL:"Imsak vor Fajr (Min.)",shiftL:"Beginn anpassen","sh-1":"1 Tag früher",sh0:"Umm al-Qura",sh1:"1 Tag später",thDay:"Tag",thDate:"Datum",thImsak:"Imsak",thFajr:"Fajr",thIftar:"Iftar",thIsha:"Isha",rNote:"★ ungerade Nächte der letzten zehn Tage (mögliche Laylat al-Qadr). Der Beginn richtet sich nach dem Umm-al-Qura-Kalender und kann je nach Mondsichtung um einen Tag abweichen.",print:"Drucken / PDF",copy:"Als Text kopieren",copied:"Kopiert.",copyFail:"Kopieren nicht möglich.",ramadan:y=>"Ramadan "+y,rIn:n=>n===1?"beginnt morgen":`beginnt in ${n} Tagen`,rFirst:d=>"Erster Fastentag: "+d,rDay:(d,n)=>`Tag ${d} von ${n}`,rIftarIn:"Iftar in",rSahurIn:"Sahur endet in",rUntil:"Bis zum Ramadan",allT:"Alle Gebetszeiten",updT:"Neue Version verfügbar",updB:"Aktualisieren",updV:(a,b)=>`Installiert: 1.0.${a} · Neu: 1.0.${b}`,verL:n=>n?`App-Version 1.0.${n}`:"Web-Version (immer aktuell)",tapHint:"Tippe auf ein Wort für seine Bedeutung",tfBtn:"تفسير",wordT:"Wortbedeutung · معنى الكلمة",tfErr:"Konnte nicht geladen werden – Internetverbindung prüfen.",phoneH:"Dein Handy",srcIos:"Sensor: iPhone-Kompass",srcAbs:"Sensor: Android-Kompass",calib:"ungenau – Handy in Form einer 8 bewegen",relOnly:"Dein Browser liefert keine echte Nordrichtung. Bitte die Seite in Chrome (Android) oder Safari (iPhone) öffnen. Ohne Kompass: „N“ auf der Scheibe nach Norden ausrichten.",qIdle:"Kompass starten, dann Handy flach halten und drehen.",qCal:"Tipp: Wenn die Richtung springt, bewege das Handy einige Male in Form einer 8 und halte Abstand zu Metall, Magneten und Lautsprechern.",searching:"Suche …",noRes:"Kein Ort gefunden.",thSun:"Shuruq",thDhuhr:"Dhuhr",thAsr:"Asr",uD:"Tage",uH:"Std.",uM:"Min.",uS:"Sek.",cdTo:"Countdown bis zum ersten Fastentag (Imsak)",rFirstL:"Erster Fastentag",rDaysW:n=>n===1?"1 Tag":n+" Tage",eid:"Eid Mubarak!",
  dirs:["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"],loc:"de-DE",tr:"de.bubenheim"},
 ar:{hello:"السلام عليكم",next:"الصلاة القادمة",cont:"متابعة القراءة",fwd:"›",back1:"‹",over:"الأقسام",t_quran:"القرآن",t_times:"مواقيت الصلاة",t_qibla:"القبلة",t_tasbih:"التسبيح",t_duas:"الأذكار",t_bms:"العلامات",vod:"آية اليوم",loading:"جارٍ التحميل …",design:"المظهر",lang:"اللغة",quranT:"القرآن الكريم",surahs:"السور",search:"ابحث عن سورة بالاسم أو الرقم",loadingS:"جارٍ تحميل السور …",backS:"‹ السور",listen:"▶ استماع",qtrans:"التفسير",city:"المدينة أو 52.04, 8.90",ok:"موافق",gpsB:"📍 موقعي",qdir:"اتجاه القبلة",cmp:"تشغيل البوصلة",cnote:"ضع الهاتف بشكل مستوٍ. بدون بوصلة: وجّه حرف «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",dN:"ش",dE:"ق",dS:"ج",dW:"غ",calc:"طريقة الحساب والتعديلات",method:"الطريقة",asrL:"العصر",asr1:"الجمهور (شافعي، مالكي، حنبلي)",asr2:"حنفي",adjNote:"تعديل الدقائق يساعد على مطابقة مواقيت مسجدك. في الصيف تُستخدم في ألمانيا قواعد تقريبية للفجر والعشاء.",noT:"بلا حد",reset:"إعادة",duasT:"الأذكار والأدعية",trans:"الترجمة",duaNote:"اضغط على البطاقة للعدّ.",resetAll:"إعادة كل العدادات",tab_start:"الرئيسية",tab_quran:"القرآن",tab_gebet:"الصلاة",tab_tasbih:"التسبيح",tab_duas:"الأذكار",
  tomorrowFajr:"الفجر (غدًا)",today:"اليوم، ",localTime:"التوقيت المحلي",qsub:(d,km)=>`من الشمال باتجاه عقارب الساعة · ${km} كم إلى مكة`,badCoord:"الإحداثيات غير صحيحة.",noCity:"المدينة غير موجودة في القائمة – استخدم 📍 موقعي أو أدخل إحداثيات مثل 51.94, 8.88",locating:"جارٍ تحديد الموقع …",noGeo:"تحديد الموقع غير متاح.",denied:"تم رفض الوصول إلى الموقع – اسمح به في إعدادات المتصفح.",geoFail:"تعذّر تحديد الموقع.",near:c=>"بالقرب من "+c,myLoc:"موقعي",myLocNear:c=>`موقعي (قرب ${c})`,ownCoord:"إحداثيات مخصصة",facing:"✓ أنت باتجاه القبلة",turn:(n,r)=>`استدر ${n}° إلى ${r?"اليمين":"اليسار"}.`,cmpDenied:"البوصلة غير مسموح بها. وجّه «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",flat:"ضع الهاتف بشكل مستوٍ …",noCmp:"لا توجد بيانات بوصلة – وجّه «ش» نحو الشمال.",
  contTx:(s,a)=>`${s} · الآية ${a}`,startF:"ابدأ بسورة الفاتحة",loadErr:"تعذّر تحميل السور. تحقق من الاتصال بالإنترنت.",retry:"إعادة المحاولة",verse:a=>"الآية "+a,noBm:"لا توجد علامات بعد. اضغط ☆ بجانب الآية أثناء القراءة.",meta:(m,n)=>`${m?"مكية":"مدنية"} · ${n} آية`,noSurah:"لم يتم العثور على سورة.",loadingSu:"جارٍ تحميل السورة …",surahErr:"تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت.",rEn:s=>`السورة ${s.number} · ${s.revelationType==="Meccan"?"مكية":"مدنية"} · ${s.numberOfAyahs} آية`,
  plLoad:"جارٍ التحميل …",plTx:(s,a,n)=>`${s} · الآية ${a} / ${n}`,audioNA:"الصوت غير متاح – تحقق من الإنترنت.",audioErr:"تعذّر تحميل الصوت.",vodErr:"آية اليوم تحتاج إلى اتصال بالإنترنت.",of:n=>"من "+n,rounds:n=>`جولات مكتملة: ${n}`,total:n=>"مجموع اليوم: "+n,count:(c,n)=>`العدّ: ${c} من ${n}`,minLbl:n=>n+" (دقائق)",
- backH:"‹ الرئيسية",imsakL:"الإمساك قبل الفجر (دقائق)",shiftL:"تعديل البداية","sh-1":"قبل يوم",sh0:"أم القرى",sh1:"بعد يوم",thDay:"اليوم",thDate:"التاريخ",thImsak:"الإمساك",thFajr:"الفجر",thIftar:"الإفطار",thIsha:"العشاء",rNote:"★ الليالي الوترية من العشر الأواخر (ليلة القدر المحتملة). البداية حسب تقويم أم القرى وقد تختلف بيوم حسب رؤية الهلال.",print:"طباعة / PDF",copy:"نسخ كنص",copied:"تم النسخ.",copyFail:"تعذّر النسخ.",ramadan:y=>"رمضان "+y,rIn:n=>n===1?"يبدأ غدًا":`يبدأ بعد ${n} يومًا`,rFirst:d=>"أول أيام الصيام: "+d,rDay:(d,n)=>`اليوم ${d} من ${n}`,rIftarIn:"الإفطار بعد",rSahurIn:"ينتهي السحور بعد",rUntil:"حتى رمضان",allT:"كل مواقيت الصلاة",phoneH:"هاتفك",srcIos:"المستشعر: بوصلة آيفون",srcAbs:"المستشعر: بوصلة أندرويد",calib:"غير دقيق – حرّك الهاتف على شكل 8",relOnly:"متصفحك لا يوفّر اتجاه الشمال الحقيقي. افتح الصفحة في Chrome (أندرويد) أو Safari (آيفون). بدون بوصلة: وجّه «ش» نحو الشمال.",qIdle:"شغّل البوصلة ثم ضع الهاتف بشكل مستوٍ وأدِره.",qCal:"نصيحة: إذا اضطرب الاتجاه فحرّك الهاتف عدة مرات على شكل الرقم 8 وابتعد عن المعادن والمغناطيس ومكبرات الصوت.",searching:"جارٍ البحث …",noRes:"لم يتم العثور على مكان.",thSun:"الشروق",thDhuhr:"الظهر",thAsr:"العصر",uD:"يوم",uH:"ساعة",uM:"دقيقة",uS:"ثانية",cdTo:"العد التنازلي حتى أول أيام الصيام (الإمساك)",rFirstL:"أول أيام الصيام",rDaysW:n=>n===1?"يوم واحد":n+" يومًا",eid:"عيد مبارك!",
+ backH:"‹ الرئيسية",imsakL:"الإمساك قبل الفجر (دقائق)",shiftL:"تعديل البداية","sh-1":"قبل يوم",sh0:"أم القرى",sh1:"بعد يوم",thDay:"اليوم",thDate:"التاريخ",thImsak:"الإمساك",thFajr:"الفجر",thIftar:"الإفطار",thIsha:"العشاء",rNote:"★ الليالي الوترية من العشر الأواخر (ليلة القدر المحتملة). البداية حسب تقويم أم القرى وقد تختلف بيوم حسب رؤية الهلال.",print:"طباعة / PDF",copy:"نسخ كنص",copied:"تم النسخ.",copyFail:"تعذّر النسخ.",ramadan:y=>"رمضان "+y,rIn:n=>n===1?"يبدأ غدًا":`يبدأ بعد ${n} يومًا`,rFirst:d=>"أول أيام الصيام: "+d,rDay:(d,n)=>`اليوم ${d} من ${n}`,rIftarIn:"الإفطار بعد",rSahurIn:"ينتهي السحور بعد",rUntil:"حتى رمضان",allT:"كل مواقيت الصلاة",updT:"يتوفر إصدار جديد",updB:"تحديث",updV:(a,b)=>`المثبّت: 1.0.${a} · الجديد: 1.0.${b}`,verL:n=>n?`إصدار التطبيق 1.0.${n}`:"نسخة الويب (محدّثة دائمًا)",tapHint:"اضغط على أي كلمة لمعرفة معناها",tfBtn:"تفسير",wordT:"معنى الكلمة",tfErr:"تعذّر التحميل – تحقق من الاتصال بالإنترنت.",phoneH:"هاتفك",srcIos:"المستشعر: بوصلة آيفون",srcAbs:"المستشعر: بوصلة أندرويد",calib:"غير دقيق – حرّك الهاتف على شكل 8",relOnly:"متصفحك لا يوفّر اتجاه الشمال الحقيقي. افتح الصفحة في Chrome (أندرويد) أو Safari (آيفون). بدون بوصلة: وجّه «ش» نحو الشمال.",qIdle:"شغّل البوصلة ثم ضع الهاتف بشكل مستوٍ وأدِره.",qCal:"نصيحة: إذا اضطرب الاتجاه فحرّك الهاتف عدة مرات على شكل الرقم 8 وابتعد عن المعادن والمغناطيس ومكبرات الصوت.",searching:"جارٍ البحث …",noRes:"لم يتم العثور على مكان.",thSun:"الشروق",thDhuhr:"الظهر",thAsr:"العصر",uD:"يوم",uH:"ساعة",uM:"دقيقة",uS:"ثانية",cdTo:"العد التنازلي حتى أول أيام الصيام (الإمساك)",rFirstL:"أول أيام الصيام",rDaysW:n=>n===1?"يوم واحد":n+" يومًا",eid:"عيد مبارك!",
  dirs:null,loc:"ar-u-nu-latn",tr:"ar.muyassar"}};
 let lang=store.get("lang",(navigator.language||"de").startsWith("ar")?"ar":"de");
 const t=(k,...a)=>{const v=(L[lang]||L.de)[k];return typeof v==="function"?v(...a):v};
@@ -608,7 +637,7 @@ async function openSurah(n,ayah){
   cur={n,ar,de,num:d[0].ayahs.map(a=>a.number)};
   $("rd").className=showQTr?"":"notr";
   $("rd").innerHTML=(n!==1&&n!==9?`<div class="bism" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`:"")+
-   ar.map((t,i)=>{const a=i+1,bm=bms.some(b=>b.s===n&&b.a===a);return`<div class="ay" id="ay${a}" data-a="${a}"><div class="ayt" lang="ar">${esc(t)} <span class="am">﴿${arNum(a)}﴾</span></div><div class="ayd">${esc(de[i])}</div><div class="ayb"><span>${n}:${a}</span><button data-act="play" aria-label="Ab hier anhören">▶</button><button data-act="bm" class="${bm?"on":""}" aria-label="Lesezeichen">${bm?"★":"☆"}</button></div></div>`}).join("")+
+   ar.map((t,i)=>{const a=i+1,bm=bms.some(b=>b.s===n&&b.a===a);return`<div class="ay" id="ay${a}" data-a="${a}"><div class="ayt" lang="ar">${wordsHTML(t)} <span class="am">﴿${arNum(a)}﴾</span></div><div class="ayd">${esc(de[i])}</div><div class="ayb"><span>${n}:${a}</span><button data-act="tf" aria-label="Tafsir">${esc(t_("tfBtn"))}</button><button data-act="play" aria-label="Ab hier anhören">▶</button><button data-act="bm" class="${bm?"on":""}" aria-label="Lesezeichen">${bm?"★":"☆"}</button></div></div>`}).join("")+
    `<div class="navs">${n>1?`<a href="#s${n-1}"><button>‹ ${esc(sName(n-1))}</button></a>`:"<span></span>"}${n<114?`<a href="#s${n+1}"><button>${esc(sName(n+1))} ›</button></a>`:""}</div>`;
   if(ayah>1){const el=$("ay"+ayah);if(el)el.scrollIntoView({block:"start"})}else scrollTo(0,0);
   if(pl.n===n)markPlaying();
@@ -617,7 +646,9 @@ async function openSurah(n,ayah){
 let io=null;
 function watchRead(){if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&cur){last={s:cur.n,a:+e.target.dataset.a};store.set("last",last)}},{rootMargin:"-30% 0px -60% 0px"});
  document.querySelectorAll(".ay").forEach(el=>io.observe(el))}
-$("rd").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b||!cur)return;const a=+b.closest(".ay").dataset.a;
+$("rd").addEventListener("click",e=>{if(!cur)return;const w=e.target.closest(".w");if(w){const a=+w.closest(".ay").dataset.a;document.querySelectorAll(".w.sel").forEach(x=>x.classList.remove("sel"));w.classList.add("sel");openWord(cur.n,a,w.textContent,+w.dataset.w);return}
+ const b=e.target.closest("button[data-act]");if(!b)return;const a=+b.closest(".ay").dataset.a;
+ if(b.dataset.act==="tf"){openTafsir(cur.n,a);return}
  if(b.dataset.act==="play")playFrom(cur.n,a);
  else{const i=bms.findIndex(x=>x.s===cur.n&&x.a===a);if(i>=0)bms.splice(i,1);else bms.unshift({s:cur.n,a});store.set("bm",bms);b.classList.toggle("on",i<0);b.textContent=i<0?"★":"☆"}});
 $("fsm").onclick=()=>{qs=Math.max(20,qs-2);store.set("qs",qs);document.documentElement.style.setProperty("--qs",qs+"px")};
@@ -727,6 +758,54 @@ $("plTog").onclick=()=>{if(useHTML){if(au.paused)au.play().catch(()=>{});else au
  if(!ac)return;if(ac.state==="running"){ac.suspend();E.paused=true;$("plTog").textContent="▶"}else{ac.resume();E.paused=false;$("plTog").textContent="⏸"}};
 $("plNext").onclick=()=>jump(1);$("plPrev").onclick=()=>jump(-1);$("plStop").onclick=stopAudio;
 $("plTx").onclick=()=>{if(pl.n)location.hash=`#s${pl.n}-${Math.max(1,pl.a)}`};
+
+
+/* ===== Tafsir & word meanings (spa5k/tafsir_api via raw.githubusercontent.com) ===== */
+const TB="https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir";
+const TAFS=[["ar-tafsir-muyassar","التفسير الميسر"],["ar-tafsir-al-mukhtasar","المختصر في التفسير"],["ar-tafseer-al-saddi","تفسير السعدي"],["ar-tafsir-ibn-kathir","تفسير ابن كثير"],["ar-tafsir-al-tabari","تفسير الطبري"],["ar-tafsir-al-baghawi","تفسير البغوي"],["ar-tafseer-al-qurtubi","تفسير القرطبي"],["ar-tafsir-al-jalalayn","تفسير الجلالين"],["ar-tafsir-al-wasit","التفسير الوسيط"]];
+const t_=k=>t(k);
+let tfSlug=store.get("tf","ar-tafsir-muyassar");if(!TAFS.some(x=>x[0]===tfSlug))tfSlug=TAFS[0][0];
+$("tfSel").innerHTML=TAFS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");$("tfSel").value=tfSlug;
+const jc=new Map();
+function getJ(u){if(jc.has(u))return jc.get(u);const p=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});jc.set(u,p);p.catch(()=>jc.delete(u));return p}
+const AN=x=>String(x).replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ࣓-ࣿ⁠‌‍\s]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+const isWord=w=>/[ء-يٮ-ۓ]/.test(w);
+function wordsHTML(t){let i=0;return t.split(" ").map(w=>isWord(w)?`<span class="w" data-w="${i++}">${esc(w)}</span>`:esc(w)).join(" ")}
+function openSheet(title,showSel){$("shT").textContent=title;$("tfSel").style.display=showSel?"":"none";$("sheet").classList.add("on");$("shade").classList.add("on");$("shB").scrollTop=0}
+function closeSheet(){$("sheet").classList.remove("on");$("shade").classList.remove("on");document.querySelectorAll(".w.sel").forEach(x=>x.classList.remove("sel"))}
+$("shX").onclick=closeSheet;$("shade").onclick=closeSheet;addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+let tfCur=null;
+async function openTafsir(s,a){
+ tfCur={s,a};const name=(TAFS.find(x=>x[0]===tfSlug)||TAFS[0])[1];
+ openSheet(`${sName(s)} · ${s}:${a}`,true);
+ $("shB").innerHTML=`<div class="tx">${esc(t("loading"))}</div>`;
+ try{const j=await getJ(`${TB}/${tfSlug}/${s}/${a}.json`);if(!tfCur||tfCur.s!==s||tfCur.a!==a)return;
+  $("shB").innerHTML=`<div class="tx">${esc((j.text||"").trim()||"—")}</div><div class="src">${esc(name)}</div>`}
+ catch(e){$("shB").innerHTML=`<div class="tx">${esc(t("tfErr"))}</div>`}}
+$("tfSel").onchange=e=>{tfSlug=e.target.value;store.set("tf",tfSlug);if(tfCur)openTafsir(tfCur.s,tfCur.a)};
+function parseGharib(text){return String(text||"").split(/\n\s*\n/).map(x=>{const m=x.match(/^\s*﴿([^﴾]+)﴾\s*[:：]?\s*([\s\S]*)$/);return m?{k:m[1].trim(),v:m[2].trim()}:null}).filter(Boolean)}
+function matchEntry(word,ents){const w=AN(word);if(!w)return null;
+ let hit=ents.find(e=>AN(e.k)===w);if(hit)return hit;
+ hit=ents.find(e=>AN(e.k).split(/\s+/).length>1&&AN(e.k).includes(w)&&w.length>=2);if(hit)return hit;
+ hit=ents.find(e=>{const k=AN(e.k);return k.length>=3&&(k.includes(w)&&w.length>=3||w.includes(k))});return hit||null}
+async function openWord(s,a,word,idx){
+ tfCur={s,a};openSheet(t("wordT"),false);
+ $("shB").innerHTML=`<div class="wd">${esc(word)}</div><h4>المعنى</h4><div id="wM" class="tx">${esc(t("loading"))}</div><h4>التحليل الصرفي</h4><div id="wT" class="tx">${esc(t("loading"))}</div><button class="go" id="wTf">${esc(t("tfBtn"))} · ${esc(sName(s))} ${s}:${a}</button><div class="src">الميسر في غريب القرآن · تحليل كلمات القرآن</div>`;
+ $("wTf").onclick=()=>openTafsir(s,a);
+ const my=tfCur;
+ getJ(`${TB}/al-muyassar-fi-al-gharib/${s}.json`).then(arr=>{if(tfCur!==my)return;
+  const row=(arr||[]).find(x=>x.ayah===a);const ents=row?parseGharib(row.text):[];const m=matchEntry(word,ents);
+  if(m)$("wM").innerHTML=`<span class="k">${esc(m.k)}</span>: ${esc(m.v)}`;
+  else if(ents.length)$("wM").innerHTML=`<div style="font-size:16px;opacity:.8">لا يوجد شرح خاص لهذه الكلمة. معاني كلمات الآية:</div>`+ents.map(e=>`<div class="ent"><span class="k">${esc(e.k)}</span>: ${esc(e.v)}</div>`).join("");
+  else $("wM").textContent="لا توجد كلمات غريبة في هذه الآية؛ معناها ظاهر. اضغط «تفسير» لقراءة تفسير الآية.";
+ }).catch(()=>{if(tfCur===my)$("wM").textContent=t("tfErr")});
+ getJ(`${TB}/tahlil-kalimat-al-qur-an/${s}/${a}.json`).then(j=>{if(tfCur!==my)return;
+  const bl=String(j.text||"").split(/\n\s*\n/).map(x=>x.replace(/^\s*•\s*/,"").trim()).filter(Boolean);
+  const w=AN(word);let b=bl.find(x=>AN((x.match(/﴿([^﴾]+)﴾/g)||[]).join("").replace(/[﴿﴾]/g,""))===w);
+  const nW=cur&&cur.ar[a-1]?cur.ar[a-1].split(" ").filter(isWord).length:-1;if(!b&&bl.length===nW&&bl[idx])b=bl[idx];
+  $("wT").innerHTML=b?esc(b).replace(/﴿([^﴾]+)﴾/g,'<span class="k">﴿$1﴾</span>'):"—";
+ }).catch(()=>{if(tfCur===my)$("wT").textContent=t("tfErr")});
+}
 
 /* verse of the day */
 async function loadVod(){
@@ -865,6 +944,22 @@ $("rCopy").onclick=async()=>{if(!rRowsC)return;const hd=[t("thDay"),t("thDate"),
  const tx=$("rH").textContent+" · "+locName()+"\n"+hd+"\n"+rRowsC.map(x=>[x.i,new Date(x.ms).toLocaleDateString(t("loc"),{timeZone:"UTC",weekday:"short",day:"numeric",month:"numeric"}),fmt(x.h.fajr-rcfg.im/60),fmt(x.h.fajr),fmt(x.h.sunrise),fmt(x.h.dhuhr),fmt(x.h.asr),fmt(x.h.maghrib),fmt(x.h.isha)].join("\t")).join("\n");
  try{await navigator.clipboard.writeText(tx);$("rMsg").textContent=t("copied")}catch(e){$("rMsg").textContent=t("copyFail")}};
 
+
+/* ===== update check (only inside the installed APK) ===== */
+const BUILD=+(document.querySelector('meta[name="app-build"]')||{}).content||0;
+const SITE="https://mokafri.github.io/Gebetszeiten/";
+let updLatest=0;
+function showVer(){$("ver").textContent=t("verL",BUILD);if(updLatest>BUILD)$("updV").textContent=t("updV",BUILD,updLatest)}
+async function checkUpdate(force){
+ if(!window.Capacitor||!BUILD)return;
+ const last=store.get("updChk",0);if(!force&&Date.now()-last<3*3600e3)return;
+ try{const r=await fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();store.set("updChk",Date.now());
+  updLatest=+j.build||0;
+  if(updLatest>BUILD&&store.get("updSkip",0)!==updLatest){showVer();$("upd").classList.add("on")}}catch(e){}}
+$("updB").onclick=()=>{location.href=SITE+"Gebetszeiten.apk?v="+updLatest};
+$("updX").onclick=()=>{store.set("updSkip",updLatest);$("upd").classList.remove("on")};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate(false)});
+
 /* ================= ROUTER ================= */
 let pending=null;
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a)pending=a.dataset.go});
@@ -889,14 +984,14 @@ function applyLang(){
  $("langs").innerHTML=[["de","Deutsch"],["ar","العربية"]].map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
  applySkin();langPrayerUI();tbOpts();drawTb();drawD();applyTr();renderHijri();renderPlace();renderCont();if(surahs.length)renderList();
  if(cur&&location.hash.startsWith("#s"))openSurah(cur.n,last&&last.s===cur.n?last.a:1);
-renderRamadan();
+renderRamadan();if(typeof showVer==="function")showVer();
  loadVod()}
 function setLang(l){if(l===lang)return;lang=l;store.set("lang",l);applyLang()}
 $("langb").onclick=()=>setLang(isAr()?"de":"ar");
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b)setLang(b.dataset.l)});
 
 
-cur=null;applyLang();
+cur=null;applyLang();showVer();setTimeout(()=>checkUpdate(true),1500);
 if(!location.hash.startsWith("#s"))loadSurahs();
 route();
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
