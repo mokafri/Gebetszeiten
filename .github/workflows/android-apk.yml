@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   apk:
@@ -92,3 +93,15 @@ jobs:
             التطبيق لأجهزة أندرويد – حمّل الملف Gebetszeiten.apk وثبّته.
           files: Gebetszeiten.apk
           make_latest: true
+
+      - name: APK auch auf der Webseite bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f Gebetszeiten.apk
+          git commit -m "APK 1.0.${{ github.run_number }} auf der Webseite" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
