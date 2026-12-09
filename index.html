@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gebetszeiten">
 <title>Quran & Gebetszeiten</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -896,6 +899,7 @@ $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]
 cur=null;applyLang();
 if(!location.hash.startsWith("#s"))loadSurahs();
 route();
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 setInterval(()=>{renderTimes();tickRamadan();if(new Date().getSeconds()===0)renderHijri()},1000);
 }
 </script>

@@ -1,0 +1,11 @@
+{
+  "appId": "de.mokafri.gebetszeiten",
+  "appName": "Gebetszeiten",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
