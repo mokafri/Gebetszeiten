@@ -1,6 +1,6 @@
 {
   "appId": "de.mokafri.gebetszeiten",
-  "appName": "Gebetszeiten",
+  "appName": "مواقيت الصلاة",
   "webDir": "www",
   "android": {
     "allowMixedContent": false
