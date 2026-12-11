@@ -970,16 +970,16 @@ $("rCopy").onclick=async()=>{if(!rRowsC)return;const hd=[t("thDay"),t("thDate"),
 /* ===== update check (only inside the installed APK) ===== */
 const BUILD=+(document.querySelector('meta[name="app-build"]')||{}).content||0;
 const SITE="https://mokafri.github.io/Gebetszeiten/";
-let updLatest=0;
+let updLatest=0,updHidden=false;
 function showVer(){$("ver").textContent=t("verL",BUILD);if(updLatest>BUILD)$("updV").textContent=t("updV",BUILD,updLatest)}
 async function checkUpdate(force){
  if(!window.Capacitor||!BUILD)return;
  const last=store.get("updChk",0);if(!force&&Date.now()-last<3*3600e3)return;
  try{const r=await fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();store.set("updChk",Date.now());
   updLatest=+j.build||0;
-  if(updLatest>BUILD&&store.get("updSkip",0)!==updLatest){showVer();$("upd").classList.add("on")}}catch(e){}}
+  if(updLatest>BUILD&&!updHidden){showVer();$("upd").classList.add("on")}}catch(e){}}
 $("updB").onclick=()=>{location.href=SITE+"Gebetszeiten.apk?v="+updLatest};
-$("updX").onclick=()=>{store.set("updSkip",updLatest);$("upd").classList.remove("on")};
+$("updX").onclick=()=>{updHidden=true;$("upd").classList.remove("on")};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate(false)});
 
 
