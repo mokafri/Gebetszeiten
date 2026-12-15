@@ -3,7 +3,7 @@
    Schriften: aus dem Speicher, im Hintergrund aktualisiert.
    Quran-Texte (API): erst Netz, offline aus dem Speicher.
    Audio wird nicht gespeichert (zu groß). */
-const VERSION = "v4";
+const VERSION = "v5";
 const SHELL = "shell-" + VERSION;
 const RUNTIME = "runtime-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./kfgqpc-hafs.otf"];
@@ -23,7 +23,8 @@ self.addEventListener("activate", e => {
 async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
-    const res = await fetch(req);
+    const fresh = cacheName === SHELL && (req.mode === "navigate" || /\.(html|json|js)$/.test(new URL(req.url).pathname) || new URL(req.url).pathname.endsWith("/"));
+    const res = await fetch(fresh ? new Request(req.url, { cache: "no-cache", credentials: "same-origin" }) : req);
     if (res && res.ok) cache.put(req, res.clone());
     return res;
   } catch (err) {
