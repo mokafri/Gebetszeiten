@@ -158,6 +158,17 @@ nav.tabs a.on{color:var(--acc);font-weight:600}
 .sr .an{font-family:Amiri,serif;font-size:22px;color:var(--acc);direction:rtl}
 .pills{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 #dcat{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px;padding:2px 4px}#dcat::-webkit-scrollbar{display:none}#dcat button{white-space:nowrap;flex:0 0 auto}
+.jzl{display:flex;flex-direction:column;gap:8px}
+.jz{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+.jz.here{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.jz .jn{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:700;font-size:19px}
+.jz .jb{flex:1;min-width:0}
+.jz .jt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.jz .jt b{font-size:17px}
+.jz .jar{font-family:Amiri,serif;font-size:20px;color:var(--acc);white-space:nowrap}
+.jz .jr{font-size:15px;margin-top:2px}
+.jz .jp{font-size:13px;color:var(--mute);margin-top:2px}
+.jz .jh{color:var(--acc);font-weight:600}
 .juzm{margin:18px 0 6px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-weight:600;text-align:center;font-size:14px}
 .khc .big{font-size:20px;font-weight:700;margin:2px 0}
 .khbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 6px}.khbar i{display:block;height:100%;background:var(--acc);border-radius:6px}
@@ -496,7 +507,7 @@ de:{hello:"As-salamu alaykum",next:"Nächstes Gebet",cont:"Weiterlesen",fwd:"›
  tomorrowFajr:"Fajr (morgen)",today:"Heute, ",localTime:"Ortszeit",qsub:(d,km)=>`von Norden im Uhrzeigersinn (${d}) · ${km} km bis Mekka`,badCoord:"Koordinaten ungültig.",noCity:"Ort nicht gefunden – Schreibweise prüfen, 📍 Standort nutzen oder Koordinaten wie „51.94, 8.88“ eingeben.",locating:"Standort wird ermittelt …",noGeo:"Standort nicht verfügbar.",denied:"Standortzugriff verweigert – in den Browser-Einstellungen erlauben.",geoFail:"Standort konnte nicht ermittelt werden.",near:c=>"Nahe "+c,myLoc:"Mein Standort",myLocNear:c=>`Mein Standort (bei ${c})`,ownCoord:"Eigene Koordinaten",facing:"✓ Richtung Qibla",turn:(n,r)=>`Drehe dich ${n}° nach ${r?"rechts":"links"}.`,cmpDenied:"Kompass nicht freigegeben. „N“ nach Norden ausrichten – das Kaaba-Symbol zeigt zur Qibla.",flat:"Handy flach halten …",noCmp:"Keine Kompassdaten – „N“ nach Norden ausrichten.",
  contTx:(s,a)=>`${s} · Vers ${a}`,startF:"Beginne mit Al-Fatiha",loadErr:"Suren konnten nicht geladen werden. Bitte Internetverbindung prüfen.",retry:"Erneut versuchen",verse:a=>"Vers "+a,noBm:"Noch keine Lesezeichen. Tippe beim Lesen auf ☆ neben einem Vers.",meta:(m,n)=>`${m?"Mekka":"Medina"} · ${n} Verse`,noSurah:"Keine Sure gefunden.",loadingSu:"Sure wird geladen …",surahErr:"Sure konnte nicht geladen werden. Bitte Internetverbindung prüfen.",rEn:s=>`${s.number}. ${s.englishName} · ${s.englishNameTranslation} · ${s.numberOfAyahs} Verse`,
  plLoad:"Wird geladen …",plTx:(s,a,n)=>`${s} · Vers ${a} / ${n}`,audioNA:"Audio nicht verfügbar – Internet prüfen.",audioErr:"Audio konnte nicht geladen werden.",vodErr:"Vers des Tages braucht eine Internetverbindung.",of:n=>"von "+n,rounds:n=>`${n} Runde${n>1?"n":""} abgeschlossen`,total:n=>"Heute insgesamt: "+n,count:(c,n)=>`Zählen: ${c} von ${n}`,minLbl:n=>n+" (Min.)",
- backH:"‹ Start",ajzaa:"Ajzaa",t_khatma:"Khatma",khT:"Khatma-Plan",juzN:j=>"Juz "+j,juzFrom:(s,a)=>`ab ${s} ${a}`,
+ backH:"‹ Start",ajzaa:"Ajzaa",t_khatma:"Khatma",khT:"Khatma-Plan",juzN:j=>"Juz "+j,juzFrom:(s,a)=>`ab ${s} ${a}`,juzR:(s1,a1,s2,a2)=>`${s1} ${a1}  →  ${s2} ${a2}`,juzHere:"Hier liest du gerade",
  khIntro:"Lies den ganzen Quran in einer festen Zeit. Bei 30 Tagen (oder 1, 2, 3, 5, 6, 10, 15) richtet sich der Plan nach den Ajzaa, sonst werden die 604 Seiten des Madinah-Mushaf gleichmäßig verteilt.",khDur:"Dauer",khDays:n=>n+" Tage",khOwn:"Eigene Anzahl Tage",khStartD:"Beginn",khGo:"Plan starten",
  khDay:(i,n)=>`Tag ${i} von ${n}`,khPages:(a,b)=>a===b?`Seite ${a}`:`Seiten ${a}–${b}`,khRange:(s1,a1,s2,a2)=>`${s1} ${a1} – ${s2} ${a2}`,khRead:"📖 Lesen",khDone:"✓ Erledigt",
  khProg:(d,n,p)=>`${d} von ${n} Tagen erledigt · ${p} %`,khOn:"Du liegst im Plan.",khLate:n=>n===1?"1 Tag im Rückstand – du kannst ihn nachholen.":`${n} Tage im Rückstand – du kannst sie nachholen.`,
@@ -508,7 +519,7 @@ ar:{hello:"السلام عليكم",next:"الصلاة القادمة",cont:"م�
  tomorrowFajr:"الفجر (غدًا)",today:"اليوم، ",localTime:"التوقيت المحلي",qsub:(d,km)=>`من الشمال باتجاه عقارب الساعة · ${km} كم إلى مكة`,badCoord:"الإحداثيات غير صحيحة.",noCity:"المدينة غير موجودة في القائمة – استخدم 📍 موقعي أو أدخل إحداثيات مثل 51.94, 8.88",locating:"جارٍ تحديد الموقع …",noGeo:"تحديد الموقع غير متاح.",denied:"تم رفض الوصول إلى الموقع – اسمح به في إعدادات المتصفح.",geoFail:"تعذّر تحديد الموقع.",near:c=>"بالقرب من "+c,myLoc:"موقعي",myLocNear:c=>`موقعي (قرب ${c})`,ownCoord:"إحداثيات مخصصة",facing:"✓ أنت باتجاه القبلة",turn:(n,r)=>`استدر ${n}° إلى ${r?"اليمين":"اليسار"}.`,cmpDenied:"البوصلة غير مسموح بها. وجّه «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",flat:"ضع الهاتف بشكل مستوٍ …",noCmp:"لا توجد بيانات بوصلة – وجّه «ش» نحو الشمال.",
  contTx:(s,a)=>`${s} · الآية ${a}`,startF:"ابدأ بسورة الفاتحة",loadErr:"تعذّر تحميل السور. تحقق من الاتصال بالإنترنت.",retry:"إعادة المحاولة",verse:a=>"الآية "+a,noBm:"لا توجد علامات بعد. اضغط ☆ بجانب الآية أثناء القراءة.",meta:(m,n)=>`${m?"مكية":"مدنية"} · ${n} آية`,noSurah:"لم يتم العثور على سورة.",loadingSu:"جارٍ تحميل السورة …",surahErr:"تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت.",rEn:s=>`السورة ${s.number} · ${s.revelationType==="Meccan"?"مكية":"مدنية"} · ${s.numberOfAyahs} آية`,
  plLoad:"جارٍ التحميل …",plTx:(s,a,n)=>`${s} · الآية ${a} / ${n}`,audioNA:"الصوت غير متاح – تحقق من الإنترنت.",audioErr:"تعذّر تحميل الصوت.",vodErr:"آية اليوم تحتاج إلى اتصال بالإنترنت.",of:n=>"من "+n,rounds:n=>`جولات مكتملة: ${n}`,total:n=>"مجموع اليوم: "+n,count:(c,n)=>`العدّ: ${c} من ${n}`,minLbl:n=>n+" (دقائق)",
- backH:"‹ الرئيسية",ajzaa:"الأجزاء",t_khatma:"الختمة",khT:"خطة ختم القرآن",juzN:j=>"الجزء "+arNum(j),juzFrom:(s,a)=>`من ${s} ${arNum(a)}`,
+ backH:"‹ الرئيسية",ajzaa:"الأجزاء",t_khatma:"الختمة",khT:"خطة ختم القرآن",juzN:j=>"الجزء "+arNum(j),juzFrom:(s,a)=>`من ${s} ${arNum(a)}`,juzR:(s1,a1,s2,a2)=>`من ${s1} ${arNum(a1)} إلى ${s2} ${arNum(a2)}`,juzHere:"موضع قراءتك الحالي",
  khIntro:"اقرأ القرآن كاملاً في مدة محددة. في خطة ٣٠ يوماً (أو ١، ٢، ٣، ٥، ٦، ١٠، ١٥) يُقسَّم الورد حسب الأجزاء، وإلا تُوزَّع صفحات مصحف المدينة (٦٠٤) بالتساوي.",khDur:"المدة",khDays:n=>arNum(n)+" يوماً",khOwn:"عدد أيام آخر",khStartD:"تاريخ البدء",khGo:"ابدأ الخطة",
  khDay:(i,n)=>`اليوم ${arNum(i)} من ${arNum(n)}`,khPages:(a,b)=>a===b?`صفحة ${arNum(a)}`:`الصفحات ${arNum(a)}–${arNum(b)}`,khRange:(s1,a1,s2,a2)=>`${s1} ${arNum(a1)} – ${s2} ${arNum(a2)}`,khRead:"📖 اقرأ",khDone:"✓ تمّ",
  khProg:(d,n,p)=>`أُنجز ${arNum(d)} من ${arNum(n)} يوماً · ${arNum(p)}٪`,khOn:"أنت ملتزم بالخطة.",khLate:n=>`متأخر ${arNum(n)} ${n===1?"يوماً":"أيام"} – يمكنك التعويض.`,
@@ -679,7 +690,10 @@ async function loadSurahs(){
  catch(e){$("sl").innerHTML=`<div class="load">${t("loadErr")}<br><br><button id="retry">${t("retry")}</button></div>`;$("retry").onclick=loadSurahs}}
 function renderList(){
  if(listMode==="juz"){
-  $("sl").innerHTML=JZN.map((nm,i)=>{const s=JZS[i*2],a=JZS[i*2+1];return`<a class="sr" href="#s${s}-${a}"><div class="num">${i+1}</div><div><div class="en">${esc(t("juzN",i+1))}</div><div class="meta">${esc(t("juzFrom",sName(s),a))}</div></div><div class="an" lang="ar">${esc(nm)}</div></a>`}).join("");return}
+  const lg=last?gIx(last.s,last.a):0;
+  $("sl").innerHTML=`<div class="jzl">`+JZN.map((nm,i)=>{const g=khSeg(i,30),here=lg&&lg>=gIx(g.s1,g.a1)&&lg<=gIx(g.s2,g.a2);
+   return`<a class="jz${here?" here":""}" href="#s${g.s1}-${g.a1}"><div class="jn">${isAr()?arNum(i+1):i+1}</div><div class="jb"><div class="jt"><b>${esc(t("juzN",i+1))}</b><span class="jar" lang="ar">${esc(nm)}</span></div>
+   <div class="jr">${esc(t("juzR",sName(g.s1),g.a1,sName(g.s2),g.a2))}</div><div class="jp">${esc(t("khPages",g.p1,g.p2))}${here?` · <span class="jh">${esc(t("juzHere"))}</span>`:""}</div></div></a>`}).join("")+`</div>`;return}
  if(listMode==="bm"){
   $("sl").innerHTML=bms.length?bms.map(b=>`<a class="sr" href="#s${b.s}-${b.a}"><div class="num">${b.s}</div><div><div class="en">${esc(sName(b.s))}</div><div class="meta">${t("verse",b.a)}</div></div><div class="an" lang="ar">${isAr()?"":esc(surahs[b.s-1]?arName(surahs[b.s-1]):"")}</div></a>`).join(""):`<div class="load">${t("noBm")}</div>`;return}
  const raw=$("qs").value.trim(),q=raw.toLowerCase().replace(/[-' ]/g,""),qa=norm(raw);
