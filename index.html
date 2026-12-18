@@ -169,6 +169,10 @@ nav.tabs a.on{color:var(--acc);font-weight:600}
 .jz .jr{font-size:15px;margin-top:2px}
 .jz .jp{font-size:13px;color:var(--mute);margin-top:2px}
 .jz .jh{color:var(--acc);font-weight:600}
+.jhead{text-align:center;margin:4px 0 14px}.jhn{font-family:Amiri,serif;font-size:30px;color:var(--acc);font-weight:700}
+.sut{margin:26px 0 6px;padding:12px;border-radius:16px;text-align:center;border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.sutn{font-family:Amiri,serif;font-size:24px;font-weight:700}
+.jend{margin:26px 0 4px;padding:14px;border-radius:16px;text-align:center;background:var(--acc);color:#fff;font-weight:600;font-size:16px}
 .juzm{margin:18px 0 6px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-weight:600;text-align:center;font-size:14px}
 .khc .big{font-size:20px;font-weight:700;margin:2px 0}
 .khbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 6px}.khbar i{display:block;height:100%;background:var(--acc);border-radius:6px}
@@ -507,7 +511,7 @@ de:{hello:"As-salamu alaykum",next:"Nächstes Gebet",cont:"Weiterlesen",fwd:"›
  tomorrowFajr:"Fajr (morgen)",today:"Heute, ",localTime:"Ortszeit",qsub:(d,km)=>`von Norden im Uhrzeigersinn (${d}) · ${km} km bis Mekka`,badCoord:"Koordinaten ungültig.",noCity:"Ort nicht gefunden – Schreibweise prüfen, 📍 Standort nutzen oder Koordinaten wie „51.94, 8.88“ eingeben.",locating:"Standort wird ermittelt …",noGeo:"Standort nicht verfügbar.",denied:"Standortzugriff verweigert – in den Browser-Einstellungen erlauben.",geoFail:"Standort konnte nicht ermittelt werden.",near:c=>"Nahe "+c,myLoc:"Mein Standort",myLocNear:c=>`Mein Standort (bei ${c})`,ownCoord:"Eigene Koordinaten",facing:"✓ Richtung Qibla",turn:(n,r)=>`Drehe dich ${n}° nach ${r?"rechts":"links"}.`,cmpDenied:"Kompass nicht freigegeben. „N“ nach Norden ausrichten – das Kaaba-Symbol zeigt zur Qibla.",flat:"Handy flach halten …",noCmp:"Keine Kompassdaten – „N“ nach Norden ausrichten.",
  contTx:(s,a)=>`${s} · Vers ${a}`,startF:"Beginne mit Al-Fatiha",loadErr:"Suren konnten nicht geladen werden. Bitte Internetverbindung prüfen.",retry:"Erneut versuchen",verse:a=>"Vers "+a,noBm:"Noch keine Lesezeichen. Tippe beim Lesen auf ☆ neben einem Vers.",meta:(m,n)=>`${m?"Mekka":"Medina"} · ${n} Verse`,noSurah:"Keine Sure gefunden.",loadingSu:"Sure wird geladen …",surahErr:"Sure konnte nicht geladen werden. Bitte Internetverbindung prüfen.",rEn:s=>`${s.number}. ${s.englishName} · ${s.englishNameTranslation} · ${s.numberOfAyahs} Verse`,
  plLoad:"Wird geladen …",plTx:(s,a,n)=>`${s} · Vers ${a} / ${n}`,audioNA:"Audio nicht verfügbar – Internet prüfen.",audioErr:"Audio konnte nicht geladen werden.",vodErr:"Vers des Tages braucht eine Internetverbindung.",of:n=>"von "+n,rounds:n=>`${n} Runde${n>1?"n":""} abgeschlossen`,total:n=>"Heute insgesamt: "+n,count:(c,n)=>`Zählen: ${c} von ${n}`,minLbl:n=>n+" (Min.)",
- backH:"‹ Start",ajzaa:"Ajzaa",t_khatma:"Khatma",khT:"Khatma-Plan",juzN:j=>"Juz "+j,juzFrom:(s,a)=>`ab ${s} ${a}`,juzR:(s1,a1,s2,a2)=>`${s1} ${a1}  →  ${s2} ${a2}`,juzHere:"Hier liest du gerade",
+ backH:"‹ Start",ajzaa:"Ajzaa",t_khatma:"Khatma",khT:"Khatma-Plan",juzN:j=>"Juz "+j,juzFrom:(s,a)=>`ab ${s} ${a}`,juzR:(s1,a1,s2,a2)=>`${s1} ${a1}  →  ${s2} ${a2}`,juzHere:"Hier liest du gerade",backJ:"‹ Ajzaa",juzEnd:j=>"نهاية الجزء "+arNum(j)+" · Ende von Juz "+j,
  khIntro:"Lies den ganzen Quran in einer festen Zeit. Bei 30 Tagen (oder 1, 2, 3, 5, 6, 10, 15) richtet sich der Plan nach den Ajzaa, sonst werden die 604 Seiten des Madinah-Mushaf gleichmäßig verteilt.",khDur:"Dauer",khDays:n=>n+" Tage",khOwn:"Eigene Anzahl Tage",khStartD:"Beginn",khGo:"Plan starten",
  khDay:(i,n)=>`Tag ${i} von ${n}`,khPages:(a,b)=>a===b?`Seite ${a}`:`Seiten ${a}–${b}`,khRange:(s1,a1,s2,a2)=>`${s1} ${a1} – ${s2} ${a2}`,khRead:"📖 Lesen",khDone:"✓ Erledigt",
  khProg:(d,n,p)=>`${d} von ${n} Tagen erledigt · ${p} %`,khOn:"Du liegst im Plan.",khLate:n=>n===1?"1 Tag im Rückstand – du kannst ihn nachholen.":`${n} Tage im Rückstand – du kannst sie nachholen.`,
@@ -519,7 +523,7 @@ ar:{hello:"السلام عليكم",next:"الصلاة القادمة",cont:"م�
  tomorrowFajr:"الفجر (غدًا)",today:"اليوم، ",localTime:"التوقيت المحلي",qsub:(d,km)=>`من الشمال باتجاه عقارب الساعة · ${km} كم إلى مكة`,badCoord:"الإحداثيات غير صحيحة.",noCity:"المدينة غير موجودة في القائمة – استخدم 📍 موقعي أو أدخل إحداثيات مثل 51.94, 8.88",locating:"جارٍ تحديد الموقع …",noGeo:"تحديد الموقع غير متاح.",denied:"تم رفض الوصول إلى الموقع – اسمح به في إعدادات المتصفح.",geoFail:"تعذّر تحديد الموقع.",near:c=>"بالقرب من "+c,myLoc:"موقعي",myLocNear:c=>`موقعي (قرب ${c})`,ownCoord:"إحداثيات مخصصة",facing:"✓ أنت باتجاه القبلة",turn:(n,r)=>`استدر ${n}° إلى ${r?"اليمين":"اليسار"}.`,cmpDenied:"البوصلة غير مسموح بها. وجّه «ش» نحو الشمال، فيشير رمز الكعبة إلى القبلة.",flat:"ضع الهاتف بشكل مستوٍ …",noCmp:"لا توجد بيانات بوصلة – وجّه «ش» نحو الشمال.",
  contTx:(s,a)=>`${s} · الآية ${a}`,startF:"ابدأ بسورة الفاتحة",loadErr:"تعذّر تحميل السور. تحقق من الاتصال بالإنترنت.",retry:"إعادة المحاولة",verse:a=>"الآية "+a,noBm:"لا توجد علامات بعد. اضغط ☆ بجانب الآية أثناء القراءة.",meta:(m,n)=>`${m?"مكية":"مدنية"} · ${n} آية`,noSurah:"لم يتم العثور على سورة.",loadingSu:"جارٍ تحميل السورة …",surahErr:"تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت.",rEn:s=>`السورة ${s.number} · ${s.revelationType==="Meccan"?"مكية":"مدنية"} · ${s.numberOfAyahs} آية`,
  plLoad:"جارٍ التحميل …",plTx:(s,a,n)=>`${s} · الآية ${a} / ${n}`,audioNA:"الصوت غير متاح – تحقق من الإنترنت.",audioErr:"تعذّر تحميل الصوت.",vodErr:"آية اليوم تحتاج إلى اتصال بالإنترنت.",of:n=>"من "+n,rounds:n=>`جولات مكتملة: ${n}`,total:n=>"مجموع اليوم: "+n,count:(c,n)=>`العدّ: ${c} من ${n}`,minLbl:n=>n+" (دقائق)",
- backH:"‹ الرئيسية",ajzaa:"الأجزاء",t_khatma:"الختمة",khT:"خطة ختم القرآن",juzN:j=>"الجزء "+arNum(j),juzFrom:(s,a)=>`من ${s} ${arNum(a)}`,juzR:(s1,a1,s2,a2)=>`من ${s1} ${arNum(a1)} إلى ${s2} ${arNum(a2)}`,juzHere:"موضع قراءتك الحالي",
+ backH:"‹ الرئيسية",ajzaa:"الأجزاء",t_khatma:"الختمة",khT:"خطة ختم القرآن",juzN:j=>"الجزء "+arNum(j),juzFrom:(s,a)=>`من ${s} ${arNum(a)}`,juzR:(s1,a1,s2,a2)=>`من ${s1} ${arNum(a1)} إلى ${s2} ${arNum(a2)}`,juzHere:"موضع قراءتك الحالي",backJ:"‹ الأجزاء",juzEnd:j=>"نهاية الجزء "+arNum(j),
  khIntro:"اقرأ القرآن كاملاً في مدة محددة. في خطة ٣٠ يوماً (أو ١، ٢، ٣، ٥، ٦، ١٠، ١٥) يُقسَّم الورد حسب الأجزاء، وإلا تُوزَّع صفحات مصحف المدينة (٦٠٤) بالتساوي.",khDur:"المدة",khDays:n=>arNum(n)+" يوماً",khOwn:"عدد أيام آخر",khStartD:"تاريخ البدء",khGo:"ابدأ الخطة",
  khDay:(i,n)=>`اليوم ${arNum(i)} من ${arNum(n)}`,khPages:(a,b)=>a===b?`صفحة ${arNum(a)}`:`الصفحات ${arNum(a)}–${arNum(b)}`,khRange:(s1,a1,s2,a2)=>`${s1} ${arNum(a1)} – ${s2} ${arNum(a2)}`,khRead:"📖 اقرأ",khDone:"✓ تمّ",
  khProg:(d,n,p)=>`أُنجز ${arNum(d)} من ${arNum(n)} يوماً · ${arNum(p)}٪`,khOn:"أنت ملتزم بالخطة.",khLate:n=>`متأخر ${arNum(n)} ${n===1?"يوماً":"أيام"} – يمكنك التعويض.`,
@@ -692,7 +696,7 @@ function renderList(){
  if(listMode==="juz"){
   const lg=last?gIx(last.s,last.a):0;
   $("sl").innerHTML=`<div class="jzl">`+JZN.map((nm,i)=>{const g=khSeg(i,30),here=lg&&lg>=gIx(g.s1,g.a1)&&lg<=gIx(g.s2,g.a2);
-   return`<a class="jz${here?" here":""}" href="#s${g.s1}-${g.a1}"><div class="jn">${isAr()?arNum(i+1):i+1}</div><div class="jb"><div class="jt"><b>${esc(t("juzN",i+1))}</b><span class="jar" lang="ar">${esc(nm)}</span></div>
+   return`<a class="jz${here?" here":""}" href="#j${i+1}"><div class="jn">${isAr()?arNum(i+1):i+1}</div><div class="jb"><div class="jt"><b>${esc(t("juzN",i+1))}</b><span class="jar" lang="ar">${esc(nm)}</span></div>
    <div class="jr">${esc(t("juzR",sName(g.s1),g.a1,sName(g.s2),g.a2))}</div><div class="jp">${esc(t("khPages",g.p1,g.p2))}${here?` · <span class="jh">${esc(t("juzHere"))}</span>`:""}</div></div></a>`}).join("")+`</div>`;return}
  if(listMode==="bm"){
   $("sl").innerHTML=bms.length?bms.map(b=>`<a class="sr" href="#s${b.s}-${b.a}"><div class="num">${b.s}</div><div><div class="en">${esc(sName(b.s))}</div><div class="meta">${t("verse",b.a)}</div></div><div class="an" lang="ar">${isAr()?"":esc(surahs[b.s-1]?arName(surahs[b.s-1]):"")}</div></a>`).join(""):`<div class="load">${t("noBm")}</div>`;return}
@@ -765,36 +769,61 @@ const fixHaf=x=>String(x||"").replace(/[\u200e\u200f\ufeff]/g,"").replace(/([\u0
 async function getHafSurah(n){const k="hf"+n;if(mem[k])return mem[k];
  try{const j=await getJ(FQ+n+".json");const a=(j.chapter||[]).map(v=>fixHaf(v.text));mem[k]=a;try{localStorage.setItem("gzc_"+k,JSON.stringify(a))}catch(e){}return a}
  catch(e){try{const c=localStorage.getItem("gzc_"+k);if(c)return mem[k]=JSON.parse(c)}catch(_){}throw e}}
-async function openSurah(n,ayah){
+function ayHTML(n,a,x,de){const bm=bms.some(b=>b.s===n&&b.a===a);return`<div class="ay" id="ay${n}_${a}" data-s="${n}" data-a="${a}"><div class="ayt" lang="ar">${wordsHTML(x)} <span class="am">﴿${arNum(a)}﴾</span></div><div class="ayd">${esc(de||"")}</div><div class="ayb"><span>${n}:${a}</span><button data-act="tf" aria-label="Tafsir">${esc(t_("tfBtn"))}</button><button data-act="play" aria-label="Ab hier anhören">▶</button><button data-act="bm" class="${bm?"on":""}" aria-label="Lesezeichen">${bm?"★":"☆"}</button></div></div>`}
+const BSMH="بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ";
+async function openJuz(j,sS,sA){
  $("rd").innerHTML=`<div class="load">${t("loadingSu")}</div>`;
+ const g=khSeg(j-1,30);$("back").textContent=t("backJ");
+ $("rAn").textContent="الجزء "+arNum(j)+" · "+JZN[j-1];$("rEn").textContent=t("juzR",sName(g.s1),g.a1,sName(g.s2),g.a2);
+ document.querySelector("#v-read h1").textContent="";
+ try{
+  const ed=t("tr"),ns=[];for(let k=g.s1;k<=g.s2;k++)ns.push(k);
+  const [ars,dj]=await Promise.all([Promise.all(ns.map(k=>getHafSurah(k))),getData(`${API}/juz/${j}/${ed}`,"j"+j+ed)]);
+  const S={};ns.forEach((k,i)=>S[k]={ar:ars[i],de:[]});
+  (dj.ayahs||[]).forEach(x=>{const k=x.surah&&x.surah.number;if(S[k])S[k].de[x.numberInSurah-1]=x.text});
+  cur={n:g.s1,j,S,ar:ars[0],de:S[g.s1].de};
+  $("rd").className=showQTr?"":"notr";
+  let h=`<div class="jhead"><div class="jhn" lang="ar">الجزء ${arNum(j)}</div><div class="sm mute">${esc(t("khPages",g.p1,g.p2))}</div></div>`;
+  ns.forEach((k,i)=>{const a0=k===g.s1?g.a1:1,a1=k===g.s2?g.a2:AYC[k-1],sr=surahs[k-1];
+   if(a0===1)h+=`<div class="sut"><div class="sutn" lang="ar">${esc(sr?arName(sr):"")}</div><div class="sm mute">${esc(sr?t("rEn",sr):String(k))}</div></div>`+(k!==1&&k!==9?`<div class="bism" lang="ar">${BSMH}</div>`:"");
+   for(let a=a0;a<=a1;a++)h+=ayHTML(k,a,ars[i][a-1]||"",S[k].de[a-1])});
+  h+=`<div class="jend" lang="ar">${esc(t("juzEnd",j))}</div><div class="navs">${j>1?`<a href="#j${j-1}"><button>‹ ${esc(t("juzN",j-1))}</button></a>`:"<span></span>"}${j<30?`<a href="#j${j+1}"><button>${esc(t("juzN",j+1))} ›</button></a>`:""}</div>`;
+  $("rd").innerHTML=h;
+  const el=sS?$("ay"+sS+"_"+sA):null;
+  if(el&&!(sS===g.s1&&sA===g.a1)){el.scrollIntoView({block:"start"});try{document.fonts.ready.then(()=>{if(cur&&cur.j===j)el.scrollIntoView({block:"start"})})}catch(e){}}else scrollTo(0,0);
+  if(pl.n)markPlaying();
+  watchRead();
+ }catch(e){$("rd").innerHTML=`<div class="load">${t("surahErr")}</div>`}}
+async function openSurah(n,ayah){
+ $("back").textContent=t("backS");$("rd").innerHTML=`<div class="load">${t("loadingSu")}</div>`;
  const s=surahs[n-1];$("rAn").textContent=s?s.name:"";$("rEn").textContent=s?t("rEn",s):String(n);
  document.querySelector("#v-read h1").textContent="";
  try{
   const ed=t("tr");const [ar,d]=await Promise.all([getHafSurah(n),getData(`${API}/surah/${n}/${ed}`,"t"+n+ed)]);
   const de=d.ayahs.map(a=>a.text);
-  cur={n,ar,de,num:d.ayahs.map(a=>a.number)};
+  cur={n,ar,de,num:d.ayahs.map(a=>a.number),S:{[n]:{ar,de}}};
   $("rd").className=showQTr?"":"notr";
   $("rd").innerHTML=(n!==1&&n!==9?`<div class="bism" lang="ar">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`:"")+
-   ar.map((t,i)=>{const a=i+1,bm=bms.some(b=>b.s===n&&b.a===a),jz=juzAt(n,a);return(jz?`<div class="juzm">${esc(tJ(jz))}</div>`:"")+`<div class="ay" id="ay${a}" data-a="${a}"><div class="ayt" lang="ar">${wordsHTML(t)} <span class="am">﴿${arNum(a)}﴾</span></div><div class="ayd">${esc(de[i])}</div><div class="ayb"><span>${n}:${a}</span><button data-act="tf" aria-label="Tafsir">${esc(t_("tfBtn"))}</button><button data-act="play" aria-label="Ab hier anhören">▶</button><button data-act="bm" class="${bm?"on":""}" aria-label="Lesezeichen">${bm?"★":"☆"}</button></div></div>`}).join("")+
+   ar.map((x,i)=>{const a=i+1,jz=juzAt(n,a);return(jz?`<div class="juzm">${esc(tJ(jz))}</div>`:"")+ayHTML(n,a,x,de[i])}).join("")+
    `<div class="navs">${n>1?`<a href="#s${n-1}"><button>‹ ${esc(sName(n-1))}</button></a>`:"<span></span>"}${n<114?`<a href="#s${n+1}"><button>${esc(sName(n+1))} ›</button></a>`:""}</div>`;
-  if(ayah>1){const el=$("ay"+ayah);if(el){el.scrollIntoView({block:"start"});try{document.fonts.ready.then(()=>{if(cur&&cur.n===n)el.scrollIntoView({block:"start"})})}catch(e){}}}else scrollTo(0,0);
+  if(ayah>1){const el=$("ay"+n+"_"+ayah);if(el){el.scrollIntoView({block:"start"});try{document.fonts.ready.then(()=>{if(cur&&cur.n===n)el.scrollIntoView({block:"start"})})}catch(e){}}}else scrollTo(0,0);
   if(pl.n===n)markPlaying();
   watchRead();
  }catch(e){$("rd").innerHTML=`<div class="load">${t("surahErr")}</div>`}}
 let io=null;
-function watchRead(){if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&cur){last={s:cur.n,a:+e.target.dataset.a};store.set("last",last)}},{rootMargin:"-30% 0px -60% 0px"});
+function watchRead(){if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&cur){last={s:+e.target.dataset.s,a:+e.target.dataset.a};store.set("last",last)}},{rootMargin:"-30% 0px -60% 0px"});
  document.querySelectorAll(".ay").forEach(el=>io.observe(el))}
-$("rd").addEventListener("click",e=>{if(!cur)return;const w=e.target.closest(".w");if(w){const a=+w.closest(".ay").dataset.a;document.querySelectorAll(".w.sel").forEach(x=>x.classList.remove("sel"));w.classList.add("sel");openWord(cur.n,a,w.textContent,+w.dataset.w);return}
- const b=e.target.closest("button[data-act]");if(!b)return;const a=+b.closest(".ay").dataset.a;
- if(b.dataset.act==="tf"){openTafsir(cur.n,a);return}
- if(b.dataset.act==="play")playFrom(cur.n,a);
- else{const i=bms.findIndex(x=>x.s===cur.n&&x.a===a);if(i>=0)bms.splice(i,1);else bms.unshift({s:cur.n,a});store.set("bm",bms);b.classList.toggle("on",i<0);b.textContent=i<0?"★":"☆"}});
+$("rd").addEventListener("click",e=>{if(!cur)return;const w=e.target.closest(".w");if(w){const ay=w.closest(".ay"),a=+ay.dataset.a,sn=+ay.dataset.s;document.querySelectorAll(".w.sel").forEach(x=>x.classList.remove("sel"));w.classList.add("sel");openWord(sn,a,w.textContent,+w.dataset.w);return}
+ const b=e.target.closest("button[data-act]");if(!b)return;const ay=b.closest(".ay"),a=+ay.dataset.a,sn=+ay.dataset.s;
+ if(b.dataset.act==="tf"){openTafsir(sn,a);return}
+ if(b.dataset.act==="play")playFrom(sn,a);
+ else{const i=bms.findIndex(x=>x.s===sn&&x.a===a);if(i>=0)bms.splice(i,1);else bms.unshift({s:sn,a});store.set("bm",bms);b.classList.toggle("on",i<0);b.textContent=i<0?"★":"☆"}});
 $("fsm").onclick=()=>{qs=Math.max(20,qs-2);store.set("qs",qs);document.documentElement.style.setProperty("--qs",qs+"px")};
 $("fsp").onclick=()=>{qs=Math.min(48,qs+2);store.set("qs",qs);document.documentElement.style.setProperty("--qs",qs+"px")};
 $("rTr").setAttribute("aria-pressed",String(showQTr));
 $("rTr").onclick=()=>{showQTr=!showQTr;store.set("qtr",showQTr);$("rTr").setAttribute("aria-pressed",String(showQTr));$("rd").className=showQTr?"":"notr"};
-$("back").onclick=()=>{location.hash="#quran"};
-$("rPlay").onclick=()=>{if(cur)playFrom(cur.n,1)};
+$("back").onclick=()=>{const wasJ=cur&&cur.j;location.hash="#quran";if(wasJ)setLM("juz")};
+$("rPlay").onclick=()=>{if(!cur)return;if(cur.j){const g=khSeg(cur.j-1,30);playFrom(g.s1,g.a1)}else playFrom(cur.n,1)};
 $("rec").onchange=e=>{rec=e.target.value;store.set("rec",rec);if(pl.n){const n=pl.n,a=Math.max(1,pl.a);playFrom(n,a)}};
 
 /* audio — single element, prefetched as blobs, continues into the next surah */
@@ -832,11 +861,11 @@ async function nextSurah(){
  if(pl.n>=114){hStopAll();return}
  const n=pl.n+1;
  if(!pl.next||pl.next.n!==n){try{pl.next={n,urls:await loadList(n)}}catch(e){$("plTx").textContent=t("audioErr");return}}
- const follow=cur&&cur.n===pl.n&&location.hash.startsWith("#s");
+ const follow=cur&&!cur.j&&cur.n===pl.n&&location.hash.startsWith("#s");
  pl.n=n;pl.urls=pl.next.urls;pl.next=null;
  if(follow)location.hash="#s"+n;
  go(hasBism(n)?0:1)}
-function markPlaying(){document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"));if(cur&&cur.n===pl.n){const el=$("ay"+Math.max(1,pl.a));if(el){el.classList.add("play");if(location.hash.startsWith("#s")&&pl.a>0)el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}}
+function markPlaying(){document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"));if(cur&&cur.S&&cur.S[pl.n]){const el=$("ay"+pl.n+"_"+Math.max(1,pl.a));if(el){el.classList.add("play");if(/^#[sj]/.test(location.hash)&&pl.a>0)el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}}
 function hStopAll(){au.pause();pl.n=0;pl.next=null;trimBlobs([]);$("player").classList.remove("on");document.body.classList.remove("hasp");document.querySelectorAll(".ay.play").forEach(x=>x.classList.remove("play"))}
 function setMeta(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sName(pl.n)} · ${Math.max(1,pl.a)}`,artist:(RECS.find(r=>r[0]===rec)||["",""])[1],album:isAr()?"القرآن الكريم":"Quran"})}catch(e){}}
 if("mediaSession" in navigator){try{const m=navigator.mediaSession;
@@ -876,7 +905,7 @@ function hStop(){au.pause();au.removeAttribute("src")}
 async function tick(){
  if(!ac||E.paused)return;const now=ac.currentTime,g=E.gen;
  let curIt=null;for(const it of E.items)if(it.t0<=now+.02)curIt=it;
- if(curIt&&(curIt.n!==pl.n||curIt.a!==pl.a)){const follow=cur&&cur.n===pl.n&&curIt.n!==pl.n&&location.hash.startsWith("#s");pl.n=curIt.n;pl.a=curIt.a;
+ if(curIt&&(curIt.n!==pl.n||curIt.a!==pl.a)){const follow=cur&&!cur.j&&cur.n===pl.n&&curIt.n!==pl.n&&location.hash.startsWith("#s");pl.n=curIt.n;pl.a=curIt.a;
   if(follow)location.hash="#s"+pl.n;$("plTx").textContent=t("plTx",sName(pl.n),Math.max(1,pl.a),(await list(pl.n)).length);markPlaying();setMeta();$("plTog").textContent="⏸"}
  E.items=E.items.filter(it=>it.t1>now-1);
  const last=E.items[E.items.length-1];
@@ -940,7 +969,7 @@ async function openWord(s,a,word,idx){
  getJ(`${TB}/tahlil-kalimat-al-qur-an/${s}/${a}.json`).then(j=>{if(tfCur!==my)return;
   const bl=String(j.text||"").split(/\n\s*\n/).map(x=>x.replace(/^\s*•\s*/,"").trim()).filter(Boolean);
   const w=AN(word);let b=bl.find(x=>AN((x.match(/﴿([^﴾]+)﴾/g)||[]).join("").replace(/[﴿﴾]/g,""))===w);
-  const nW=cur&&cur.ar[a-1]?cur.ar[a-1].split(" ").filter(isWord).length:-1;if(!b&&bl.length===nW&&bl[idx])b=bl[idx];
+  const cA=cur&&cur.S&&cur.S[s]?cur.S[s].ar:null;const nW=cA&&cA[a-1]?cA[a-1].split(" ").filter(isWord).length:-1;if(!b&&bl.length===nW&&bl[idx])b=bl[idx];
   $("wT").innerHTML=b?esc(b).replace(/﴿([^﴾]+)﴾/g,'<span class="k">﴿$1﴾</span>'):"—";
  }).catch(()=>{if(tfCur===my)$("wT").textContent=t("tfErr")});
 }
@@ -1163,11 +1192,12 @@ $("nmQ").oninput=drawNames;
 let pending=null;
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a)pending=a.dataset.go});
 function route(){
- const h=location.hash.slice(1)||"start";let v=h,m=h.match(/^s(\d+)(?:-(\d+))?$/);
- if(m)v="read";if(!["start","quran","read","gebet","tasbih","duas","ramadan","qibla","names","khatma"].includes(v))v="start";
+ const h=location.hash.slice(1)||"start";let v=h,m=h.match(/^s(\d+)(?:-(\d+))?$/),mj=h.match(/^j(\d+)$/);
+ if(m||mj)v="read";if(!["start","quran","read","gebet","tasbih","duas","ramadan","qibla","names","khatma"].includes(v))v="start";
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
  const tab=v==="read"?"quran":(v==="ramadan"||v==="names"||v==="khatma")?"start":v==="qibla"?"gebet":v;document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));
  if(m){const n=Math.min(114,Math.max(1,+m[1]));const go=()=>openSurah(n,+(m[2]||1));surahs.length?go():loadSurahs().then(go)}
+ else if(mj){const j=Math.min(30,Math.max(1,+mj[1])),ls=last;const go=()=>{const g=khSeg(j-1,30),lg=ls?gIx(ls.s,ls.a):0;const inJ=lg>=gIx(g.s1,g.a1)&&lg<=gIx(g.s2,g.a2);openJuz(j,inJ?ls.s:0,inJ?ls.a:0)};surahs.length?go():loadSurahs().then(go)}
  else scrollTo(0,0);
  if(v==="quran"&&pending==="bm")$("pBm").click();else if(v==="quran"&&listMode==="bm"&&pending===null){}
  if(v==="start"){renderCont();renderKhCard()}if(v==="qibla")autoCompass();if(v==="names")drawNames();if(v==="ramadan")renderRamadan();if(v==="duas"&&dDayReset())drawD();if(v==="khatma"){renderKhatma();if(!surahs.length)loadSurahs().then(()=>{if(location.hash==="#khatma")renderKhatma()})}
@@ -1183,6 +1213,7 @@ function applyLang(){
  $("langs").innerHTML=[["de","Deutsch"],["ar","العربية"]].map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
  applySkin();langPrayerUI();tbOpts();drawTb();drawD();applyTr();renderHijri();renderPlace();renderCont();if(surahs.length)renderList();
  if(cur&&location.hash.startsWith("#s"))openSurah(cur.n,last&&last.s===cur.n?last.a:1);
+ else if(cur&&cur.j&&location.hash.startsWith("#j"))openJuz(cur.j,last?last.s:0,last?last.a:0);
 renderRamadan();if(typeof showVer==="function")showVer();if(typeof drawNames==="function")drawNames();
  renderKhCard();if(location.hash==="#khatma")renderKhatma();
  loadVod()}
@@ -1192,7 +1223,7 @@ $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]
 
 
 cur=null;applyLang();showVer();setTimeout(()=>checkUpdate(true),1500);
-if(!location.hash.startsWith("#s"))loadSurahs();
+if(!/^#[sj]/.test(location.hash))loadSurahs();
 route();
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 setInterval(()=>{renderTimes();tickRamadan();if(new Date().getSeconds()===0)renderHijri()},1000);
